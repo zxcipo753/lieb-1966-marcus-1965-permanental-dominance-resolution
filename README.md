@@ -1,7 +1,7 @@
 # Block-Permanent Dominance in All Orders and Resolution of Lieb's Permanental Dominance Conjecture
 
 > [!WARNING]
-> **Post-release erratum notice (December 16, 2026):** Independent verification after release identified an algebraic error in the cubic ($a = 3$) common-covariance lemma (`sec_a3_cubic.tex`, equation `c:field`), where $s_i(S)^2 = eta A_i^2 / y_i^2$ yields $\log(c A_i^2 / y_i^2)$ rather than $\log(c A_i / y_i^2)$, omitting a negative term $eta \sum_i A_i \log A_i$. This affects the $a = 3$ closure (Section 4) and the all-order / all-subgroup conclusions (Theorems 1.1–1.2 for $a = 3$). Sections 2–3 ($a = 4$ and $a = 2$, published separately with verified certificates) and the independent cubic components (two-packet rescaled-root estimate, matching bound, alternating-path bounds, and hybrid permutation entropy bound) are unaffected. A corrected revision is actively under preparation.
+> **Post-release erratum notice (December 16, 2026):** Independent verification after release identified an algebraic error in the cubic ($a = 3$) common-covariance lemma (`sec_a3_cubic.tex`, equation `c:field`), where $s_i(S)^2 = \beta A_i^2 / y_i^2$ yields $\log(c A_i^2 / y_i^2)$ rather than $\log(c A_i / y_i^2)$, omitting a negative term $\beta \sum_i A_i \log A_i$. This affects the $a = 3$ closure (Section 4) and the all-order / all-subgroup conclusions (Theorems 1.1–1.2 for $a = 3$). Sections 2–3 ($a = 4$ and $a = 2$, published separately with verified certificates) and the independent cubic components (two-packet rescaled-root estimate, matching bound, alternating-path bounds, and hybrid permutation entropy bound) are unaffected. A corrected revision is actively under preparation.
 
 
 **Qian Peng and Peiwei Wu** · [Read the paper](main.pdf)
