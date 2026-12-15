@@ -1,0 +1,1319 @@
+\section{Block order three}\label{cubicsec}
+
+\begin{theorem}\label{thm:cubic}
+Let \(b\ge1\) and \(d\ge1\). Let \(A=(A_{ij})_{i,j=1}^b\succeq0\) be the complex
+Hermitian Gram matrix of \(3b\) vectors in \(\mathbb C^d\), grouped into \(b\)
+ordered triples, so that \(A_{ij}\in\mathbb C^{3\times3}\). Then
+\begin{equation}\label{c:goal}
+ \per A\ \ge\ \per\bigl[\,|\per A_{ij}|\,\bigr]_{i,j=1}^b
+ \ \ge\ \per\bigl[\per A_{ij}\bigr]_{i,j=1}^b\ \ge\ 0 .
+\end{equation}
+\end{theorem}
+
+\begin{remark}
+We restart the notation of Section~\ref{framework} at \(a=3\).
+Section~\ref{cubicsec} uses the local edge notation \(p,q,h,z,m,d,x,y,X,t,g\) of
+\S\ref{c:norm}.
+\end{remark}
+
+Put \(G=[\per A_{ij}]_{i,j=1}^b\). This is a Gram matrix by \eqref{pairing}, so
+\(\per G\ge0\). The triangle inequality then gives \(\per G\le\per|G|\), with the
+modulus taken entrywise. We prove \(\per|G|\le\per A\) without restrictions on \(b\)
+or \(d\). The proof uses finite integer and rational calculations on a bounded
+interval and direct estimates on both unbounded ranges.
+
+\paragraph{Idea of the proof.}
+
+In a shortest failure of \(\per|G|\le\per A\), deleting any two packets bounds the
+squared norm of the two-packet product in terms of the probability that a random
+weighted permutation fixes both vertices. This estimate improves a geometric lower
+bound for every positive rescaling of the roots that preserves their product. We use
+those rescalings to optimize one covariance for the entire list.
+
+The covariance is particularly effective for paths that visit many packets. For a
+nearly isolated transposition we need a different source of gain, a lower bound by a
+sum over matchings. We use both bounds by selecting a random sublist and applying the
+covariance estimate on it, leaving the remaining packets for the matching. A joint
+distribution of the sublist and matching pays only a binary entropy cost at each
+vertex. By expressing the marginals as sums over incident edges, we reduce the proof
+to one scalar comparison per edge, even when the endpoints have very different
+movement probabilities.
+
+The Gaussian replacement and random-order entropy arguments build on ideas of
+Zhang~\cite{Zhang}. We adapt the exchange and alternating-path arguments of
+Sections~\ref{quartic} and~\ref{quadratic} to triples. We give the details of the
+path decomposition, the bound for residual cycles and the matching interpolation
+below.
+
+\subsection{Normalization and deletion}\label{c:norm}
+
+For standard complex Gaussian measure \(d\mu(z)=\pi^{-d}e^{-\|z\|^2}\,dz\), let
+\(\|f\|^2=\int |f|^2\,d\mu\). A zero root makes all the permanents in \eqref{c:goal}
+zero. Otherwise scale the roots to unit vectors \(u_{i\ell}\), since all three
+permanents scale by the same product of squared lengths. We use \(u^*z\) for the
+linear form here. This amounts to conjugating the roots in Section~\ref{framework}
+and leaves all three permanents unchanged. Write
+\[
+\begin{gathered}
+ P_i=\per A_{ii},\qquad
+ Q_i(z)=P_i^{-1/2}\prod_{\ell=1}^3 u_{i\ell}^*z
+       =v_i^*z^{\otimes3}/\sqrt6,\\
+ v_i=\sqrt{6/P_i}\operatorname{Sym}\bigotimes_{\ell=1}^3 u_{i\ell}.
+\end{gathered}
+\]
+Here \(\operatorname{Sym}\) averages over permutations. Monomials are orthogonal with
+squared norms \(\alpha!\). Thus \(\langle Q_i,Q_j\rangle=\overline{\per
+A_{ij}}/\sqrt{P_iP_j}\) by the mixed Gram permanent identity \eqref{pairing}. In
+particular \(v_i,Q_i\) are unit vectors. Put
+\[
+ R_T=\Big\|\prod_{i\in T}Q_i\Big\|^2,\qquad
+ g_{ij}=|v_i^*v_j|,\qquad Z_T=\per g[T,T].
+\]
+The diagonal of \(g\) is one. Full-list quantities have no subscript, \(-T\) denotes
+the complement, and both empty quantities equal one. Dividing by \(\prod P_i\)
+reduces the first inequality in \eqref{c:goal} to \(R\ge Z\).
+
+Multiplication \(M_f\) on polynomials has adjoint obtained by conjugating
+coefficients and substituting derivatives. The product rule gives
+\begin{equation}\label{c:normal}
+ M_f^*M_f=\sum_\alpha M_{\partial^\alpha f}M_{\partial^\alpha f}^*/\alpha!.
+\end{equation}
+For homogeneous \(f\) the top derivatives give \(\|f\|^2 I\). This proves \(1\le
+P_i\le6\) (the upper bound is termwise), and supermultiplicativity of the squared
+norm on disjoint products. The latter also holds for tensor products of polynomial
+vectors with homogeneous components by summation.
+
+Suppose there is a shortest strict failure of \(R\ge Z\). Applying minimality to the
+complement of a nonempty set \(T\) gives
+\begin{equation}\label{c:deletion}
+ R_T Z_{-T}\le R_T R_{-T}\le R<Z\quad(T\ne\varnothing).
+\end{equation}
+Give permutations probability proportional to \(\prod_i g_{i,\pi(i)}\), with
+normalizer \(Z\). An isolated row would give \(Z_{-\{i\}}=Z\), contrary to
+\eqref{c:deletion} with \(T=\{i\}\). All movements \(p_i=\Pr(\pi(i)\ne i)\) belong to
+\((0,1)\). Work with unordered edges \(ij\) having \(g=g_{ij}>0\). The identity and
+each such transposition have positive weight. Order the endpoints of each such edge
+by movement and write
+\begin{equation}\label{c:edge}
+\begin{gathered}
+ 0<p=p_i\le q=p_j<1,\qquad h=\Pr(i\to j)=\Pr(j\to i),\\
+ z=\Pr(i,j\text{ fixed})=Z_{-\{i,j\}}/Z,\qquad m=p+q-1+z,\\
+ d_e=g^2 z/h,\quad x=h/p,\quad y=h/q,\quad X=(h/g)^2,\quad
+ t=g/\sqrt{xy}=\sqrt{pq/X}.
+\end{gathered}
+\end{equation}
+The equality of arrow probabilities follows by inversion. The transposition has
+probability \(g^2z\), so \(d_e\) is the conditional probability of an immediate
+return given \(i\to j\). In edge formulas only we abbreviate \(d_e\) by \(d\). Both
+endpoints move with probability \(m\), and the union of the two arrow events has
+probability \(2h-g^2z\). Thus
+\begin{equation}\label{c:joint}
+ 0<d\le1,\qquad (2-d)h\le m\le p,\qquad zg=d\sqrt X .
+\end{equation}
+
+\subsection{The two-packet estimate for rescaled roots}\label{c:pairbound}
+
+Write \(F_i\) for the one-against-two flattening of \(v_i\). Its range lies in the
+span of the three roots, so its rank is at most three. The pair norm is
+\begin{equation}\label{c:pair}
+ R_{ij}=1+9\|F_j F_i^*\|_{\rm HS}^2+
+ 9\|F_i^*F_j\|_{\rm HS}^2+g^2\ge1+7g^2 .
+\end{equation}
+Indeed, among the Gaussian pairings of two symmetric triples, exchanging \(k\) slots
+has multiplicity \((3!)^2\binom3k^2\). Contracting in the one or two exchanged slots
+gives the two squared norms. The two matrices have trace of modulus \(g\) and rank at
+most three, giving the inequality. By \eqref{c:deletion},
+\begin{equation}\label{c:pairfix}
+ z(1+7g^2)<1.
+\end{equation}
+
+Define a convex set of positive semidefinite matrices and a symmetric array by
+\begin{equation}\label{c:rescaling}
+\begin{split}
+ \mathcal C_i&=\left\{\frac{(6/P_i)^{1/3}}3\sum_\ell
+ D_\ell u_{i\ell}u_{i\ell}^*:D_\ell>0,\ \prod_\ell D_\ell\ge1\right\},\\
+ a_{ii}&=1,\qquad
+ a_{ij}^3=\max\left\{g^2,\frac{55g^2+1-1/z}{36}\right\}\quad(i\ne j).
+\end{split}
+\end{equation}
+Set \(a_{ij}=0\) when the contact vanishes. We claim
+\begin{equation}\label{c:trace}
+ \tr C_i C_j\ge a_{ij}
+ \quad(C_i\in\mathcal C_i,\ C_j\in\mathcal C_j).
+\end{equation}
+On the diagonal we take the same matrix in both factors, the only case needed below.
+Convexity of the parameter set follows from concavity of the sum of logarithms. It
+suffices to prove \eqref{c:trace} at product one, since decreasing all weights
+proportionally decreases the trace product.
+
+Rescale each root by \(\sqrt{D_\ell}\) in its packet. The symmetric tensors and the
+\(P_i\) are unchanged. Write \(B\) for the cross Gram of the rescaled roots,
+\(D=P_iP_j\), and \(\kappa=\prod_r\|B_{r:}\|^2/D\). Then
+\[
+ \kappa\le\|B\|_{\rm HS}^6/(27D)=\tfrac34(\tr C_i C_j)^3 .
+\]
+We prove \(\kappa\ge3g^2/4\) and, for \(i\ne j\), \(R_{ij}-1\ge55g^2-48\kappa\). The
+first gives \((\tr C_iC_j)^3\ge g^2\) and suffices on the diagonal. Off the diagonal,
+\eqref{c:deletion} also gives
+\[
+ 36(\tr C_i C_j)^3\ge48\kappa\ge55g^2+1-R_{ij}>55g^2+1-1/z,
+\]
+which yields \eqref{c:trace}.
+
+Assume \(g>0\), so no row vanishes. Normalize the rows of \(B\) to length one. Denote
+the resulting permanent by \(P\), and put \(u=|P|^2=g^2/\kappa\). For any two unit
+rows \(v,w\), writing \(c=|v^*w|^2\), expansion along the other row gives
+\[
+ u\le\sum_{r<s}|v_rw_s+v_sw_r|^2
+    =1+c-2\sum_r|v_rw_r|^2\le1+c/3\le4/3.
+\]
+The last two inequalities use \(c\le3\sum_r|v_rw_r|^2\) and \(c\le1\). Write
+\(P=v^{\mathsf T}Nw\), where the hollow symmetric matrix \(N\) has the complementary
+entry of the third row in each off-diagonal position. Its Hilbert--Schmidt norm
+squared is two. Replacing either of the pair by the other gives permanents
+\(P_{vv},P_{ww}\). The determinant of the restricted bilinear form obeys
+\[
+ |P^2-P_{vv}P_{ww}|\le\|\textstyle\bigwedge^2N\|\,\|v\wedge w\|^2
+       \le 1-c\le4-3u ,
+\]
+since the product of the top two singular values is at most half the sum of their
+squares.
+
+For clarity, the trace of the square used here can be computed in dimension three.
+For the unnormalized cross Gram \(B\) put \(L_{rs}=\per B[\widehat r,\widehat s]\),
+deleting the indicated row and column. The two matrices in \eqref{c:pair} have equal
+traces of squares by cyclicity, and
+\[
+       9D\,\tr ((F_j F_i^*)^2)
+          =\tr ((B L^{\mathsf T})^2).
+\]
+To see this, let \(U_i\) have the rescaled roots as columns, and \(V_i\) have in
+column \(r\) the symmetrized product of the other two roots multiplied by \(\sqrt2\).
+Then \(F_i=U_i V_i^{\mathsf T}/\sqrt{3P_i}\), \(V_i^*V_j=L\). In \(BL^{\mathsf T}\)
+entry \(rs\) is the permanent with row \(s\) replaced by row \(r\). Every term of the
+trace of its square scales by the product of the squared row lengths, namely
+\(D\kappa\). With normalized rows the three diagonal terms equal \(P^2\), and each of
+the six others differs from \(P^2\) by at most \(4-3u\). The modulus is at least
+\(9u-6(4-3u)\). Since \(\|T\|_{\rm HS}^2\ge|\tr T^2|\), each intermediate term in
+\eqref{c:pair}, including its factor nine, is at least \(27g^2-24\kappa\). Adding the
+two bounds and the final \(g^2\) proves the asserted estimate for \(R_{ij}-1\).
+
+\subsection{A common covariance for varying sublists}\label{c:covariance}
+
+Let \(\beta=3/2,\ c=.5588\), with all finite decimals in this proof interpreted as
+rationals. Use \(\GM\) for geometric mean. For \(S\succeq0\) put
+\[
+ s_i(S)=(6/P_i)^{1/3}\GM_\ell(u_{i\ell}^*S u_{i\ell})
+       =\inf_{C_i\in\mathcal C_i}\tr (C_iS).
+\]
+The last equality is AM--GM, with a limit if a factor vanishes.
+
+\begin{lemma}[Common covariance]\label{c:fieldlemma}
+Let \(U\) be any random sublist with inclusion probabilities \(A_i\). The inclusion
+events may be dependent. For every symmetric nonnegative array \(w\) with row sums
+\(A_i\) and support in \(a_{ij}>0\),
+\begin{equation}\label{c:field}
+ \mathbb E\log R_U\ \ge\
+ \beta\left[\sum_i A_i\log(c A_i)+
+ \sum_{ij} w_{ij}\log(a_{ij}/w_{ij})\right].
+\end{equation}
+Zero masses contribute zero. The sum includes diagonal entries and both orders off
+the diagonal.
+\end{lemma}
+
+\subsubsection*{Radial estimate}
+
+We first prove the radial estimate needed for Lemma~\ref{c:fieldlemma}. Replace the
+squared modulus of a unit linear factor by the mean-one function
+\[
+ B(x)=\begin{cases}
+ e^{3x/4}/4,&0\le x\le1/3,\\
+ 3x e^{1/4}/4,&x\ge1/3 .
+ \end{cases}
+\]
+For a mean-one exponential \(Y\), integration gives \(\mathbb E B(Y)=1\). The ratio
+\(B(x)/x\) decreases to a constant below one. Replacing the factors \(|u^*z|^2\) by
+\(B(|u^*z|^2)\) one at a time gives a lower bound on the integral. Indeed, condition
+on the coordinates perpendicular to \(u\). The other factors, including those already
+replaced, have product with nondecreasing circular means in the remaining complex
+coordinate. The log of each unreplaced factor is subharmonic, and \(s\mapsto\log
+B(e^s)\) is convex nondecreasing, also at its corner. Convex nondecreasing
+composition, summation and exponentiation give the submean property for the product.
+One can first regularize the logarithms of linear squares by adding a positive
+constant to each square and then take the limit. For a continuous subharmonic
+function, smoothing and integrating its nonnegative Laplacian on disks gives
+monotonicity of circular means. Thus the single sign change of \(x-B(x)\) from
+negative to positive and its zero integral against \(e^{-x}dx\) prove the comparison.
+
+Put \(Y_0(v)=v-1-\log v\). The scalar estimate is
+\begin{equation}\label{c:radial}
+\begin{aligned}
+ J(v):=\mathbb E\log B(vY)
+ &=-\log4+\tfrac34v(1-e^{-1/(3v)})+
+ \int_{1/(3v)}^\infty e^{-x}\frac{dx}{x}\\
+ &\ge \tfrac12[1+\log(2c_1Y_0(v))],\qquad v>1,\quad c_1=.6151 .
+\end{aligned}
+\end{equation}
+The formula follows by integration by parts. In the variable \(\log Y_0\) the
+derivative of \(J\) is
+\[
+ \frac34\big(v-(v-1)e^{-1/(3v)}\big)\frac{Y_0(v)}{v-1}.
+\]
+Both factors depending on \(v\) are positive and increasing. For the first use
+\(e^{1/(3v)}-1>(v-1)/(3v^2)\), and for the second use decrease of \(\log v/(v-1)\).
+The routine \file{radial} in \file{check\_constants.py} bounds the derivative at
+\(3.99\) between \(.499\) and \(1/2\), and at \(4\) between \(1/2\) and \(.501\). The
+difference between the two sides of \eqref{c:radial} therefore has its unique minimum
+in this interval. The width in \(\log Y_0\) is below \(.005\) and the slack at \(4\)
+exceeds \(.00003\). The loss to the minimum is at most \(.001\cdot.005\).
+
+For details of the constants, the exponential integral at \(t=1/12\) is
+\(-\gamma-\log t-\sum_{j\ge1}(-t)^j/(j\,j!)\).
+This follows by differentiation and the limit at zero from \(\int_0^\infty e^{-x}\log
+x\,dx=-\gamma\). The latter identity also follows by integrating
+\((1-x/n)_+^{n-1}\log x\), giving \(\log n-\sum_{j=1}^n1/j\), then using dominated
+convergence. For \(n=1024\) the difference \(\sum_{j=1}^n1/j-\log n-\gamma\) is
+\(\sum_{k\ge n}\int_k^{k+1}(x-k)x^{-2}dx\ge1/(2(n+1))\). This yields the checked
+upper bound \(\gamma<.57722\). Alternating exponential series and the geometric
+remainder of the logarithm series enclose all the values used in \eqref{c:radial}.
+
+\subsubsection*{Optimization}
+
+\begin{proof}[Proof of Lemma~\ref{c:fieldlemma}]
+Given \(S\succeq0\), solve \(S^2=V-I-\log V,\ V\succeq I\) spectrally. For each unit
+\(u\), \(v=u^*Vu\) satisfies \(Y_0(v)\ge(u^*Su)^2\). Indeed the square root of
+\(Y_0\) is concave on \([1,\infty)\), as \(2Y_0(v)\le(v-1)^2\) by differentiation, so
+apply scalar Jensen in an eigenbasis. Change the Gaussian measure to covariance
+\(\mathbb E[zz^*]=V\) in the integral of the replaced factors. Jensen's inequality
+for its logarithm charges the relative entropy \(\tr (V-I-\log V)=\tr S^2\). Under
+this law \(|u^*z|^2\) has the distribution of \(vY\). Summing \eqref{c:radial} over
+three roots and subtracting \(\log P_i\) cancels the normalization, since
+\(3c_1/6^{2/3}\ge c\). This gives, for the same \(S\) on every sublist,
+\begin{equation}\label{c:entropyfield}
+ \mathbb E\log R_U\ge
+ \beta\sum_i A_i[1+\log(c\,s_i(S)^2/\beta)]-\tr S^2.
+\end{equation}
+If a positive-mass packet has zero exposure the right side is interpreted as
+\(-\infty\).
+
+Omit zero-mass vertices, and assume at least one remains. Minimize
+\[
+             \left\|\sum_i y_i C_i\right\|_{\rm HS}^2
+                   -2\sum_i A_i\log y_i\quad(y_i>0,\ C_i\in\mathcal C_i).
+\]
+By \eqref{c:trace} and nonnegative cross terms the squared norm dominates \(\sum
+y_i^2\). On a sublevel set all \(y_i\) are bounded above and away from zero. Each
+\(C_i\) then has bounded trace, so its three positive parameters are bounded above
+and away from zero. This proves existence. At a minimizer put \(S=\sqrt\beta\sum y_i
+C_i\). Differentiation in \(y_i\) and the one-sided derivative along every segment in
+\(\mathcal C_i\) give
+\[
+ \tr (C_i S)=s_i(S)=\sqrt\beta A_i/y_i,\qquad
+ \tr S^2=\beta\sum_i A_i .
+\]
+Consequently \eqref{c:entropyfield} is at least \(\beta\sum A_i\log(c A_i/y_i^2)\).
+By \eqref{c:trace},
+\(\sum_{ij}y_i y_j a_{ij}\le\sum_i A_i=\sum_{ij}w_{ij}\).
+The log-sum inequality gives \(\sum w_{ij}\log(y_i y_j a_{ij}/w_{ij})\le0\), which
+proves \eqref{c:field}. The case of an empty active list is immediate.
+\end{proof}
+
+\subsection{Combining the field with matchings}\label{c:combining}
+
+Let \(\mathcal M_T(w)\) denote the sum of products of weights over matchings on
+\(T\), including the empty matching. A matching contributes the product of its edge
+weights. We use the following estimate.
+
+\begin{lemma}[Matching bound]\label{c:matchlemma}
+For every sublist \(T\) of normalized split cubics, set \(W_{ij}=W(g_{ij})\). Then
+\begin{equation}\label{c:match}
+\begin{gathered}
+ R_T^\lambda\ge\mathcal M_T(\lambda W),\qquad \lambda=11/5,\\
+ W(g)=\tfrac32(.983)\{2vg-(.86+.48v^2)v^2\},\qquad
+ v=\min(g/.89,.2357).
+\end{gathered}
+\end{equation}
+\end{lemma}
+
+Section~\ref{c:matching} proves the lemma independently of any counterexample
+assumption. Write \(H(p)=-p\log p-(1-p)\log(1-p)\) and use natural logarithms
+throughout.
+
+\subsubsection*{Matching entropy}
+
+\begin{lemma}[Entropy of a matching]\label{c:mentropy}
+Given nonnegative proposed edge probabilities \(\nu_e\), put \(m_i'=\sum_j\nu_{ij}\),
+\(C_e=m_i'+m_j'-\nu_e\) for \(e=ij\). If all \(C_e<1\) on the support, there exists a
+law on matchings with these probabilities and entropy at least
+\begin{equation}\label{c:entropy}
+ \sum_e\nu_e[1-\log\nu_e-D_0(C_e)],\qquad
+ D_0(c)=1+(1-c)\log(1-c)/c,\quad D_0(0)=0 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+In fact \(D_0(c)=\int_0^1-\log(1-sc)\,ds\) is increasing and at most \(c\), the
+latter by its series \(\sum_{k\ge1} c^k/[k(k+1)]\).
+
+Discard zero probabilities. At each \(s\in(0,1]\), the marginal vector \(s\nu\) is
+interior to the feasible set. Assign events to edges in sequence in the unit
+interval, avoiding the events already assigned to incident edges. Their occupied
+length is at most \(s(C_e-\nu_e)<1-s\nu_e\). This works also for small perturbations
+of the proposed marginals. Thus a positive law is feasible, by mixing in a little of
+the uniform law after adjusting the marginals.
+
+The entropy maximizer is positive by the infinite initial slope at zero. Lagrange
+multipliers give its probabilities proportional to \(\prod_{e\in M}b_e(s)\). The
+Jacobian of the marginals in the log activities is the covariance matrix of the
+indicators, positive definite by the empty and one-edge matchings. The inverse
+function theorem gives differentiability. The derivative of maximum entropy is
+\(-\sum_e\nu_e\log b_e(s)\) by differentiating \(\log\mathcal
+M(b(s))-s\sum_e\nu_e\log b_e(s)\). Adding \(e\) to matchings with both endpoints free
+shows
+\[
+  s\nu_e=b_e(s)\Pr(\text{both free})\ge b_e(s)(1-sC_e).
+\]
+ Integrate from zero, where entropy tends to zero, to obtain \eqref{c:entropy}.
+\end{proof}
+
+\subsubsection*{Random selection}
+
+Use inclusion probabilities \(A_i\) with \(A_i+m_i'\le1\). Let \(P_A\) be the product
+law of a subset with these inclusion probabilities. From supermultiplicativity and
+\eqref{c:match},
+\begin{equation}\label{c:selection}
+ R^\lambda\ \ge\sum_{U,M:\, U\cap V(M)=\varnothing}
+ P_A(U)\,R_U^\lambda\prod_{e\in M}\lambda W_e .
+\end{equation}
+Use the matching law of \eqref{c:entropy}. Given the matching, include the unmatched
+vertices independently with probabilities \(A_i/(1-m_i')\). The resulting marginals
+of \(U\) are \(A_i\), and the conditional entropy of \(U\) given the matching is
+\(\sum_i(1-m_i')H(A_i/(1-m_i'))\). The log-sum inequality in \eqref{c:selection}
+therefore gives
+\begin{equation}\label{c:lower}
+\begin{aligned}
+ \log R\ge{}&\mathbb E\log R_U\\
+ &+\lambda^{-1}\bigg[\sum_e\nu_e\big(1+\log(\lambda W_e/\nu_e)-D_0(C_e)\big)
+ -\sum_i I(A_i,m_i')\bigg],
+\end{aligned}
+\end{equation}
+where
+\[
+\begin{aligned}
+ I(A,m)&=H(A)-(1-m)H(A/(1-m))\\
+       &=(1-A-m)\log(1-A-m)-(1-A)\log(1-A)-(1-m)\log(1-m).
+\end{aligned}
+\]
+This function vanishes on either coordinate axis and is increasing and convex in
+either argument separately, by differentiation. For \(0<M<1,\ m\le M,\ A\le1-M\) and
+\(\delta,p\ge0\), convexity implies
+\begin{equation}\label{c:conflict}
+ I(A,m)\le (m/M) I(A,M)
+ \le \delta p\,m+[I(A,M)-\delta p M]_+ .
+\end{equation}
+We use this form to keep track of the actual incident matching probability.
+
+\subsubsection*{Edge contributions to the lower bound}
+
+Choose vertex profiles \(\sigma_i=\sigma(p_i)>0,\ M_i=M(p_i)\in(0,1/2),\
+\delta_i=\delta(p_i)\ge0\), specified in Section~\ref{c:verification}. Independently
+on each edge choose numbers \(\xi,\eta,\alpha_i,\alpha_j\) satisfying
+\begin{equation}\label{c:trials}
+ 0\le\lambda\xi\le\min(M_i/p,M_j/q),\qquad
+ 0\le\eta\le\alpha_r,\quad p_r\alpha_r\le1-M_r\quad(r=i,j).
+\end{equation}
+The \(\alpha_r\) here may depend on the edge. Use
+\[
+ \nu_{ij}=\lambda h\xi,\quad w_{ij}=h\eta,\quad
+ A_i=\sum_{j\ne i}h_{ij}\alpha_i^{ij},\quad T_i=\sum_{j\ne i}w_{ij},
+ \quad w_{ii}=A_i-T_i ,
+\]
+where \(h_{ij}=\Pr(i\to j)\) off the diagonal. Set flows to zero on absent edges.
+Then \(m_i'\le M_i,\ T_i\le A_i\le1-M_i\) and all constraints for \eqref{c:field},
+\eqref{c:entropy}, \eqref{c:lower} hold.
+
+Apply Jensen's inequality to the positive part in \eqref{c:conflict} at \(A_i\),
+averaging over neighbors with weights \(h_{ij}/p_i\). Since \(A_i=\sum_{j\ne
+i}(h_{ij}/p_i)p_i\alpha_i^{ij}\), this gives
+\[
+ I(A_i,m_i')\le\delta_i p_i m_i'
+ +\sum_{j\ne i}h_{ij}\big[I(p_i\alpha_i^{ij},M_i)/p_i-\delta_iM_i\big]_+.
+\]
+For \eqref{c:field} write
+\[
+ A_i\log A_i-w_{ii}\log w_{ii}=A_iH(T_i/A_i)+T_i\log T_i.
+\]
+The first term is bounded below by \(\sum_j h_{ij}\alpha_i^{ij}
+H(\eta_{ij}/\alpha_i^{ij})\) by concavity of the entropy perspective. Bound the
+second from below by the tangent at \(p_i\sigma_i\), namely
+\(T_i(1+\log(p_i\sigma_i))-p_i\sigma_i\). All formulas extend to zero masses by
+continuity. Put
+\[
+ \omega=\max\{1,(55-(1-z)/(zg^2))/36\},\qquad \Phi=\omega/g.
+\]
+Since \(a_{ij}/\sqrt{xy}=t\Phi^{1/3}\), collecting terms in \eqref{c:lower} proves
+\begin{equation}\label{c:logR}
+ \log R\ge 2\sum_{i<j}h_{ij}(L_F+L_M),
+\end{equation}
+where the two contributions per unit of directed probability are
+\begin{equation}\label{c:prices}
+\begin{aligned}
+ L_F={}&\tfrac12\sum_{r=i,j}\Big[
+  \beta\{\alpha_r(\log c+H(\eta/\alpha_r))+\eta\log\sigma_r-\sigma_r\}\\
+ &\hspace{32mm}-\lambda^{-1}\,[I(p_r\alpha_r,M_r)/p_r-\delta_r M_r]_+\Big]\\
+ &+\beta\eta(1+\log t-\log\eta)+\tfrac12\eta\log\Phi,\\
+ L_M={}&\tfrac12\xi\big\{1+\log(W(g)/(h\xi))
+ -D_0(M_i+M_j-\lambda h\xi)-\delta_i p-\delta_j q\big\}.
+\end{aligned}
+\end{equation}
+Here we used monotonicity of \(D_0\), subtracting the shared edge once in the
+conflict mass. A zero \(\xi\) gives \(L_M=0\).
+
+\subsection{Constraints on an edge of the permanent law}\label{c:constraints}
+
+A normalized off-diagonal cofactor \(c_{ij}\) of a nonnegative symmetric matrix with
+unit diagonal is the sum of the weights of simple open paths from one marked vertex
+to the other, multiplied by the permanent on the unused vertices, divided by the full
+permanent. Indeed, deleting a row and the opposite column leaves one open path and a
+permutation of the other vertices. On a positive edge \(c_{ij}=h/g=\sqrt X\).
+
+\subsubsection*{Alternating paths}
+
+Here is a vector representation that will also be used for induced submatrices. Hold
+out a collection of disjoint oriented odd cycles of length at least three. On each
+subset \(T\) of the remaining vertices put the sum of weights of perfect matchings on
+\(T\), multiplied by the square root of the weight of the held-out cycles divided by
+\(\sqrt Z\). Use separate coordinates for different held-out collections. More
+explicitly, for a held-out collection \(\mathcal O\) of weight \(w(\mathcal O)\), the
+coordinate at \(T\) is
+\[
+ \sqrt{\frac{w(\mathcal O)}{Z}}
+ \sum_{M\text{ perfect on }T}\prod_{ij\in M}g_{ij}.
+\]
+The resulting vector has squared norm one. Two perfect matchings of the same set
+superimpose to give even cycles, with two colorings for the two orientations on each
+cycle of length at least four, and one coloring on a doubled edge. Unused vertices
+are fixed.
+
+Let \(U_i\) lower the inclusion bit of \(i\) in this vector (move the coefficient of
+\(T+i\) to \(T\) for \(i\notin T\)), and let \(V_i\) raise it. We use \(U_i,V_i\) for
+the resulting vectors, taking zero on summands with \(i\) held out. They are
+orthogonal, of squared norms \(e_i=\Pr(i\text{ on an even cycle})\) and
+\(f_i=1-p_i\), respectively. For \(i\ne j\),
+\[
+ \langle U_i,U_j\rangle=\langle V_i,V_j\rangle,\qquad
+ \langle U_i,V_j\rangle=\langle V_i,U_j\rangle .
+\]
+The first pair counts even-length open paths in the normalized cofactor and the
+second counts odd-length ones. Indeed, the path in the superposition of the two
+matchings has endpoints of different colors in the first pair and of the same color
+in the second. The first color is prescribed in each product. Alternating along the
+path determines its colors and the subset, with closed components counted as above.
+Thus both \(\langle U_i,U_j+V_j\rangle\) and \(\langle V_i,U_j+V_j\rangle\) equal
+\(c_{ij}\). As \(\|U_j+V_j\|^2=e_j+f_j\le1\), Bessel's inequality gives
+\(X/e_i+X/f_i\le1\). Using \(e_i\le p\) and interchanging the marks yields
+\begin{equation}\label{c:bessel}
+ X\le e_i f_i/(e_i+f_i)\le p(1-p),\qquad X\le q(1-q).
+\end{equation}
+Also the Gram matrix of \((U_i+V_i)/\sqrt2\) has the desired off-diagonal cofactors
+and diagonal \((e_i+f_i)/2\). The normalized cofactor matrix has diagonal \(f_i\), so
+is this Gram matrix plus the diagonal \((f_i-e_i)/2\). This last assertion holds also
+for vanishing closing edges.
+
+Write \(o\) for the fraction of the arrow \(i\to j\) lying on odd cycles. Then
+\begin{equation}\label{c:parity}
+ 0\le o\le 1-d,\qquad
+ o^2X\le(p-m)(q-m),\qquad
+ (1-o)^2 X\le z(m-2ho).
+\end{equation}
+The first bound follows since a transposition is even in length. For the second
+inequality, an even-length open path is counted in \(\langle U_i,U_j\rangle\). On
+common coordinates, prior to the shifts the first matching set contains \(i\) but
+omits \(j\), with the reverse for the second. The squared masses are bounded by the
+probabilities of one moving and the other fixed. For an odd-length path use \(\langle
+U_i,V_j\rangle\), where the two original sets contain both or neither.
+Cauchy--Schwarz bounds the squared inner product by \(z\) times the probability of
+both being on even cycles. Among joint movements the two opposite odd arrow events
+are disjoint and have total mass \(2ho\). This proves \eqref{c:parity}.
+
+\subsubsection*{Two independent permutations}
+
+We need the switching estimate
+\begin{equation}\label{c:switch}
+ |z-(1-p)(1-q)|\le X.
+\end{equation}
+Expand the difference times \(Z^2\) in pairs of perfect matchings of the bipartite
+row and column vertices, colored red and blue. Compare both diagonal edges \(ii,jj\)
+in red with \(ii\) red and \(jj\) blue. If the two marked edges are in different
+alternating components, switch the colors in the component of \(jj\) to cancel,
+including doubled edges.
+
+When they are on the same circuit remove them. With both marks red, two paths joining
+opposite rows to columns remain. With different colors, one joins the rows and one
+the columns. In either case switch the path containing row \(i\) to obtain a red
+minor missing row \(j\) and column \(i\), and a blue minor missing row \(i\) and
+column \(j\). This is injective for each of the two initial color patterns, since the
+unpaired paths are recovered from the unpaired endpoints. Both marked weights are
+one. Each uncancelled nonnegative sum is therefore bounded by the product of the
+opposite open minors, \(Z^2 X\), proving \eqref{c:switch}.
+
+Apply the lower side of \eqref{c:switch} after setting \(g_{ij},g_{ji}\) to zero. The
+permanent is multiplied by \(1-(2-d)h\), the three fixed-event numerators are
+unchanged, and the off-diagonal minor loses the one-edge open path, leaving
+\((1-d)Z\sqrt X\). Hence
+\[
+       [1-(2-d)h]z-(1-p)(1-q)\ge-(1-d)^2X.
+\]
+With
+\[
+ n=\frac{z-(1-p)(1-q)}X,\qquad r=\sqrt{\frac{(p-m)(q-m)}X},
+\]
+this gives the first lower bound in
+\begin{equation}\label{c:nr}
+ 1\ge n\ge\max\{1-2(1-d)^2,\ 1-2(1-d)r\}.
+\end{equation}
+Indeed \(hz=dX\). For the other lower bound use \(zm/X=n+r^2\) and \eqref{c:parity},
+giving \(n+r^2\ge(1-o)^2+2do\). When \(r<1-d\) the right side decreases up to \(r\)
+and \(o\le r\). When \(r\ge1-d\) the first bound suffices.
+
+\subsection{An upper bound for the permanent}\label{c:permanent}
+
+Set
+\[
+\begin{gathered}
+ \tau=29/64,\quad b_0=19/64,\quad B(p)=H(p)/p,\quad
+ k(p)=2\log(2)/3+p/12,\\
+ A_j(t)=\frac{1+t^{-j}}j\log(1+t^j),\qquad W_j(t)=A_j(t)-\log t .
+\end{gathered}
+\]
+The low set \(L\) consists of the vertices with \(p_i\le\tau\). The other vertices
+form the high set \(H\). Subscripts indicate these classes. Define
+\[
+ \theta=
+ \begin{cases}
+  1-d,&z\le\tau,\\
+  \min\{1-d,\ \max(1,z/(2(z-\tau)))r\},&z>\tau.
+ \end{cases}
+\]
+Let \(D(a\Vert b)=a\log(a/b)+(1-a)\log((1-a)/(1-b))\), with the usual endpoint
+limits. We will show
+\begin{equation}\label{c:logZ}
+ \log Z\le 2\sum_{i<j}h_{ij}U_{ij},
+\end{equation}
+where \(U_{ij}\) is given according to the types of the two endpoints by
+\begin{equation}\label{c:upper}
+\begin{aligned}
+ U_{HH}&=\log t+\{B(p)+B(q)-2k(p)(1-x)-2k(q)(1-y)\}/4,\\
+ U_{LH}&=\log t+\{B(q)-(1-d)\min(b_0,B(q)/2-k(q))-D(d\Vert x)\}/2,\\
+ U_{LL}&=\log t+dW_2(t)+(1-d)b_0+\theta[W_3(t)-b_0]_+ .
+\end{aligned}
+\end{equation}
+We give the proof to make explicit both the entropy accounting and the range of
+validity of the low-vertex estimate.
+
+\subsubsection*{Random row order}
+
+For any law on permutations with row marginals \(v_i\), its entropy is at most
+\(\sum_i[\mathcal H(v_i)+T(v_i)]\), with \(\mathcal H\) the entropy of a finite law,
+\(\psi(z)=z\log z\), and
+\[
+ T(v)=\int_0^1\mathbb E\,\psi(\textstyle\sum_j v_j E_j)\,\frac{ds}{s},
+\]
+where the \(E_j\) are independent Bernoulli variables of mean \(s\). To see this,
+give rows independent uniform times and reveal them in increasing order. Predict the
+current destination by its marginal restricted to the available columns and
+normalized. Expected logarithmic loss bounds entropy by the chain rule and
+nonnegativity of relative entropy. Conditional on the entire permutation and current
+time \(1-s\), the actual destination stays available and all other columns are
+independently available with probability \(s\). Averaging the log normalizer over the
+actual destination yields the integral above, by summing \(v_j\mathbb
+E[E_j\log(\sum_l v_l E_l)]/s\).
+
+For \(v=(1-u,u a_1,\ldots,u a_l)\), \(\sum a_j=1\),
+\begin{equation}\label{c:row}
+ -T(v)\ge\tfrac12 H(u)+u k(u)(1-\textstyle\sum a_j^2).
+\end{equation}
+For one off-diagonal destination the integral gives equality. Put \(Y=\sum a_j E_j\),
+\(S_0=1-\sum a_j^2\). Compare with the endpoint chord at \(Y=0,1\). With the diagonal
+present, the additional chord gap for \(\psi(1-u+uY)\) is at least \(u^2Y(1-Y)/2\),
+since \(\psi''\ge1\) on \((0,1]\). Now \(\mathbb E Y(1-Y)=s(1-s)S_0\), so the
+integral contributes at least \(u^2 S_0/12\).
+
+With the diagonal absent the chord gap is \(u(-Y\log Y)=uY(1-Y)\rho(Y)\) with
+\(\rho(y)=-\log(y)/(1-y)\). This function is convex decreasing, by integrating
+\(1/(y+(1-y)t)\) in \(t\) on \([0,1]\). The measure weighted by \(Y(1-Y)(1-s)/s\) has
+mass \(S_0/3\) and mean of \(Y\) at most \(1/2\) if its mass is positive. In fact
+expand \(Y(1-Y)=\sum_{j\ne l}a_j a_l E_j(1-E_l)\). Conditioning on these bits and
+averaging the two orders gives \((a_j+a_l)/2+s(1-a_j-a_l)\), with \(s\) now having
+density \(3(1-s)^2\) of mean \(1/4\). Jensen gives an average of at least
+\(\rho(1/2)=2\log 2\). This proves \eqref{c:row}, including the zero-mass case by
+continuity.
+
+\subsubsection*{Paths between high vertices}
+
+The entropy of the permutation plus its expected log weight equals \(\log Z\). Reveal
+each path starting at a high vertex and ending at the next high vertex. A high
+fixation is a path of one arrow. This is equivalent to specifying all cycles meeting
+the high set. The endpoints form a permutation on the high set. Let \(\widehat h_i\)
+denote its row marginals. Denote the off-diagonal arrow masses on exposed paths by
+\(u_{ij}\) and the remaining arrow masses by \(r_{ij}=h_{ij}-u_{ij}\). Each table is
+symmetric by inversion.
+
+The entropy of the exposed collection is at most the sum of the entropies of the
+individual paths plus \(\sum_{i\in H}T(\widehat h_i)\). Indeed reveal the endpoints
+first, apply the preceding row bound and use conditional subadditivity for the paths,
+keeping only each path's own endpoint for its conditioning.
+
+Encode the first arrow of each path with its true marginal, then predict subsequent
+arrows out of a low vertex \(j\) by the full off-diagonal prior
+\(x_{jk}=h_{jk}/p_j\), stopping on arrival at a high vertex. Immediately after a
+first arrow \(i\to j\) with \(j\) low, use the true probability \(d\) of returning to
+\(i\), distributing the rest proportionally to the other prior probabilities. This
+saves \(D(d\Vert x_{ji})\) conditionally. If \(x_{ji}=1\) the return is forced.
+Including expected log weights, and using symmetry to replace sums of
+\(\log(g_{ij}/x_{ij})\) by sums of \(\log t_{ij}\), bounds this part by
+\begin{equation}\label{c:paths}
+ \sum_{i\ne j}u_{ij}\log t_{ij}+
+ \sum_{i\in H}\{H(p_i)+T(\widehat h_i)\}
+ -\sum_{i\in H,j\in L}h_{ij}D(d_{ij}\Vert x_{ji}).
+\end{equation}
+
+At a high vertex use \(p\) for its movement in this paragraph. Let \(v\) be the
+vector of direct arrows to other high vertices, with mass \(a\). Let \(e=p-a\) be the
+mass entering the low set, \(\rho\) the part of \(e\) returning to the original
+vertex, and \(w=e-\rho\). The compressed movement is \(u=p-\rho=a+w\). Its
+off-diagonal vector is \(v\) plus a vector of mass \(w\). The homogeneous function
+\(\sum v_j-\sum v_j^2/\sum v_j\) is superadditive by Cauchy--Schwarz. Writing
+\(D_*=\sum v_j^2/a^2\) if \(a>0\) and zero otherwise, \eqref{c:row} gives a spread
+penalty of at least \(k(u)a(1-D_*)\). Its shortfall from \(k(p)\sum_j v_j(1-v_j/p)\)
+is
+\[
+ \rho a(1-D_*)/12+k(p)a D_*e/p\le k(p)\rho a/p+k(p)w .
+\]
+Moreover \(\tfrac12[H(u)-uB(p)]\ge\tfrac12(1+p/2)\rho u/p\ge k(p)\rho a/p\).
+For the first step use
+\(B(u)=1-\log u-\sum_{j\ge2}u^{j-1}/(j(j-1))\), retaining the first term of the
+series difference and using \(-\log(u/p)\ge1-u/p\). The case \(u=0\) follows by
+continuity. We obtain
+\begin{equation}\label{c:compressed}
+\begin{aligned}
+ H(p)+T(\widehat h_i)\le{}&
+ \sum_{j\in H\setminus\{i\}}h_{ij}\{B(p)/2-k(p)(1-x_{ij})\}\\
+ &+eB(p)-w[B(p)/2-k(p)].
+\end{aligned}
+\end{equation}
+The mass of first arrows to low vertices that do not return immediately is
+\(\sum_{j\in L}h_{ij}(1-d_{ij})\). This equals \(w\) plus the mass of returns through
+at least two low vertices. Each such return uses at least one interior low-to-low
+arrow. Hence replacing the last term of \eqref{c:compressed} by
+\(-\sum_{j\in L}h_{ij}(1-d_{ij})\min\{b_0,B(p)/2-k(p)\}\)
+is valid at a total added cost of at most \(b_0\sum_{i,j\in L}u_{ij}\). This also
+holds if the bracket is negative. Together with \eqref{c:paths} this gives the two
+terms of \eqref{c:upper} involving high endpoints, allowing that added cost on the
+low edges.
+
+\subsubsection*{Residual cycles}
+
+Conditional on the exposed paths, the remaining permutation has the permanent law on
+the available low vertices. Complete it to a random map by keeping all moved arrows
+and assigning each fixed vertex an independent destination with the full prior
+\(x_{ij}\), even permitting unavailable targets. By the entropy chain rule, the
+residual entropy is the map entropy minus the entropy of completion given the
+permutation, plus the permutation entropy given the map. Predicting the map by the
+product of the priors bounds the first difference, after averaging, by \(-\sum
+r_{ij}\log x_{ij}\).
+
+For a given map, choose which of its directed cycles inside the available set belong
+to the permutation. They are disjoint. Their posterior inclusion events are
+independent with odds \(\prod_{ij\in c}g_{ij}/x_{ij}=\prod_{ij\in c}t_{ij}\), since
+all other rows are fixed. The equality of the two products follows by cancellation of
+the successive factors \(\sqrt{p_i/p_j}\). Thus given the paths, a cycle with
+inclusion probability \(\mu_c\) averaged over the map costs \(\mu_c J_*(\prod_{ij\in
+c} t_{ij}^{-1})\) in conditional entropy, where
+\[
+       J_*(v)=(1+v)\log(1+v)-v\log v .
+\]
+Indeed the entropy of a Bernoulli variable with odds \(1/v\) is \(J_*(v)/(1+v)\). The
+function \(J_*(e^s)\) is convex since its second derivative is
+\(v[\log(1+1/v)-1/(1+v)]\) for \(v=e^s\). On a cycle of length \(j\), Jensen's
+inequality gives
+\[
+ J_*\Big(\prod_{ik\in c} t_{ik}^{-1}\Big)
+ \le \frac1j\sum_{ik\in c} J_*(t_{ik}^{-j})
+ =\sum_{ik\in c}W_j(t_{ik}).
+\]
+Thus the charge per arrow is \(W_j(t)\). This decreases in \(j\) by differentiation,
+using \(v\log v\log(1+1/v)\le J_*(v)\). For \(v<1\) the left side is negative, and
+otherwise use \(v\log(1+1/v)\le1\) and \(J_*(v)\ge\log v\).
+
+Every transposition between low vertices is residual. After including log weights and
+the added cost from \eqref{c:compressed}, the contribution per directed low edge, in
+addition to \(h\log t\) for all arrows, is at most
+\begin{equation}\label{c:residual}
+ hd W_2(t)+(r_{ij}-hd)W_3(t)+(h-r_{ij})b_0.
+\end{equation}
+It remains to prove \(0\le r_{ij}-hd\le h\theta\).
+
+\subsubsection*{Sharpening the residual bound}
+
+The upper bound with \(1-d\) is immediate. Suppose \(z>\tau\). For each collection of
+exposed cycles \(P\) leaving \(i,j\) available, let \(F\) be the other available low
+vertices. On those coordinates take the matrix of unnormalized cofactors of
+\(g[F,F]\), extending it by zeros to all low vertices other than \(i,j\). Sum these
+matrices with weights equal to the product of the weights of \(P\) divided by \(Z\),
+and call the sum \(K\). It is entrywise nonnegative. Its diagonal at \(k\) is the
+probability of three fixes \(i,j,k\), at least \(z-\tau\). In the Gram representation
+of Section~\ref{c:constraints}, the subtracted even mass, summed with the same
+weights and the submatrix permanents, is at most the probability that \(k\) moves, at
+most \(\tau\). Thus
+\begin{equation}\label{c:cofactor}
+ K\succeq(z/2-\tau)I .
+\end{equation}
+The bound is after summation, so no conditional movement bound is required.
+
+Let \(a,b\) be the vectors of entries from \(i,j\) to the other low vertices.
+Expanding the cycles containing a marked vertex, or the open path from \(j\) back to
+\(i\) with at least one interior vertex, gives
+\[
+ a^{\mathsf T}Ka\le p-m,\qquad b^{\mathsf T}Kb\le q-m,\qquad
+                g a^{\mathsf T}Kb=r_{ij}-hd .
+\]
+In the first two formulas the quadratic form is the probability of a residual
+movement at one mark with the other fixed. Add \((\tau-z/2)_+ I\) to \(K\). This
+makes the matrix positive semidefinite, increases the cross term weakly and
+multiplies each quadratic form on nonnegative vectors by at most
+\(1+(\tau-z/2)_+/(z-\tau)=\max(1,z/(2(z-\tau)))\).
+Cauchy--Schwarz now gives
+\[
+  r_{ij}-hd\le g\max\{1,z/(2(z-\tau))\}\sqrt{(p-m)(q-m)}
+  =h\max\{1,z/(2(z-\tau))\}r .
+\]
+Together with \(r_{ij}\le h\) this proves the bound with \(\theta\). Inserting it
+into \eqref{c:residual} finishes \eqref{c:logZ}.
+
+\subsection{Reduction to a scalar inequality}\label{c:reduction}
+
+On every positive edge of the shortest failure we have \eqref{c:edge},
+\eqref{c:joint}, \eqref{c:pairfix}, \eqref{c:bessel}, \eqref{c:nr} and \(g\le1\).
+Write \(U=U_{ij}\) from \eqref{c:upper}. It suffices to show that for each such edge
+there exist choices \eqref{c:trials} with
+\begin{equation}\label{c:gap}
+ L_F+L_M-U\ \ge\ 1/1024 .
+\end{equation}
+Indeed the vertex profiles will be common to the whole graph. Choose the trials
+independently on each edge. Summing \eqref{c:gap} in \eqref{c:logR} and
+\eqref{c:logZ} gives
+\[
+ \log R-\log Z\ge\frac{2}{1024}\sum_{i<j}h_{ij}
+                =\frac{1}{1024}\sum_i p_i>0,
+\]
+contradicting \eqref{c:deletion}. The positive margin is used within the
+shortest-failure argument. It does not assert this logarithmic surplus for lists that
+do not satisfy the deletion hypotheses.
+
+\subsection{Verification of the scalar comparison}\label{c:verification}
+
+Use \(\delta(p)=\min(.97,.56+1.2p)\). Interpolate \(\sigma,M\) linearly between the
+18 knots in Table~\ref{c:knots}. The common denominator of all three coordinates is
+\(4096\).
+
+\begin{table}[htbp]
+\centering
+\caption{Vertex profiles for the cubic comparison. Read down the left panel first.}
+\label{c:knots}
+\begin{tabular}{@{}rrr@{\hspace{2.6em}}rrr@{}}
+\toprule
+\(4096p\) & \(4096\sigma\) & \(4096M\) & \(4096p\) & \(4096\sigma\) & \(4096M\) \\
+\cmidrule(r){1-3}\cmidrule(l){4-6}
+    0 &  532 &    0 & 1229 & 3359 & 1102 \\
+    4 &  778 &   20 & 1434 & 3645 &  999 \\
+   41 & 1065 &  193 & 1638 & 3973 &  877 \\
+  164 & 1597 &  651 & 2048 & 4178 &  655 \\
+  307 & 2007 &  950 & 2458 & 4137 &  451 \\
+  410 & 2212 & 1085 & 2867 & 4055 &  279 \\
+  614 & 2540 & 1135 & 3277 & 3809 &  139 \\
+  819 & 2949 & 1147 & 3686 & 3523 &   74 \\
+ 1024 & 3195 & 1147 & 4096 & 3441 &    6 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The inequalities \(1/8\le\sigma\le9/8,\ 0<M\le(1-.9p)/2\) for \(p>0\), and the
+monotone nonincrease of \(M(p)/p\), follow at the knots and on each segment. For the
+last assertion use that the ratio of an affine function to \(p\) is monotone on a
+positive interval, with direction fixed by the endpoints.
+
+\subsubsection*{Both tails}
+
+If \(0<t\le1/64\), \eqref{c:bessel} gives \(p\le q\le t^2\le1/4096\). Thus
+\(z\ge1-2/4096>2\tau\), \(\theta\le r\le t\), and \(g=d\sqrt{pq}/(zt)\le t/z\). Here
+\(M(p)=5p\), \(\sigma(p)\le.145\), and \(W(g)/g^2>1.70\). Take
+\(\eta=\alpha_i=\alpha_j=0,\ \xi=1.6d\). This is admissible since
+\(\lambda\xi\le3.52<5\). Then \(W(g)/h=(W(g)/g^2)d/z\ge1.70d\). Since \(D_0(c)\le
+c\), the two penalties inside the braces for \(L_M\) total at most \(12/4096\). Hence
+\[
+                L_F+L_M\ge-.22+.79d.
+\]
+On the low edge write \(D=\log t+b_0\) and
+\begin{equation}\label{c:low}
+ U=dA_2(t)+(1-d)D+\theta[A_3(t)-D]_+ .
+\end{equation}
+Now \(D\le-1,\ A_2,A_3\le.501\) using \(\log(1+x)\le x\). Since \(\theta\le1-d\), the
+right side of \eqref{c:low} is nondecreasing in \(D\). Thus
+\(U\le.501d-(1-d)+1.501/64\), sufficient even at \(d=1\), the worst difference.
+
+If \(t\ge 2^{16}\), take \(\eta=\alpha_i=\alpha_j=.9,\ \xi=0\). Here
+\(I(.9p,M)/p\le.9\log2\), by integrating its first derivative in \(A\),
+\(\log((1-A)/(1-A-M))\), and using \(M\le(1-.9p)/2\). Since \(\eta\log\sigma-\sigma\)
+is concave, evaluating at \(1/8,9/8\) gives \(L_F\ge1.35\log t-2.7\). Here
+\(\Phi\ge1\) since \(g\le1\). All upper bounds in \eqref{c:upper} are at most \(\log
+t+1\). For low edges use \(W_j(t)\le W_2(1)=\log2\) for \(j\ge2\), by the formula
+with \(J_*\) and its monotonicity. At high endpoints \(B(p)\le(\log2)/\tau\),
+\(k(p)<.55\). In the mixed term use either \(B(q)/2\) or \(B(q)/4+k(q)/2\) as an
+upper bound for the part beyond \(\log t\), according to the sign of the minimum in
+\eqref{c:upper}. This proves \eqref{c:gap} since \(.35\cdot16\log2>3.7+1/1024\).
+Routine \file{tails} in \file{check\_constants.py} checks the stated scalar
+constants.
+
+\subsubsection*{Enclosing the feasible region}
+
+The remaining check in \file{check\_edges.py} covers \(1/64\le t\le2^{16}\). It has
+four subdivision variables, \(p,q,t,d\). The whole ranges for the three types of
+edge, including the threshold on both sides, start with \(0\le d\le1\) and the
+consecutive intervals \([2^j,2^{j+1}]\) for \(-6\le j<16\). The faces \(p=0,\ q=1,\
+d=0\) are included for enclosures only. All estimates are for the actual positive
+edge, so strict inequalities such as \(z>0\) are available. We give the details of
+the enclosures to specify what the finite proof is testing.
+
+A subscript \(0\) or \(1\) on an interval variable denotes its lower or upper bound.
+Introduce \(\ell=X/p=q/t^2\), \(j'=X/q=p/t^2\). By \eqref{c:bessel}, \(\ell\le1-p,\
+j'\le1-q,\ j'\le\ell\), and \(X\le1/4\). These inequalities and \(p\le q\) tighten
+the initial box. Set \(a\le\sqrt X\le b\) using the intersection of the two ranges
+\(p\ell,qj'\). Starting with the first lower bound on \(n\) in \eqref{c:nr}, use
+\[
+      r=t\sqrt{(1-q-n\ell)(1-p-nj')}.
+\]
+The factors are \((p-m)/p\) and \((q-m)/q\), both in \([0,1]\). An upper bound for
+\(r\) gives another lower bound for \(n\) from \eqref{c:nr}. Five evaluations at most
+are used. The result is valid after each individual evaluation.
+
+In addition to \(z=(1-p)(1-q)+nX,\ z\le1-q\), use
+\begin{equation}\label{c:geometry}
+ z\ge d\sqrt X,\quad z(1-z)\ge7d^2 X,\quad z(z+p+q-1)\ge(2-d)dX .
+\end{equation}
+These follow from \eqref{c:joint}, \eqref{c:pairfix} and \(g\le1\). The second
+inequality bounds \(z\) between the two roots of a quadratic and gives
+\(28d^2X\le1\). The last bounds \(z\) from below by the nonnegative root, using
+\(p_1+q_1-1\) and a lower bound for the right side. The same joint movement bound
+gives
+\[
+ x\le1/(2-d),\qquad
+ g\le\frac{m}{(2-d)\sqrt X},\qquad
+ (2-d)g^2\le\frac{p+q-1}{\sqrt X}g+d .
+\]
+For the positive root of the last quadratic the code replaces the linear coefficient
+on the right by \(\max(0,p_1+q_1-1)/a\) when \(a>0\). It also uses
+\(g=x\sqrt{p/\ell}\). Two further intersections use \(zg=d\sqrt X,\ z(1+7g^2)\le1\).
+A bound needing division by a lower endpoint of zero is omitted. Finally \(h=g\sqrt
+X\), \(x=d\ell/z=g\sqrt{\ell/p}\), \(y=d j'/z=g\sqrt{j'/q}\), \(y\le x\). The upper
+bound for \(\theta\) has the form \(\min(1-d,C)\), using the upper endpoint for \(r\)
+and the lower endpoint for \(z\) in the decreasing factor, or \(C=1\) if that
+endpoint is at most \(\tau\).
+
+The following two lower bounds avoid subdividing in \(z\) or \(g\).
+
+\begin{itemize}
+\item For \(\Phi\) use \(\phi=1/g_1\), increased if possible by taking the maximum with
+\[
+              \min\{\sqrt{19/E}, (55-E/g_1^2)/(36g_1)\},
+          \qquad E\ge(1-z)/z .
+\]
+Indeed \(1/g\ge\sqrt{19/E}\) below \(g=\sqrt{E/19}\). Above this threshold the
+function \((55-E/g^2)/(36g)\) has no interior minimum, and its value at the threshold
+is \(\sqrt{19/E}\).
+
+\item The functions \(W(g)/g^2\) and \(W(g)/g\) are respectively decreasing and
+increasing on \(g>0\). This follows by differentiation on the two branches of
+\eqref{c:match}, using \(.86+.48(.2357)^2<.89\). For \(D_*\le d/z\), a first lower
+bound on \(W(g)/h\) is \(D_*W(g_1)/g_1^2\). With \(s=\sqrt X\), put
+\(G(s)=\max(g_0,D_*s)\le g\). Then \(W(g)/h\ge W(G(s))/(G(s)s)\), whose right side
+decreases in \(s\) on both branches. Thus \(W(G(b))/(G(b)b)\) is also a lower bound
+if \(G(b)>0\). Rounding \(G(b)\) down is allowed by monotonicity of \(W(g)/g\).
+\end{itemize}
+
+\subsubsection*{Testing a box}
+
+For each box select one admissible trial for \eqref{c:trials}. The selection
+heuristics are immaterial to correctness. They include bisection for the field
+variables and a truncated exponential for the matching variable. The function
+\file{comparison} checks the inequalities with these fixed trials on the whole box.
+
+For the vertex terms, \(I(p\alpha,M)/p\) is increasing in \(p\) by convexity and
+\(I(0,M)=0\). Use the upper endpoint for \(p\), increased to at least \(1/4096\), and
+round the product \(p\alpha\) upwards. Check admissibility against the largest \(M\).
+The residual cost after subtracting \(\delta M\) is convex in \(M\), so the lower
+bound for \(\delta\) and both endpoints of \(M\) suffice. The concave term
+\(\eta\log\sigma-\sigma\) uses both endpoints of \(\sigma\). Each profile is enclosed
+using the interval endpoints and all intervening knots. For the matching use the
+lower bounds on \(M/p,\ W/h,\ h\), and upper bounds on \(M\) and \(\delta p\) in the
+penalties. Taking zero instead of a negative matching contribution is allowed by
+\(\xi=0\).
+
+For high endpoints \(B\) decreases and \(k\) increases. Use upper bounds for
+\(B,x,y\) and lower bounds for \(k\) in \(U_{HH}\). In \(U_{LH}\) the function
+\(B-(1-d)\min(b_0,B/2-k)\) increases in both \(B,k\), so their upper bounds and the
+worse endpoint of \(d\) suffice. There is a useful joint improvement involving the
+relative entropy and the part of the field term left after using the lower bound
+\(\phi\) on \(\Phi\). Put
+\[
+ x_0\le\sqrt{\ell_0/p_1}/\phi .
+\]
+For \(x_0>0\) we have \(x\ge g\phi x_0\) and \(\Phi/\phi\ge\max(1,x_0/x)\). For any
+\(0\le s\le\eta/(2x_0)\),
+\begin{equation}\label{c:credit}
+ \tfrac12\eta\log(\Phi/\phi)+\tfrac12D(d\Vert x)
+ \ \ge\ s(x_0-x)+(x-d)^2\ \ge\ s(x_0-d_1)-s^2/4.
+\end{equation}
+Use \(-\log v\ge1-v\) and the second derivative \(1/[d(1-d)]\ge4\) of the relative
+entropy in its first variable, with endpoint limits. The code uses a rounded-down
+value of \(\min(2(x_0-d_1),\eta/(2x_0))\) if \(x_0>d_1\), and zero credit otherwise.
+
+In \eqref{c:low} the expression with \(\theta=\min(C,1-d)\) is nondecreasing in
+\(A_2,A_3,D\) separately. Use upper bounds for each. It is then piecewise affine in
+\(d\) with the only possible corner at \(1-C\). Testing the two endpoints and this
+corner clipped to the interval suffices.
+
+For fixed \(d\) and cap \(C\), the unrounded expression \eqref{c:low} is convex in
+\(\log t\). Indeed \(A_j(t)=\log t+J_*(t^{-j})/j\) is convex in this variable. In
+fact \eqref{c:low} equals
+\[
+ d A_2+(1-d-\theta)D+\theta\max(D,A_3),
+\]
+a nonnegative combination of convex functions. A supremum over the permitted interval
+of \(d\) preserves convexity. The other upper prices are affine in \(\log t\) after
+the stated bounds, as is the lower expression with the frozen parameters and
+\eqref{c:credit}. Thus it suffices to compare at \(t_0,t_1\). The code encloses these
+endpoint comparisons outwards.
+
+\subsubsection*{Integer arithmetic and coverage}
+
+Bounds are integers divided by \(S=2^{52}\). Products and quotients are rounded down
+or up using integer floor division, and square roots use the integer square root of
+\(S\) times the argument's numerator. For logarithms, reduce by powers of two to
+\(1\le u\le2\), set \(v=(u-1)/(u+1)\), and enclose
+\(2\sum_{k=0}^{16}v^{2k+1}/(2k+1)\) by directed Horner arithmetic. The tail is at
+most \(2(1/3)^{35}/(35(1-1/9))<1/S\). The same enclosure gives \(\log 2\). No library
+transcendental evaluation or floating-point operation is needed in the proof
+programs.
+
+The function \file{geometry} contracts a box using only the necessary inequalities
+above. A contradictory intersection discards the box. If the lower bound on
+\eqref{c:gap} fails the margin test, split a contracted interval into two closed
+intervals sharing an integer midpoint. Every surviving point is retained by one
+child. The check aborts on insufficient depth or a failed admissibility test. There
+are \(22\) initial boxes in each class, so a binary subdivision with \(N\) nodes and
+\(L\) terminal boxes satisfies \(N=2L-22\). Table~\ref{c:boxes} counts empty and
+certified leaves separately.
+
+\begin{table}[htbp]
+\centering
+\caption{Cubic edge comparisons on \(1/64\le t\le 2^{16}\) with required gap
+\(2^{-10}\).}
+\label{c:boxes}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Type & Nodes & Empty & Certified & Unresolved & Maximum depth\\
+\midrule
+LL & \(145\,720\) & \(4\,491\) & \(68\,380\) & 0 & 26\\
+LH & \(94\,398\) & \(3\,489\) & \(43\,721\) & 0 & 28\\
+HH & \(5\,112\) & \(135\) & \(2\,432\) & 0 & 19\\
+\midrule
+Total & \(245\,230\) & \(8\,115\) & \(114\,533\) & 0 & 28\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+This verifies \eqref{c:gap} on the compact range. The estimates at the start of
+Section~\ref{c:verification} cover both tails.
+
+\subsection{Proof of the matching bound}\label{c:matching}
+
+We prove Lemma~\ref{c:matchlemma} for an arbitrary list. We first bound the gain from
+a derivative at one packet by the part of the derivative orthogonal to a second
+packet. Orthogonality lets us add these contributions. Interpolating the sites then
+gives precisely the recursion for a sum over matchings.
+
+\subsubsection*{First derivatives and affinity}
+
+Set \(D_i=3F_i F_i^*\). It has rank at most three and trace three. For \(D=\sum_j d_j
+w_j w_j^*\succeq0\) and \(\partial_w=\sum_k w_k\partial_{z_k}\), define
+\[
+ \mathcal E_D(B)=\sum_j d_j\|\partial_{w_j}B\|^2
+       =\int (z^*Dz-\tr D)\,\|B(z)\|^2d\mu(z).
+\]
+Here \(B\) can be a polynomial vector. The equality follows from \eqref{c:normal} for
+linear factors. The terms with two derivatives on \(Q_i\) in \eqref{c:normal} give
+precisely \(\mathcal E_{D_i}\), since
+\(\partial_a\partial_bQ_i=\sqrt6\sum_k\overline{(v_i)_{abk}} z_k\) and the ordered
+sum has factor \(1/2\). Thus
+\begin{equation}\label{c:energy}
+ \|Q_i B\|^2\ge\|B\|^2+\mathcal E_{D_i}(B),\qquad
+ \tr \sqrt{D_i}\sqrt{D_j}\ge3g_{ij}.
+\end{equation}
+
+For the second assertion, the affinity \(\tr \sqrt U\sqrt V\) of positive matrices is
+jointly concave. For positive definite operators \(S,T\) the greatest Hermitian \(Y\)
+such that \(\left(\begin{smallmatrix}S&Y\\Y&T\end{smallmatrix}\right)\succeq0\) is
+\(S^{1/2}(S^{-1/2}TS^{-1/2})^{1/2}S^{1/2}\).
+Indeed after congruence the condition is \(Y'^2\preceq T'\), and \(Y'\preceq
+|Y'|\preceq\sqrt{T'}\), with the upper bound feasible. Square-root monotonicity
+follows by integrating \(x/(x+s)\) against \(ds/(\pi\sqrt s)\). Convex combinations
+of feasible blocks give joint concavity of this greatest operator. Apply it to the
+commuting operators of left multiplication by \(U\) and right multiplication by \(V\)
+on Hilbert--Schmidt space, taking the quadratic form at the identity. Continuity
+handles singular matrices.
+
+Taking a partial trace increases affinity. Average simultaneous conjugations on the
+discarded factor over cyclic shifts and diagonal powers of a primitive root of unity.
+This removes all off-diagonal blocks and replaces the diagonal by its average, giving
+the partial trace tensored with normalized identity. Unitary invariance and joint
+concavity give the assertion, since tensoring both matrices with a normalized
+identity preserves affinity.
+
+Now write Schmidt decompositions of \(v_i,v_j\) across the first and remaining two
+slots. If \(v_i=\sum_k s_k e_k\otimes u_k\) and \(v_j=\sum_l t_l f_l\otimes w_l\),
+Cauchy--Schwarz gives
+\[
+ g_{ij}^2\le
+ \Big(\sum_{k,l}s_kt_l|\langle e_k,f_l\rangle|^2\Big)
+ \Big(\sum_{k,l}s_kt_l|\langle u_k,w_l\rangle|^2\Big).
+\]
+The factors are the one-slot and two-slot reduced affinities. The two-slot affinity
+is no larger than the one-slot affinity by partial trace and symmetry. The one-slot
+densities are \(D_i/3,D_j/3\), giving \eqref{c:energy}.
+
+\subsubsection*{Projection onto one receiving site}
+
+Let \(0\preceq A\preceq I/3\) have rank at most three. Write \(b=1-\tr A,\
+W_A=b+z^*Az\), the squared norm of the site vector \((\sqrt b,\sqrt A z)\). Put
+\[
+        f(a)=\frac{a}{1+3a/2},\qquad F(a)=\int_0^a f(s)\,ds,\qquad c_0=.983 .
+\]
+Let \(B\) be a polynomial vector normalized by \(\int\|B\|^2d\mu=1\) and
+\(m'=\mathcal E_A(B)\). For a unit direction \(w\) set \(a=w^*Aw\). When \(a>0\), put
+\[
+ C=A-Aww^*A/a,\qquad X=b+z^*Cz .
+\]
+Here \(C\succeq0\) by Cauchy--Schwarz. The squared length of the component of the
+site derivative perpendicular to the site vector is \(a-|w^*Az|^2/W_A=aX/W_A\). We
+may omit the null set where the vector vanishes. We claim
+\begin{equation}\label{c:receiver}
+ a\int (X/W_A)\|B\|^2d\mu
+ \ge c_0(1+m')^{1-\lambda}w^* f(A)w .
+\end{equation}
+When \(a=0\), the derivative and \(f(A)w\) both vanish, so the inequality holds with
+left side zero.
+
+Use the eigenbasis of \(A\) with eigenvalues \(a_j\), and let \(R_s=(I+sA)^{-1},\
+\phi(s)=e^{-bs}\det R_s\). Insert the Laplace integral of \(1/W_A\). Under the tilt
+\(e^{-sW_A}\) the normalized Gaussian has covariance \(R_s\). After rescaling,
+positivity of \(\mathcal E_{R_s^{1/2} C R_s^{1/2}}\) gives
+\[
+ \int Xe^{-sW_A}\|B\|^2d\mu\ge
+      \phi(s)(b+\tr CR_s)
+      \sum_\alpha h_\alpha\prod_j(1+sa_j)^{-\alpha_j}.
+\]
+The monomial squared masses \(h_\alpha\) sum to one and have \(\sum_\alpha
+h_\alpha\sum_j\alpha_j a_j=m'\). Thus the sum is at least \(e^{-sm'}\) by
+\(\log(1+x)\le x\) and Jensen. Using \(-\phi'=\phi(b+\tr AR_s)\) and
+\[
+ a\tr ((A-C)R_s)=\sum_j a_j |w_j|^2\frac{a_j}{1+sa_j},
+\]
+integrate by parts. The coefficient of \(a_j|w_j|^2\) in the resulting lower bound is
+\[
+        1-\int_0^\infty e^{-sm'}\phi(s)\left(m'+\frac{a_j}{1+sa_j}\right)ds .
+\]
+Pad the nonzero eigenvalues to three. Since \(sx-\log(1+sx)\) is increasing on
+\(x\ge0\), \(\phi(s)\le(1+s/3)^{-3}\). Substitute and integrate back to obtain the
+lower bound
+\[
+ \int_0^\infty e^{-sm'}(1+s/3)^{-4}
+       \left(1-a_j\frac{1+s/3}{1+sa_j}\right)ds .
+\]
+The fraction is increasing concave in \(s\), and the normalized weight outside the
+parentheses has mean at most \(3/2\). This is the mean at \(m'=0\), reduced by a
+decreasing tilt. Jensen bounds the average in parentheses below by \(1/(1+3a_j/2)\).
+
+The mass of the weight is \(3\mathbb E(3m'+Y)^{-1}\), where \(Y\) has density
+\(y^3e^{-y}/6\), by the Laplace transform. Completing a square bounds this below by
+the supremum of
+\(3\mathbb E[2P(Y)-(3m'+Y)P(Y)^2]\) over polynomials of degree below 12. In the basis
+\[
+ P_i(y)=i!\sum_{j=0}^i(-1)^j\binom{i+3}{i-j}y^j/j!,\qquad 0\le i<12,
+\]
+routine \file{receiver} checks by moments that the Gram matrix is diagonal with
+entries \(N_i=i!(i+3)!/6\). Multiplication by \(Y\) has unnormalized matrix entries
+\((2i+4)N_i\) on the diagonal, \(-N_{i+1}\) between \(i,i+1\), and zero elsewhere.
+After normalization its adjacent entries are \(-\sqrt{(i+1)(i+4)}\). If \(J\) denotes
+this normalized matrix, then \(P_0=1\) and maximization of the quadratic form gives
+\(3[(J+3m'I)^{-1}]_{00}\). Thus it equals \(3d_1/d_0\), where the trailing
+determinants satisfy
+\[
+ d_{12}=1,\quad d_{13}=0,\qquad
+ d_i=(3m'+2i+4)d_{i+1}-(i+1)(i+4)d_{i+2}.
+\]
+Positivity for indices 0 through 12 follows from positive definiteness of
+multiplication by \(Y+3m'\) on this polynomial space. The routine \file{receiver}
+verifies the degree-61 polynomial inequality
+\[
+            (1+m')^6(3000d_1)^5-(983d_0)^5\ge0 .
+\]
+For each of the 15 consecutive intervals of width \(1/50\) from 0 to \(.3\),
+substitute \(m'=(l+rs)/(1+s)\) with endpoints \(l,r\), clear denominators and check
+every coefficient nonnegative. On the remaining ray use \(m'=.3+s\). This proves the
+mass bound \(c_0(1+m')^{-6/5}\) and finishes \eqref{c:receiver}.
+
+\subsubsection*{Interpolation}
+
+In a first stage take \(A_i(s)=\min(D_i,sI)\) by spectral calculus for \(0\le
+s\le1/3\), using the site \(W_{A_i(s)}\). Then, one at a time in a uniformly random
+order, interpolate linearly from \(W_{A_i(1/3)}\) to \(|Q_i|^2\) in one unit of time
+at each vertex. Use this same schedule on all sublists, leaving missing sites idle.
+Mixtures are squared norms of direct sums with square-root weights. Each site has
+mean one and homogeneous components. If \(I_T\) is the current product integral,
+\eqref{c:normal} gives \(I_T\ge I_{T-i}\).
+
+At a changing site \(i\) its contribution to \(I_T'\) is at least the energy of the
+remaining tensor product with sender matrix \(L_i=A_i'(s)\) in the first stage and
+\(L_i=D_i-A_i(1/3)\) in the second, by \eqref{c:energy}. Both are positive
+semidefinite.
+
+For each other still affine site \(j\), project the derivative of the remaining
+product onto the subspace perpendicular to the site vector at \(j\) and parallel to
+all the other site vectors. These subspaces are pointwise orthogonal for different
+\(j\), and only the derivative hitting \(j\) survives in its projection. Apply
+\eqref{c:receiver} with the product excluding \(i,j\) divided by
+\(\sqrt{I_{T-i-j}}\). Now \(1+m'=I_{T-i}/I_{T-i-j}\). Thus the pair \(i,j\)
+contributes at least
+\[
+ c_0\tr(L_i f(A_j)) I_{T-i-j}
+          \left(\frac{I_{T-i}}{I_{T-i-j}}\right)^{1-\lambda}
+\]
+to the lower bound on \(I_T'\), after summing over the eigenvectors of the sender.
+Multiplying by \(\lambda I_T^{\lambda-1}\) and using \(I_T\ge I_{T-i}\) gives almost
+everywhere
+\[
+       (I_T^\lambda)'\ \ge\
+       \sum_{i\to j}\lambda c_0\tr (L_i f(A_j)) I_{T-i-j}^\lambda .
+\]
+Here the ordered pairs are changing senders and distinct affine receivers. Start the
+weights on edges at zero and integrate the two directional rates \(\lambda c_0\tr
+(L_i f(A_j))\). Write \(\gamma_{ij}\) for the sum of the two integrated rates.
+Differentiating the matching sum marks one edge and gives
+\[
+ \frac{d}{ds}\mathcal M_T(\gamma)
+ =\sum_{\{i,j\}\subset T}\gamma'_{ij}\mathcal M_{T-i-j}(\gamma).
+\]
+Thus the matching sums satisfy the same recurrence with equality. Initial values are
+one. Induction on the number of sites and integration yield a lower bound by the
+matching sum. Within a matching the relative orders of disjoint pairs are independent
+fair choices, by swapping the endpoints independently. Therefore averaging the bound
+over orders gives the matching sum with averaged weights.
+
+For positive eigenvalues \(x\le y\) at opposite endpoints set \(a=\min(x,1/3),\
+b=\min(y,1/3)\). Up to \(s=a\) both directions give \(f(s)\), then just one gives
+\(f(a)\) up to \(s=b\). The second stage adds either \((x-a)f(b)\) or \((y-b)f(a)\)
+with equal probability. If \(P_{xy}\) are the squared basis overlaps, counting
+eigenvalues with multiplicity, the averaged edge weight equals
+\begin{equation}\label{c:average}
+\begin{gathered}
+ \tfrac12\lambda c_0\sum_{x,y}P_{xy} C(x,y),\\
+ C(x,y)=4F(a)+2(b-a)f(a)+(x-a)f(b)+(y-b)f(a),
+\end{gathered}
+\end{equation}
+where \(C\) is symmetrized by placing the smaller argument first. A zero eigenvalue
+gives zero.
+
+\subsubsection*{Scalar matching weights}
+
+For \(0\le h\le H_*=.2357,\ 0<x\le y\le3,\ u=\sqrt{xy}\), we claim
+\begin{equation}\label{c:scalar}
+ C(x,y)\ge2hu-h^2\{.75+.48h^2+.055(x+y)\}.
+\end{equation}
+Here \(h\) is a scalar trial parameter only. If \(y\le1/3\), use \(f(s)\ge2s/3\) in
+\eqref{c:average} to obtain \(C\ge4xy/3\). Completing the square gives
+\(4u^2/3-2hu+3h^2/4=(2u/\sqrt3-\sqrt3h/2)^2\ge0\). If \(x\ge1/3\), then
+\(C=(2/9)(x+y)+\Delta\), where
+\[
+            \Delta=4(2/9-(4/9)\log(3/2)-1/27)>0 .
+\]
+After division by \(u\) the left side is at least \(4/9+\Delta/3\) and the right side
+is at most \(2h-h^2((.75+.48h^2)/3+.11)\), using \(u\le3\) and \(x+y\ge2u\). The
+latter increases up to \(H_*\) and the endpoint comparison is checked by
+\file{activity}.
+
+Suppose \(x\le1/3\le y\). For \(s\le x\) use \(f(s)\ge s\max(2/3,1-3x/2)\). Then
+\[
+ C=4F(x)+(y+1/3-2x)f(x)
+             \ge x(y+1/3)\max(2/3,1-3x/2).
+\]
+Put \(v=h/u\) and divide \eqref{c:scalar} by \(xy\). For \(v\le.72\) use rectangles
+\([a,b]\times[c,d]\) for \((v,y)\). On each put \(x_+=\min(1/3,H_*^2/(a^2 c))\),
+taking \(1/3\) when \(a=0\). It suffices that
+\[
+     \max(2/3,1-3x_+/2)(1+1/(3d))\ge 2b-(.75+.055c)b^2 .
+\]
+The right side is increasing in \(b\) on this range. Routine \file{low\_ratio} proves
+the comparison by alternating bisections starting from \([0,.72]\times[1/3,3]\).
+
+For \(.72\le v\le3\) use the branch \(1-3x/2\), substitute \(x=h^2/(v^2 y)\), and
+multiply the difference by \(2v^2 y^2\). The polynomial to be checked is
+\[
+ 2v^2y^2\{1+(.75+.48h^2+.055y)v^2-2v\}
+       +2v^2y(1/3+.055h^2)-h^2(3y+1).
+\]
+It is affine in \(h^2\). At both endpoints \(0,H_*^2\), routine \file{tensor} checks
+nonnegative Bernstein coefficients of bidegree \((4,3)\) on rectangles covering
+\([.72,3]\times[1/3,3]\).
+
+The coefficient of \(s^k\) at index \(i\) in degree \(n\) on the unit interval is
+\(\binom ik/\binom nk\). Expanding powers after an affine substitution gives the
+starting coefficients. Repeated adjacent averaging gives the two half-interval arrays
+by the binomial theorem. The program transposes after each subdivision to alternate
+coordinates. Each accepted rectangle has nonnegative polynomial because the basis is
+nonnegative. These three rectangle checks have respectively 49, 15 and 20 leaves. For
+\(v\ge3\) the right side after division is bounded by \(2v-.75v^2\le0\). This proves
+\eqref{c:scalar}.
+
+On the positive eigenvalue supports \(\sum P_{xy}\le3\) by rank, and \(\sum
+P_{xy}(x+y)\le6\) by the two traces. By \eqref{c:energy}, \(\sum
+P_{xy}\sqrt{xy}\ge3g\). Apply \eqref{c:scalar} in \eqref{c:average} to obtain a
+weight at least
+\[
+             \tfrac32\lambda c_0\{2hg-(.86+.48h^2)h^2\}.
+\]
+Choose \(h=\min(g/.89,.2357)\) separately on each edge. The resulting lower bound is
+\(\lambda W(g)\). Since the matching sum is nondecreasing in each nonnegative weight,
+this proves \eqref{c:match} and completes the proof of
+Lemma~\ref{c:matchlemma}.\hfill\(\square\)
+
+\subsection{Conclusion and verification scope}\label{c:conclusion}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cubic}]
+Sections~\ref{c:norm}--\ref{c:reduction} reduce a shortest strict failure to a
+violation of \eqref{c:gap}. Section~\ref{c:verification} establishes \eqref{c:gap} on
+the full range \(t>0\), and Section~\ref{c:matching} proves the matching bound used
+in the reduction. Hence \(R\ge Z\). Restoring the factors \(\prod_iP_i\) gives \(\per
+A\ge\per|G|\). Combining this with \(\per|G|\ge\per G\ge0\) proves \eqref{c:goal} for
+all \(b\ge1\) and \(d\ge1\).
+\end{proof}
+
+The two verification programs in \file{verify/a3/} require Python 3.9 or later. The
+script \file{check\_constants.py} checks the scalar bounds for \eqref{c:radial}, the
+finite calculations in the proof of Lemma~\ref{c:matchlemma} and the constants for
+both tails. The script \file{check\_edges.py} checks the profiles, the interval
+comparisons in Section~\ref{c:verification} and coverage of the bounded domain. The
+reductions, matrix inequalities, probability and integration arguments, and the
+justification of the interval formulas are analytic. Neither program samples Gram
+matrices or imposes any upper bound on the number of packets, the rank or the ambient
+dimension.

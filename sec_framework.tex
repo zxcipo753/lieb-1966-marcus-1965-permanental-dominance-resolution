@@ -1,0 +1,122 @@
+\section{Split forms and a single permutation law}\label{framework}
+\subsection{The Gaussian model}
+We use the Bargmann--Fock inner product, conjugate linear in its
+first argument. For polynomials on $\mathbb C^d$ it is
+\[
+ \langle F,H\rangle=\pi^{-d}\int_{\mathbb C^d}\overline{F(z)}H(z)
+                 e^{-\|z\|^2}\,dz,\qquad
+ \langle z^\alpha,z^\beta\rangle=\mathbf1_{\alpha=\beta}\,\alpha! .
+\]
+Write $L_u(z)=u^t z$. Thus $\langle L_u,L_v\rangle=u^*v$.
+When we change the Gaussian law, the covariance acting on root
+vectors is $\mathbb E[\bar z z^t]$. For any two lists of $m$ roots,
+\begin{equation}\label{pairing}
+ \left\langle\prod_{r=1}^m L_{u_r},\prod_{s=1}^m L_{v_s}\right\rangle
+     =\per[u_r^*v_s]_{r,s=1}^m.
+\end{equation}
+Indeed, in expanding the two products, occurrences of each coordinate
+must match in number. The factorials count their bijections.
+
+A zero root gives a zero row of $A$ and a zero row in the matrix of
+block permanents. Otherwise normalize every root. Multiplying one
+root by a scalar multiplies all three permanents by its squared
+modulus. With unit roots $u_{il}$ define
+\[
+ B_i=\prod_{l=1}^a L_{u_{il}},\quad P_i=\|B_i\|^2,\quad
+ q_i=B_i/\sqrt{P_i},\quad G_{ij}=\langle q_i,q_j\rangle,\quad
+ g_{ij}=|G_{ij}|.
+\]
+For a set $S$ of packet labels use
+\[
+ R_S=\left\|\prod_{i\in S}q_i\right\|^2,\qquad
+ Z_S=\per g[S],\qquad N_S=\per G[S].
+\]
+The empty values are one. We omit the subscript on the full list
+$V$ and write $-S$ for its complement. By \eqref{pairing},
+$P_i=\per A_{ii}$ and $G_{ij}=\per A_{ij}/\sqrt{P_iP_j}$.
+Consequently $R,Z,N$ are the three permanents in \eqref{mainineq}
+divided by $\prod_i P_i$. Applied to vectors $q_i$ in the space of
+degree-$a$ forms, \eqref{pairing} gives $N\ge0$, and the triangle
+inequality gives $Z\ge N$.
+
+\subsection{Exchanges across a cut}
+The adjoint of multiplication by $F$ is $D_F=\bar F(\partial)$,
+where conjugation acts on the coefficients. Commuting derivatives
+past multiplication by the product rule gives, for homogeneous $F$,
+\begin{equation}\label{normal}
+ \|FH\|^2=\sum_{\alpha}\frac{\|D_{\partial^\alpha F}H\|^2}{\alpha!}
+             \ \ge\ \|F\|^2\|H\|^2 .
+\end{equation}
+The terms of order $\deg F$ give the right side. In particular
+$1\le P_i\le a!$, the upper bound following by expansion, and
+$R_{S\cup T}\ge R_S R_T$ for disjoint sets.
+
+To separate the individual exchanges we use the symmetric-product
+identity of Neuberger and Pate \cite{Neuberger,Pate08}. Here is its
+form for split polynomials. For two lists $u,v$ put $B=[u_r^*v_s]$
+and let $u_I,v_J$ stand for the products of the corresponding linear
+forms. For $0\le k\le\min(|u|,|v|)$ the contribution to the joint
+Gram permanent with $k$ matches crossing in each direction is
+\begin{equation}\label{exchange}
+ \|T_k\|_{\rm HS}^2,\qquad
+ T_k=\sum_{|I|=|J|=k}\per B[I,J]\,
+                  |v_{J^c}\rangle\langle u_{I^c}|.
+\end{equation}
+Writing $\mathcal H_j$ for the space of homogeneous forms of degree
+$j$, we have $T_k\colon\mathcal H_{|u|-k}\to\mathcal H_{|v|-k}$.
+Each outer product sends $H$ to $v_{J^c}\langle u_{I^c},H\rangle$.
+In the square, the two inner products sum the remaining within-list
+bijections by \eqref{pairing}. When the lists are two packets,
+$\tr T_k=\binom ak\per B$ by Laplace expansion and
+$\operatorname{rank}T_k\le\binom ak$. Dividing by $P_iP_j$ and using
+the trace bound for a matrix of given rank yields
+\begin{equation}\label{basicexchange}
+ E_k=\frac{\|T_k\|_{\rm HS}^2}{P_iP_j}\ge\binom ak g_{ij}^2,\qquad
+ X_{ij}=R_{\{i,j\}}-1=\sum_{k=1}^a E_k\ge(2^a-1)g_{ij}^2.
+\end{equation}
+We call $g_{ij}$ the contact of $i,j$. A vanishing contact can coexist
+with a positive exchange, for example for the two quadratics $z_1z_2$
+and $z_1z_3$.
+
+\subsection{Minimality and fixation}\label{minimal}
+Fix the degree and suppose $R<Z$ for a list of least length. Define
+\[
+ \Pr(\pi)=Z^{-1}\prod_i g_{i,\pi(i)},\qquad
+ f_S=\Pr(\pi|_S=\mathrm{id})=Z_{-S}/Z .
+\]
+Write $f_i=f_{\{i\}}$, $R_{ij}=R_{\{i,j\}}$, and use $-i$ or $-ij$
+for deletion of the indicated labels.
+The law is invariant under inversion. Its off-diagonal arrow masses
+$\Pr(\pi(i)=j)$ are symmetric, and their sum at $i$ is the movement
+$1-f_{\{i\}}$. Every positive contact occurs in a transposition of
+positive probability. Every movement is strictly between zero and one,
+since deletion of an isolated packet preserves $Z$ and cannot increase
+$R$. For every nonempty $S$, including $V$,
+\begin{equation}\label{minimality}
+ R_S Z_{-S}\le R_S R_{-S}\le R< Z,\qquad R_S<1/f_S .
+\end{equation}
+This uses minimality only for the modulus inequality on the complement.
+In particular $f_{\{i,j\}}(1+X_{ij})<1$. The probabilities in this
+formula refer to the full list. No monotonicity of movement under
+restriction will be assumed.
+
+For a finite law $\nu$ write $H(\nu)=-\sum_x\nu(x)\log\nu(x)$, and
+use $H(t)$ or $H_2(t)$ for binary entropy. Logs are natural and
+$0\log0=0$. Our upper estimates start from
+\begin{equation}\label{entropy}
+ \log Z=H(\pi)+\sum_{i\ne j}\Pr(\pi(i)=j)\log g_{ij},
+\end{equation}
+with zero masses omitted. For lower estimates let $\nu\ll\gamma$ be
+probability measures with density $\rho=d\nu/d\gamma$. Suppose
+$F\ge0$ is $\gamma$-integrable and $\log F,\log\rho\in L^1(\nu)$.
+Jensen's inequality applied to $F/\rho$ on $\{\rho>0\}$ gives
+\[
+ \log\mathbb E_\gamma F\ge\log\mathbb E_\nu(F/\rho)
+ \ge\mathbb E_\nu\log F-D(\nu\Vert\gamma),\qquad
+ D(\nu\Vert\gamma)=\mathbb E_\nu\log\rho .
+\]
+The bound is trivial if $\mathbb E_\nu\log F=-\infty$ and the
+relative entropy is finite. For a circular complex Gaussian
+of covariance $T\succ0$ relative to the standard law this cost is
+$\tr(T-I-\log T)$ by direct integration. All finite decimals used
+as bounds are rational unless a binary representation is specified.

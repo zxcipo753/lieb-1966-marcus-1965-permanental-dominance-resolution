@@ -1,0 +1,14 @@
+{
+  "title": "Block-Permanent Dominance in All Orders and Resolution of Lieb's Permanental Dominance Conjecture",
+  "version": "1.0.0",
+  "publication_date": "2026-12-16",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {"name": "Peng, Qian", "orcid": "0009-0009-2486-2485", "affiliations": []},
+    {"name": "Wu, Peiwei", "orcid": "0009-0008-3096-1669", "affiliations": []}
+  ],
+  "description": "<p>For every complex Hermitian positive semidefinite matrix A = (A_{ij})_{i,j=1}^b partitioned into square blocks of common order a ≥ 2, we prove the strong modulus block-permanent dominance inequality per(A) ≥ per[|per(A_{ij})|] ≥ per[per(A_{ij})] ≥ 0 for block orders a = 2, 3, and 4 across all block counts b ≥ 1, all Gram dimensions d ≥ 1, and unrestricted internal block correlations, together with the equality characterization for a = 2.</p><p>Combined with our earlier order a ≥ 5 modulus theorem (doi:10.5281/zenodo.25216992), this resolves the inequality part of Marcus's 1965 block-permanent conjecture in strong modulus form for all block orders and all block counts. Together with our subgroup reduction (doi:10.5281/zenodo.25216165) and its finite-group pillars, this completes the resolution of Lieb's 1966 permanental dominance conjecture for all finite permutation subgroups K ≤ S_n and all irreducible characters χ.</p>",
+  "keywords": ["Lieb permanental dominance conjecture", "Marcus block-permanent conjecture", "permanent", "immanant", "positive semidefinite matrices", "Bargmann-Fock space", "generalized matrix functions"],
+  "license": "CC-BY-4.0"
+}

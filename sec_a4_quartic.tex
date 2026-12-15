@@ -1,0 +1,2363 @@
+\section{Blocks of order four}\label{quartic}
+Take a shortest failure of the modulus comparison in degree four.
+Our goal is to compare two sums with the same edge weights. Write
+\(p_i=1-f_i\), \(h_{ij}=\Pr(\pi(i)=j)\) for \(i\ne j\),
+\(\delta_{ij}=f_{\{i,j\}}\) and \(s_i=P_i^{1/4}\).
+We also write \(z_{ij}=\delta_{ij}\) for the joint fixation probability.
+In arrow sums and edge prices we use only \(g_{ij}>0\), equivalently
+\(h_{ij}>0\) by the transposition term. Order their ends, for purposes of evaluation only, by
+\(p=p_i\ge q=p_j\), and put
+\[
+ \begin{aligned}
+ f&=1-p,\qquad v=1-q,\qquad z=\delta_{ij},\quad
+ g=g_{ij},\qquad h=h_{ij},\\
+ x&=(h/g)^2,\qquad d=g^2z/h,\qquad e=X_{ij}/g^2,\quad
+ r=x/(pq).
+ \end{aligned}
+\]
+
+Here \(z\) always measures joint fixation, whereas \(g^2z=hd\)
+measures the transposition. Thus \(0<d\le1\), \(g=d\sqrt{x}/z\),
+\(h=dx/z\). The local variable \(d\) is a conditional probability.
+By \eqref{basicexchange} and \eqref{minimality},
+\(e\ge15\) and \(z(1+eg^2)<1\).
+
+Our upper bound for \(\log Z\) charges the entropy of each cycle to
+its arrows. Two lower bounds for \(\log R\) have complementary strengths.
+When most vertices move very little, a matching can use nearly the
+entire gain from a two-packet exchange. If the movement is large,
+matching constraints become expensive, but many roots then contribute
+to a common Gaussian covariance. A single uniform threshold will
+allocate packets to the two estimates. The resulting inequality can
+fail on an isolated choice of edge parameters unless we also account
+for the other edges at each endpoint. We do this with functions
+\(D_i(j)\) satisfying
+\begin{equation}\label{qH}
+ \sum_{j\ne i} h_{ij}D_i(j)\le0 .
+\end{equation}
+
+We call such a function a row price. Throughout this section a price
+is a contribution per unit of arrow probability. We first derive
+constraints valid simultaneously at a vertex, then construct the
+three estimates and prove their comparison. The inequality to be
+checked on an individual edge is \eqref{q27}. Its boundary regimes
+are treated in Section~\ref{qtail} and the remaining compact domain
+in Sections~\ref{qcompact}--\ref{qtree}.
+
+\subsection{Open paths, parity and switching}\label{qpaths}
+On a symmetric nonnegative matrix with diagonal one the normalized
+cofactor between distinct vertices is the sum of the weights of simple
+open paths between them times the permanent on the complement, divided
+by the full permanent. For a positive edge this is \(h/g\). Hold out
+each possible collection of disjoint oriented odd cycles of length at
+least three. In that summand use coordinates indexed by subsets of the
+remaining vertices, with value the perfect matching sum on the subset
+times the square root of the weight of the collection divided by the
+square root of the permanent. The direct sum vector has norm one because
+superimposing two matchings gives even cycles with two colorings for
+the two orientations, except that a repeated edge gives a unique
+transposition. The unused vertices are fixed.
+
+Let \(A_i,B_i\) be the down- and up-shifts on the inclusion bit of site
+\(i\), applied to this vector, zero in summands where it is held out.
+They are orthogonal with squared norms the even-cycle probability
+\(e_i\) and the fixation probability \(f_i\). For different labels,
+\(\langle A_i,A_j\rangle=\langle B_i,B_j\rangle\) counts even open
+paths and \(\langle A_i,B_j\rangle=\langle B_i,A_j\rangle\) counts odd
+open paths, by alternating colors with prescribed color at one end.
+If \(c_{ij}\) denotes the normalized cofactor, then
+\[
+ c_{ij}=\langle A_i,A_j+B_j\rangle=\langle B_i,A_j+B_j\rangle .
+\]
+
+The squared norm of \(A_j+B_j\) is at most one. If \(e_i=0\), as at
+an isolated site, \(A_i=0\) and hence \(c_{ij}=0\). Otherwise \(e_i\)
+and \(f_i\) are both positive, the latter by the identity term.
+Bessel's inequality gives \(c_{ij}^2(1/e_i+1/f_i)\le1\).
+In either case \(c_{ij}^2\le e_i f_i/(e_i+f_i)\le p_i f_i\) by
+monotonicity in \(e_i\). In particular \(c_{ij}\le1/2\).
+The Gram matrix of \((A_j+B_j)/\sqrt2\) has the desired off-diagonal
+entries and diagonal at most one half. Increasing that diagonal to
+one half preserves positivity. It also works
+when the closing edge has weight zero.
+
+For a positive edge let \(t\) and \(t_{\rm ev}=h-t\) be the parts of
+\(h\) on odd and even cycles, respectively. Write \(\chi_{ij}\) for
+the probability of \(i\) fixed and \(j\) even, and \(F^{\rm ev}_{ij}\)
+for the probability both are even. The squared cofactor is \(x=(h/g)^2\).
+In the inner product of the two up-shifts only coordinates containing
+both indices contribute. In that of the down- and up-shifts the common
+coordinates omit the first and contain the second. Thus Cauchy gives
+\[
+ t^2\le g^2 \chi_{ij}\chi_{ji},\qquad t_{\rm ev}^2\le g^2 z F^{\rm ev}_{ij}.
+\]
+
+The union of the two opposite odd arrows has mass \(2t\) and is
+disjoint from the latter event. Hence \(F^{\rm ev}_{ij}\le m-2t\),
+\(m=p+q-1+z\). These give the share interval before \eqref{q31} by solving the
+quadratic in \(t/h\). The events counted by \(F^{\rm ev}_{ij}\) and
+\(\chi_{ji}\) are disjoint. This gives \eqref{q31} at \(i\) and
+similarly at \(j\).
+
+For the row price, form the same vectors on deleting \(i\), with the
+new permanent normalization. In this calculation all neighbor
+indices run over \(j\ne i\) with \(a_j=g_{ij}>0\). Then
+\(h_{ij}\ge a_j^2z_{ij}>0\), and zero contacts contribute nothing to
+\(V=\sum_j a_j(A_j+B_j)\). Inserting \(i\) on the open path or in a
+transposition gives, with \(p=p_i,f=1-p\),
+\[
+ \begin{aligned}
+ f\|V\|^2&=2p+\sum_j a_j^2(\chi_{ij}-z_{ij}),\\
+ f\langle B_j,V\rangle&=h_{ij}/a_j,\\
+ f\langle A_j,V\rangle&=h_{ij}/a_j+a_j(\chi_{ij}-z_{ij}).
+ \end{aligned}
+\]
+
+Indeed the off-diagonal terms in the first identity are twice the
+cofactors times the two incident weights. The diagonal uses
+\(\chi_{ij}+z_{ij}\) in place of twice the transposition fixation factor.
+The squared norms of \(B_j,A_j\) are \(z_{ij}/f,\chi_{ij}/f\).
+Projecting onto these orthogonal directions and dividing by \(h\)
+gives, for \(b=g^2\chi_{ij}/h\),
+\[
+ 1/d+(1-d+b)^2/b\le(2p+\sum_l a_l^2(\chi_{il}-z_{il}))/h.
+\]
+
+If \(b=0\) then \(A_j=0\) and the last inner product forces \(d=1\).
+Omit that projection and take its quotient to be zero.
+Minimize the left side over \(0\le b\le d(f-z)/z\). The minimizer is
+the smaller of the upper endpoint and \(1-d\). Multiply by \(h^2/p\)
+and sum. Using \(\chi_{ij}\le f-z\) in the sum on the right gives
+exactly the parity price in Section~\ref{qrows}.
+
+For the switching bound consider two independent weighted perfect
+matchings of the row and column vertices. Their superposition is a union
+of alternating circuits. The fixation covariance \(z-fv\) is the
+weight difference, normalized by \(Z^2\), between the two diagonal
+edges both marked in the first matching and one marked in each
+matching. If the marks are on different circuits, switching colors
+on the second circuit cancels the contributions. On the common circuit,
+remove the two marked unit edges. Two paths remain. In the same-color
+case they pair the two rows with the two opposite columns, in the
+different-color case they pair rows with rows and columns with columns.
+Switch the appropriate one of the paths to leave opposite open minors
+(missing row \(i\), column \(j\) in one and row \(j\), column \(i\) in
+the other). For each fixed initial pattern this map is injective.
+The paths are recovered as the two components with unpaired endpoints,
+and the desired missing colors specify the switch. Hence each remaining
+nonnegative weight is at most the product of those minors and
+\(|z-fv|\le x\). Apply the lower bound again with both off-diagonal
+arrows between the marks zeroed. The new permanent is
+\((1-(2-d)h)Z\). In the old normalization the fixed numerators are
+unchanged and the open minor becomes \((1-d)\sqrt{x}\). This yields
+\((1-(2-d)h)z-fv\ge-(1-d)^2x\), the lower bound in \eqref{q35}.
+
+\subsection{A bound for every deletion ratio}\label{qdel}
+For a four-by-four matrix \(B\) the column inequality of Carlen,
+Lieb and Loss \cite{CLL}, followed by the arithmetic--geometric mean
+inequality, gives
+\[
+ |\per B|\le(24/16)\prod_r\|B_{:r}\|\le(24/256)\|B\|_F^4 .
+\]
+
+It suffices to maximize on nonnegative unit columns, breaking ties
+by largest sum of entries. With two columns free the bilinear form
+has a nonnegative symmetric matrix \(M\). At the maximum \(L>0\)
+the two columns satisfy \(Mx=Ly,\ My=Lx\) by separate optimization.
+Replacing both by the normalized sum preserves the value and strictly
+increases the tie breaker unless they coincide. Equal columns give
+the bound by arithmetic and geometric means.
+
+By minimality and supermultiplicativity every
+nonempty \(U\) has \(R_U<1/f_U\), where \(f_U=Z_{-U}/Z\). In particular
+\(\delta_{ij}(1+15g_{ij}^2)<1\) for distinct \(i,j\). If a group of neighbors of a center \(i\)
+has \(R_U\le K^{|U|}\) on each of its subsets, then for \(0<\eta\le1\)
+\begin{equation}\label{q8}
+ \sum_{j\text{ in group}}\min(g_{ij},\eta)
+ \le (1+e^{-2})(K/c)^{1/4}\sqrt\eta,\qquad
+ c=4^8 e^{-34/3}/24^2>.00135.
+\end{equation}
+
+In fact with \(D\) the matrix of the four unit center roots, evaluate the
+product on the conjugate of \(Dy/\|Dy\|\), for \(y\) uniform on the unit
+sphere in \(\mathbb C^4\). For a neighbor root \(v\) the mean log squared
+evaluation is at least \(\log\|D^*v\|^2-11/6\) by the density \(3(1-t)^2\)
+of a squared spherical coordinate and \(\mathbb E\log\|Dy\|^2\le0\).
+Use the column norm bound above on each cross block, and \(P_i\ge1\)
+by supermultiplicativity. Degree \(4m\) evaluation on a unit vector has
+squared modulus at most the squared Fischer norm divided by \((4m)!\), by
+Cauchy. Thus \(R_U\ge(c P_i m^4)^m\prod_{j\in U}g_{ij}^2\) for \(m=|U|\),
+using \((4m)!\ge(4m/e)^{4m}\). Zero contacts may be omitted.
+
+In decreasing order of the clipped contacts, every prefix sum of their
+logs is at most \(F(m)=\min(m\log\eta,m\log\sqrt{K/c}-2m\log m)\),
+\(F(0)=0\). This is concave. Subtract a constant \(t\) per entry and
+maximize over prefixes, then integrate against \(e^t\,dt\). This bounds
+the contact sum by the sum of exponentials of the successive differences
+of \(F\). Jensen bounds this by \(\int_0^\infty e^{F'(x)}dx\), giving \eqref{q8}.
+
+Let \(D_0\) be the largest single deletion ratio in \emph{any} restriction.
+Take \(K=D_0\) in \eqref{q8}, valid by successive deletions. Then the full
+off-diagonal row sums are at most \(6D_0^{1/4}\). On any restriction the
+deletion ratio at a vertex with incident column \(b\) is \(1+b^t Qb\)
+by expansion in its row and column. Here \(Q\) is the normalized cofactor matrix
+after removing the vertex. Its diagonal entries are at most one, and its
+other entries at most one half by Section~\ref{qpaths}. As \(0\le b_j\le1\),
+\(D_0\le1+18\sqrt{D_0}+3D_0^{1/4}\), hence \(D_0<400\) by division by
+\(D_0\) and evaluation at 400.
+
+\subsubsection*{Sharpening the bound}
+
+\begin{lemma}[Uniform deletion bound]
+For a shortest failure in degree four, let
+\[
+ D=\max_{i\in S\subseteq V} Z_S/Z_{S-i}.
+\]
+
+Then
+\begin{equation}\label{q11}
+ D<35.
+\end{equation}
+\end{lemma}
+
+Here \(D=D_0\). We improve the preliminary estimate using
+\(\sum_{j\ne i} g_{ij}\le6D^{1/4}\), and minimality in the form
+\(R_U<Z/Z_{-U}\le D^{|U|}\) for every nonempty \(U\).
+
+Assume \(35\le D<400\). Choose a maximizing pair \((i,S)\). In the
+following proof \(a_j=g_{ij}\) for \(j\in S-i\). There is no requirement
+that the maximizing restriction be the full list.
+
+\subsubsection*{The Gram budget}
+
+On the list \(S-i\) let \(Q\) be the matrix of permanental cofactors
+of the modulus matrix divided by its permanent, \(f_j=Q_{jj}\). Then
+\[
+ D-1=a^tQa,\qquad \sum_{k\ne j}g_{jk}Q_{jk}=1-f_j.
+\]
+
+These follow by expansion at the added vertex and at row \(j\),
+respectively. Replace the diagonal of \(Q\) by \(1/2\) to get \(H\succeq0\).
+The two matching vectors in Section~\ref{qpaths} give the off-diagonals as
+half the Gram of \(A_j+B_j\), whose diagonal before halving is at most
+one. This open-path identity works also on zero contacts.
+
+Set \(L=(a^tHa)^{1/2}\). Since \(a_j^2\le a_j\),
+\(L^2\ge D-1-3D^{1/4}>25\). Put \(x_j=a_j(Ha)_j/L\). Then
+\begin{equation}\label{q12}
+ 0\le x_j\le a_j/\sqrt2,\qquad \sum_j x_j=L,\qquad
+                 \sum_j\frac{x_j^2}{3/2-f_j}\le1.
+\end{equation}
+
+For the last assertion rephase the packet Gram on \(S-i\) so the
+center overlaps are nonnegative. It dominates \(aa^t\) by orthogonal
+projection. Also \(H\succeq (Ha)(Ha)^t/L^2\). Their entrywise product
+therefore dominates \(xx^t\), by the tensor-product Gram identity.
+The diagonal plus absolute off-diagonal row sums of that product are
+\(3/2-f_j\), so the diagonal matrix of those sums dominates it, by
+\(2|uv|\le |u|^2+|v|^2\). Test against \((x_j/(3/2-f_j))_j\).
+This use of the \emph{phased} Gram does not assert that its modulus is PSD.
+
+Take \(\lambda=19/10,\ T=3/(4\lambda)=15/38\), and
+\(\phi(v)=v-v^2/2\) on \([0,1]\). We have
+\begin{equation}\label{q13}
+ \sqrt{D-1}\le\lambda+
+   T\sum_j\phi\left(\min(1,a_j/(\sqrt2 T))\right).
+\end{equation}
+
+Indeed the left side is at most \(L+\sum_j(f_j-1/2)_+a_j^2/10\)
+by concavity of the square root. Subtract the charge in \eqref{q12} multiplied
+by \(\lambda\). For a single entry put \(b=a_j/\sqrt2\). When \(f_j\le1/2\)
+the remainder is bounded by the maximum of
+\(x-2\lambda x^2/3\) for \(0\le x\le b\), which is the summand of \eqref{q13}
+including \(T\). For \(f_j>1/2\) use instead the maximum of
+\(x-\lambda x^2\) plus \(b^2/10\). The bound in the second case is no larger. For
+\(b\le1/(2\lambda)\) compare at \(b\). For
+\(1/(2\lambda)\le b\le T\) the difference of the two maxima before
+the addition is at least \(1/(12\lambda)>T^2/10\). Above \(T\) it is
+\(1/(8\lambda)>1/20\).
+
+\subsubsection*{An angular prefix with the center retained}
+
+For each set \(J\) of \(m\ge13\) positive contacts, we claim
+\begin{equation}\label{q14}
+ R_{J+i}\ge 35e^{14} (c m^4)^m \prod_{j\in J}a_j^2,
+             \qquad c=4^8 e^{-34/3}/24^2>.00135.
+\end{equation}
+
+Pad the center space to four complex dimensions and let \(F\) be the
+sum of the outer products of its four unit roots. Write \(P\) for the
+raw squared norm of the center packet. With \(r=1-4/(5m)\), use the
+positive definite covariance \(K=rF+(1-r)I\), of trace four.
+
+First, \(P^{m-1}\det K\ge e^{-.6}\). In fact if \(W\) is the sum of
+the six squared pair contacts of the center \emph{roots}, then
+\(P\ge1+W/3\) by averaging supermultiplicativity over the three
+pairings. The eigenvalues of \(F\) are \(1+u_l\) with \(\sum u_l=0\),
+\(\sum u_l^2=2W\). At most three of the \(u_l\) are positive, so the
+sum of squares of the negative ones is at most \(3W/2\) by Cauchy.
+For \(-1\le u\le0\), \(ru-\log(1+ru)\le C u^2\) where
+\(C=\log(5m/4)-r\), by the log series. For \(u\ge0\) use coefficient
+\(r^2/2\). Thus \(-\log\det K\le (3C/2+1/4)W\). Also
+\(-\log\det K\le3\log(5m/4)\) since one eigenvalue is at least one.
+On \(0\le W\le14/5\) use the first bound and concavity in \(W\),
+and above use the second and monotonicity. At \(W=14/5\), both
+resulting lower bounds for the log product are increasing in \(m\)
+by differentiation, and exceed \(-.6\) at 13.
+
+Now restrict the raw product to the conjugated center space. This
+orthogonal restriction cannot increase its Fischer norm. For a
+homogeneous polynomial of degree \(n=4m+4\) in four variables the
+squared norm is \((n+3)!/6\) times the spherical mean square, by
+Gaussian polar integration. In this spherical integral use directions
+\(K^{1/2}\theta/\|K^{1/2}\theta\|\), conjugated for evaluation, with
+\(\theta\) uniform. The Jacobian is
+\(\det K/(\theta^*K\theta)^4\). This follows by changing variables
+in the Gaussian integral and integrating the radius. Take the log
+mean lower bound. The denominator of exponent \(n+4\) costs nothing
+since \(\mathbb E\log(\theta^*K\theta)\le0\). Each root \(v\) gives
+\(\log(v^*Kv)-11/6\) before normalization. Replace \(K\) by \(rF\)
+in these numerators. The center root factors \(v^*Fv\) are at least
+one, and on packet \(j\) their product is at least
+\((4/9)P P_j a_j^2\) by the column estimate above.
+Dividing by all packet norms gives
+\[
+ R_{J+i}\ge\frac{(4m+7)!}{6}\det K\,P^{m-1} r^{4m+4}
+     e^{-11(4m+4)/6}(4/9)^m\prod_{j\in J}a_j^2.
+\]
+
+The factor \(r^{4m+4}\) increases in \(m\) by the log series.
+Also \((4m+7)!/(4m/e)^{4m}\) increases. The logarithmic increment
+of the denominator is \(\int_{4m}^{4m+4}\log t\,dt\), smaller
+than that of the numerator. Substituting 13 in these two factors,
+and the determinant bound, proves \eqref{q14}.
+
+\subsubsection*{Summing the clipped contacts}
+
+Put \(s=(D/35)^{7/13}\) and \(v_j=\min(1,a_j/(\sqrt2 T s))\).
+Order the positive contacts decreasingly. Since \(R_{J+i}<D^{m+1}\),
+\eqref{q14} gives the prefix bound
+\[
+ \sum_{j\le m}\log v_j\le B(m),\qquad
+ B(t)=\begin{cases}
+ 0,&0\le t\le13,\\
+ t\log(289/t^2)-13\log(289/169),&t>13.
+ \end{cases}
+\]
+
+Indeed \((m+1)/(2m)\le7/13\), \(\sqrt{35/(2c)}/T<289\) and
+\(13\log(289/169)<7\). The function \(B\) is concave.
+
+For \(y\le0\) majorize \(\phi(e^y)\) by the increasing convex
+function \(J(y)\) given as follows. Use the tangent line at
+\(e^y=.64\) for \(e^y\ge1/2\), and the maximum of that line and
+\(\phi(e^y)\) elsewhere. The second derivative of the latter is
+\(e^y(1-2e^y)\). The tangent lies strictly above at \(1/2\), and
+strictly below at \(.232\) and at all smaller positive arguments
+by the derivative. Also \(J(0)<.539\).
+
+The prefix bound implies \(\sum_j J(\log v_j)\le\int_0^\infty
+J(B'(t))\,dt\). Indeed for a positive part of a shifted variable,
+maximize over the prefixes, then integrate such positive parts
+against the second derivative measure of \(J\), which has zero
+value and slope at negative infinity. For \(t>13\),
+\(e^{B'(t)}=289 e^{-2}/t^2<.232(13/t)^2\). Thus
+\[
+ T\sum_j J(\log v_j)
+ \le 13 T\big(.539+.232-.232^2/6\big)<3.92.
+\]
+
+As \(\phi(\min(1,sv))\le s\phi(v)\), \eqref{q13} now gives
+\(\sqrt{D-1}\le 1.9+3.92s\). This is false at 35 and stays false
+through 400. The logarithmic slope of the left side in \(D\) is
+above \(1/2\), while the right side has slope below \(1/2\) since
+\(s<4\). This proves \eqref{q11}.
+
+\subsubsection*{Near-identical packets}
+
+For distinct vertices with contact \(g=g_{ij}>0\), put
+\(z=\delta_{ij}\), \(f_i=1-p_i\), \(f_j=1-p_j\). Their arrow probability satisfies
+\begin{equation}\label{q25}
+ h_{ij}/g\le (f_i+f_j)/2+6.55(1-g)z.
+\end{equation}
+
+Delete both vertices and call the normalized cofactor on the remainder
+\(Q\). Write \(a,b\) for the two vectors of contacts with the remainder.
+Expanding the open cofactor and the two single fixations gives
+\[
+ h_{ij}/g=z(g+a^t Q b),\quad f_i=z(1+b^t Q b),\quad f_j=z(1+a^t Q a).
+\]
+
+Since \(Q\) has diagonal at least \(1/35\) by \eqref{q11}, positivity with
+diagonal replaced by one half gives \(Q\succeq-(1/2-1/35)I\). Rephase
+the pair to make its inner product positive. The reverse triangle
+inequality gives
+\[
+ \|a-b\|^2\le\sum_{k\ne i,j}|\langle q_k,q_i-q_j\rangle|^2
+                  \le 16\cdot 2(1-g).
+\]
+
+Indeed the norm of the packet synthesis map squared equals the norm
+of the \emph{phased} Gram on the remainder, bounded by its maximum absolute
+row sum, at most \(1+6\cdot35^{1/4}<16\) by \eqref{q8}. Subtract the average
+of the two fixation identities from the first identity and use
+\(16(1/2-1/35)-1<6.55\). In particular \eqref{q25} is exact for identical packet lines.
+
+\subsection{Simultaneous constraints at a center}\label{qstar}
+Retaining the phase of each contact in a Gram form gives a second constraint on incident edges.
+
+\begin{lemma}[A simultaneous bound at the center]
+Fix a center \(i\), put \(f=1-p_i\), and index its positive contacts by
+\(j\). Write
+\[
+ g_j=g_{ij},\quad z_j=\delta_{ij},\quad X_j=R_{ij}-1,\quad
+  d_j=2z_j-f,\qquad H=445/104.
+\]
+
+Use only \(j\) with \(d_j>0\). For \emph{common} parameters \(b\ge0\),
+\(s>0\), \(l>0\), set
+\[
+ t_j=\tfrac12\big((1/d_j-1-X_j)/s+s/H\big),\qquad
+ A_j=15(2bg_j-b^2)-t_j-l,\qquad
+ B_j=X_j-t_j-l+\frac{f-z_j}{4l d_j}.
+\]
+
+Then
+\begin{equation}\label{q9}
+ \boxed{\displaystyle\sum_{j:A_j>0}\frac{A_j}{B_j}\le1.}
+\end{equation}
+
+The same assertion holds for the alternative pair of coefficients
+\begin{equation}\label{q10}
+ A_j=16(2bg_j-b^2)-t_j,\qquad B_j=1+X_j-t_j .
+\end{equation}
+
+Use one version throughout each sum. The denominators on contributing
+indices are positive since \(X_j\ge15g_j^2\) and \(g_j\le1\) give
+\(B_j\ge A_j\) in both versions.
+\end{lemma}
+
+\noindent\emph{Proof.}
+
+Rephase the packets so \(\langle q_i,q_j\rangle=g_j\). With
+\(C_{jk}=\langle q_i q_j,q_i q_k\rangle\) the exchange identity gives
+\[
+ C\succeq G+15gg^*,\qquad G\succeq gg^*,
+\]
+where the matrices are on the neighbors. The second is orthogonal
+projection onto the center. For the first apply the trace/rank estimate
+of \eqref{basicexchange} to multiplication by \(q_i\) on an arbitrary linear
+combination of neighbors. At exchange order \(r\) the domain is contained
+in the span of at most \(\binom4r\) remaining center products, even for
+the combination, and the trace is \(\binom4r\) times the scalar overlap.
+
+We need a bound involving three packets. For
+\(Y=q_i q_j\), expand the normalized \(q_k(z+y)\) at bidegree
+\((4-r,r)\) as \(\sum_\nu u_\nu(z)v_\nu(y)\) in an orthonormal basis of
+the span of the degree-\(r\) subproducts, of size at most \(L=\binom4r\).
+In the norm of \(q_kY\) the order-\((4-r)\) exchange is
+\(\sum_\nu\|D_{u_\nu}Y\|^2\), by expanding the crossed slots, with \(D\)
+adjoint to multiplication. Pair with \((v_\nu q_i)_\nu\). The absolute
+pairing is \(L|C_{jk}|\), by putting \(y=z\). Complete the basis to the
+full degree-\(r\) space on four axes containing the roots of \(q_k\),
+adding axes if needed. The full sum of squared multiplication norms on
+\(q_i\) is at most \(\binom{7+r}r\). On a monomial with \(m\le4\) slots on
+the axes it is \(\binom{3+m+r}r\) times the squared norm by the binomial
+series, and the operator is diagonal. Every added unit vector contributes
+at least one by the nonnegative exchange expansion. Thus Cauchy at
+\(r=0,1,2,3\) gives
+\[
+ R_{ijk}\ge1+X_j+H|C_{jk}|^2,\qquad
+ H=\sum_{r=0}^3\frac{L^2}{L+\binom{7+r}r-\binom{3+r}r}.
+\]
+
+Here and below the indices in a triple are distinct.
+
+Let \(f_{ijk}\) be the probability that all three are fixed. In the
+event that \(i\) is fixed, inclusion-exclusion gives
+\(f_{ijk}\ge z_j+z_k-f=(d_j+d_k)/2\). Minimality gives
+\(R_{ijk}<1/f_{ijk}\). Average the two lower estimates interchanging
+\(j,k\), apply convexity of the reciprocal, and use
+\(2s\Re C_{jk}\le H|C_{jk}|^2+s^2/H\). This gives
+\[
+ \Re C_{jk}\le(t_j+t_k)/2\quad(j\ne k).
+\]
+
+For arbitrary nonnegative weights \(w_j\) of sum \(W\), including the
+diagonal now gives
+\[
+ w^* Cw\le W\sum_j w_j t_j+\sum_j w_j^2(1+X_j-t_j).
+\]
+
+On the other hand the events of \(i\) fixed and \((jk)\) a transposition
+are disjoint as \(k\ne i,j\) varies and have probabilities
+\(g_{jk}^2 f_{ijk}\). Hence
+\[
+ \sum_{j\ne k}w_jw_k g_{jk}^2
+ \le\sum_{j\ne k}\frac{w_jw_k}{\sqrt{d_j d_k}}g_{jk}^2 f_{ijk}
+ \le\sum_j w_j^2(f-z_j)/d_j.
+\]
+
+Using \(g_{jk}\le l+g_{jk}^2/(4l)\) in the off-diagonals of \(G\),
+and the tangent \((\sum_j w_j g_j)^2\ge W\sum_j w_j(2bg_j-b^2)\),
+the lower and upper estimates on \(w^*Cw\) imply
+\[
+ W\sum_j w_j A_j\le\sum_j w_j^2 B_j.
+\]
+
+Using \(C\succeq16gg^*\) instead gives exactly the same formula with
+\eqref{q10}. Take \(w_j=A_j/B_j\) where \(A_j>0\), zero otherwise. If any
+weight is positive, cancellation gives \(W\le1\), proving \eqref{q9}.
+
+\subsection{Exchange gains and angular exposure}\label{qex}
+\begin{lemma}[Exchange and exposure]
+For unit quartic packets with raw root
+products of squared norms \(P_i,P_j\), put \(D=P_iP_j\), let \(B\)
+be the four-by-four cross Gram and set
+\[
+ g=|\per B|/\sqrt D,\qquad
+ k(B)=\tfrac94\prod_r\sum_s|B_{rs}|^2,\qquad
+ K=\min(k(B),k(B^t))/D.
+\]
+
+Then the exchange prices satisfy
+\begin{equation}\label{q15}
+ \begin{aligned}
+ E_1,E_3&\ge\max(4g^2,22g^2-8K,28g^2-12K),\\
+ E_2&\ge\max(6g^2,42g^2-16K,54g^2-24K),\\
+ X=R_{ij}-1&\ge\max(15g^2,87g^2-32K,111g^2-48K).
+ \end{aligned}
+\end{equation}
+
+Define the symmetric exposure \(Y\) by
+\begin{equation}\label{q16}
+ Y^4=\max\{g^2,(87g^2-X)/32,(111g^2-X)/48\} .
+\end{equation}
+
+Indeed \(K\ge g^2\) by the column estimate in Section~\ref{qdel} and
+the geometric mean of the four row squared norms is
+\((4k(B)/9)^{1/4}\). With \(s_i=P_i^{1/4}\) this mean is at least
+\(\sqrt{2/3}\,s_i s_j Y\) in both orientations. At \(X=15g^2\) this forces
+\(K\ge9g^2/4\). For zero contacts set \(Y=0\).
+In particular, with \(F_i=\sum_l u_{il}u_{il}^*\) and
+\(B_0=\sqrt{2/3}\),
+\begin{equation}\label{qD}
+ \GM_l(u_{jl}^* F_i u_{jl})\ge B_0 s_i s_j Y.
+\end{equation}
+
+Here \(\GM\) denotes geometric mean.
+\end{lemma}
+
+\noindent\emph{Proof.}
+
+For \(r\)-subsets of the rows of \(B\) write
+\(b(I,J)\) for the permanent on the multiset of rows
+\(I\sqcup J^c\). The exchange tensor \(T_r\) is the sum over
+\(r\)-subsets \(I,L\) of \(\per B[I,L]\) times the
+outer product of the remaining second packet roots as a polynomial
+with the corresponding remaining first packet polynomial. Thus
+\[
+ DE_r=\|T_r\|_{\rm HS}^2\ge |\tr T_r^2|,
+  \qquad \tr T_r^2=\sum_{I,J} b(I,J)b(J,I).
+\]
+
+The trace identity follows by multiplying the outer products and
+expanding a permanent along \(r\) rows. The rank bound applied to
+\(\tr T_r=\binom4r\per B\) gives the first
+entry in each of the two exchange maxima. To estimate the trace of the
+square, divide every row by its length. Both the trace sum and the
+squared permanent scale by the product of squared lengths. A zero
+row or column needs only the rank bound. For the normalized matrix
+write \(p\) for its permanent, \(u=|p|^2\).
+
+Fix one of the three partitions into two pairs of rows. Let \(x,y\)
+be the two vectors of six two-column permanents on these pairs, in
+the same column-pair order. Put \(a=\|x\|^2,b=\|y\|^2\), and let \(J\)
+denote the permutation of complementary column pairs. Then
+\(p=x^tJy\), so \(u\le ab\). For the unit rows \(v,w\) of the first
+pair, expansion and Cauchy give
+\[
+ a=1+|v^*w|^2-2\sum_l |v_lw_l|^2\le 1+|v^*w|^2/2\le3/2
+\]
+and likewise for \(b\).
+
+Write \(D_x\) for the absolute difference between \(p^2\) and the
+product of the permanents obtained by duplicating either row on the
+first pair in place of the other. Expand
+\(p=v^t M w\) with \(M\) symmetric hollow and off-diagonal entries
+the complementary minors on the second pair. This difference is the
+modulus of the determinant of the bilinear form on \(v,w\). It is at
+most \(\|\bigwedge^2 M\|\|v\wedge w\|^2\), and the product of the
+top two singular values is at most \(\|M\|_{\rm HS}^2/2=b\).
+Keep both bounds on \(1-|v^*w|^2\), to get
+\begin{equation}\label{q17}
+ D_x+D_y\le b\min(1,3-2a)+a\min(1,3-2b)
+                \le \min(3-ab,9/2-2ab).
+\end{equation}
+
+The second alternative follows by dropping the ones and using
+\((3/2-a)(3/2-b)\ge0\). For the first, if both are at most one use
+\(a+b+ab\le3\). If both are at least one use \((a-1)(b-1)\ge0\).
+For \(a\le1\le b\) the slack is \((1-a)(3-b)\), and the other
+ordering is symmetric.
+
+For the \emph{double-pair} replacement, duplicating the entire first
+pair in place of the second gives \(x^tJx\), and conversely \(y^tJy\).
+This time take the determinant on the two minor vectors. Its modulus
+is at most \(\|x\wedge y\|^2\) since \(J\) is unitary. Hence
+\begin{equation}\label{q18}
+ D_{xy}=|p^2-(x^tJx)(y^tJy)|\le ab-|x^*y|^2\le ab.
+\end{equation}
+
+In particular \(2(D_x+D_y)+D_{xy}\le\min(6-ab,9-3ab)\).
+
+For \(r=1,3\) the trace sum has sixteen terms, each single-row
+replacement product occurring twice and all other terms equal to
+\(p^2\). Thus its modulus is at least
+\(16u-6\min(3-u,9/2-2u)\). For \(r=2\) there are six diagonal
+terms, twenty-four single-row replacements (four per pair) and six
+double-pair replacements (two per partition). Compare \emph{every term}
+with \(p^2\), including those last six. By \eqref{q17}--\eqref{q18} the resulting
+lower bound is \(36u-6\min(6-u,9-3u)\). Restore the row lengths,
+divide by \(D\) and repeat on the transpose. This proves the first
+two lines of \eqref{q15}. Adding them together with \(E_4=g^2\) gives the
+third, since there are two outer orders. This proves \eqref{q16}.
+
+\subsection{One-particle estimates and two further row bounds}\label{qproj}
+Write
+\(F_i=\sum_r u_{ir}u_{ir}^*\) for the four unit roots' frame and
+\(A_i\) for the one-particle matrix of the normalized packet, so
+\(v^*A_i v=\|D_v q_i\|^2\). Both have trace four, with support in
+the root span. The subscript on a packet may be omitted.
+
+The identification of monomials divided by \(\sqrt{\alpha!}\) with
+normalized symmetric words is isometric. The reduced density matrix on one slot of a
+quartic packet is its derivative matrix divided by four,
+since the contraction in one slot is the corresponding derivative
+divided by two. In particular \(E_1=\tr A_i A_j\).
+For two unit tensors in a bipartite space, Schmidt expansion followed
+by Cauchy gives
+\[
+ |\langle u,v\rangle|^2\le
+ \tr(\sqrt{\rho_u}\sqrt{\rho_v})
+ \tr(\sqrt{\sigma_u}\sqrt{\sigma_v}),
+\]
+where \(\rho,\sigma\) are the complementary reductions. The two arrays
+in Cauchy are the eigenvector overlaps on the two spaces, with weights
+the square roots of products of eigenvalues. The affinity on the
+right increases under partial trace. To see this for positive definite
+inputs \(R,S\) with partial traces \(R',S'\), use the Hilbert--Schmidt
+isometry \(VZ=(Z(S')^{-1/2}\otimes I)S^{1/2}\) and the positive
+operator \(\Delta Z=RZS^{-1}\). Directly,
+\(V^*\Delta V Z=R'Z(S')^{-1}\). Inserting \(VV^*\preceq I\) in the
+square and using operator monotonicity of the square root gives
+\(V^*\sqrt\Delta V\preceq\sqrt{V^*\Delta V}\). Test on \((S')^{1/2}\)
+and take limits for singular matrices. Applying this to the three-slot
+reduction and using symmetry proves
+\(\tr\sqrt{A_i}\sqrt{A_j}\ge4g\).
+
+For one packet write \(P=s^4\), \(F=UU^*\) with unit root columns,
+and let \(D\) denote the transpose Gram of the four products \(H_l\)
+obtained by omitting one root each. Its derivative matrix is
+\(A=UDU^*/P\). We claim
+\[
+ A\succeq\alpha F,\qquad
+  \alpha=(P-\sqrt{(P-1)(P+2)})_+/P.
+\]
+
+Only \(P<2\) needs proof. Projecting the variables to the perpendicular
+space of root \(l\) kills all the other products. The squared norm
+lost from \(H_l\) is at most its squared directional derivative norm
+\(P-D_{ll}\), by counting positive powers of that coordinate. Thus the
+squared distance to the span of the others is at least
+\(2D_{ll}-P>0\). For the diagonal normalization \(C\) of \(D\),
+\((C^{-1})_{ll}\le1/(2-P)\), since \(D_{ll}\ge1\). Its smallest
+eigenvalue \(t\) satisfies
+\(1/t+9/(4-t)\le4/(2-P)\), giving the claim. The coefficient is
+nonincreasing over the range in use.
+
+If \(A_i\succeq a_i F_i\) and \(\|F_i\|\le L_i\), put
+\(B=\exp(-t a_i F_i)\), \(t\ge0\). In coordinates diagonalizing the
+frame, the squared coefficients of \(q_j\) in unit monomials are an
+occupation law. Jensen applied to the exponential of its weighted
+occupation gives
+\[
+ e^{-t E_1}\le e^{-t a_i\tr A_jF_i}
+  \le\per(U_j^*B U_j)/P_j
+  \le\left(\frac{\tr F_j B}{4s_j/24^{1/4}}\right)^4.
+\]
+
+The last step bounds each permutation by the product of diagonal
+entries and uses AM--GM. The scalar exponential chord on \([0,L_i]\)
+gives \eqref{q36}, without exponentiating a matrix order.
+
+\subsubsection*{Internal frame}
+
+Let \(W=\sum_{r<s}|u_r^*u_s|^2\), \(P=\|\prod_r L_{u_r}\|^2\), and
+\(x=\|F\|_{\rm op}-1\). Then
+\begin{equation}\label{q19}
+ P-1\ \ge\ \max\left\{\frac{31}{54}W,\quad
+          x^2\left(\frac59+\frac x3-\frac{x^2}{27}\right)\right\}.
+\end{equation}
+
+For a proof let \(t_l\) be the four eigenvalues of the root Gram minus
+one. These lie in \([-1,3]\) with sum zero and \(\sum_l t_l^2=2W\).
+Let \(T\) be the sum of products of opposite squared contacts in the
+four-vertex complete graph. Expansion by the number of moved points gives
+\[
+ P-1=W+\tfrac13\sum_l t_l^3-\prod_l t_l+2T .
+\]
+
+Indeed the determinant of the hollow Gram is the double-transposition
+sum minus the oriented four-cycle sum. The latter has absolute value
+at most \(2\sum_{j<k}\sqrt{T_j T_k}\le 2T\), where \(T_j\) are the
+three summands of \(T\). Consequently \(\prod_l t_l\le3T\), and we
+can replace the last two terms by \(-\prod_l t_l/3\) for a lower bound.
+
+Sort the deviations decreasingly and divide by \(a=-t_4\), except
+in the trivial all-zero case. The ordered deviations \(r_l=t_l/a\)
+have \(r_4=-1\), and the other three range over the triangle with
+vertices \((1/3,1/3,1/3),(1,1,-1),(3,-1,-1)\). This follows by using
+the two order constraints and \(r_3\ge-1\) on the plane of sum one.
+Use barycentric coordinates \(((1-u)(1-v),u(1-v),v)\). After division
+by \(a^2\), the two claims reduce to nonnegativity on the unit cube
+in \(a,u,v\) of polynomials of degree at most four in each variable.
+\file{verify\_projection.py} checks these together on five boxes, depth three.
+
+In particular \(\|F\|_{\rm op}\) is bounded using the increasing quartic
+in \eqref{q19}, and the four frame eigenvalues, padded by zeros on a space
+containing the roots, are at least \((1-\sqrt{(81/31)(P-1)})_+\) by
+the trace and Cauchy. Moreover, with \(c=\min(4,1+27(P-1)/31)\),
+\begin{equation}\label{q20}
+ \tfrac14\log\det(I+zF)\ge \log(1+zc)/c\qquad(z\ge0).
+\end{equation}
+
+Use weights \(\lambda/4\) on the eigenvalues. Their weighted mean is
+\(1+W/2\le c\). The function \(\log(1+zv)/v=\int_0^z(1+tv)^{-1}\,dt\)
+is decreasing and convex. Zero eigenvalues have zero weight.
+
+\subsubsection*{Projection pressure and matching}
+
+Let \(\Pi_i\) be the support projection of \(A_i\), and put
+\[
+ U=U_{ij}=\min(\tr\Pi_i A_j,\tr\Pi_j A_i),
+ \quad 0\le U\le4.
+\]
+
+Use positive eigenvalues \(x,y\) of the two matrices, with corresponding
+squared eigenvector overlap \(O\). With \(g=g_{ij}>0\) and
+\(e=X_{ij}/g^2\),
+\begin{equation}\label{q21}
+ U\ge\max\{4g^2,\ 4(32/(e-7)-3)\}.
+\end{equation}
+
+Indeed \(\sum O\sqrt{xy}\ge4g\) by the one-slot affinity inequality
+proved above. The first bound is
+Cauchy using \(\sum Ox,\sum Oy\le4\). Another Cauchy uses
+\(\sum Oxy=E_1\) and \(\sum O\le3+U/4\). For the latter, for instance,
+\(4-\tr\Pi_i A_j\le4\tr(I-\Pi_i)\Pi_j\)
+since \(A_j\preceq4\Pi_j\). Interchange the two vertices as well.
+Thus \(E_1\ge16g^2/(3+U/4)\). For the third exchange use Cauchy
+on the normalized transition matrix of trace \(4G_{ij}\) in the
+one-slot space. Its domain and range are supported on the two root
+spans, which are exactly the supports of the one-particle matrices.
+A directional derivative of a split product vanishes identically if
+and only if every root is perpendicular to that direction, by taking
+the degree in the corresponding variable. Pair the matrix with the
+product of the projections, whose squared Hilbert--Schmidt norm is
+\(\sum O\). This gives \(E_3\ge16g^2/(3+U/4)\) as well. Add the two
+estimates and \(E_2+E_4\ge7g^2\) to obtain \eqref{q21}.
+
+The matching weight \(W_{ij}\) derived in Section~\ref{qmatch} satisfies
+\begin{equation}\label{q22}
+ W_{ij}\ge 4.17 t g - t^2\{.47125(3+U/4)+.025(4+U)\},
+                \qquad 0\le t\le .186 .
+\end{equation}
+
+Here is a direct check of its scalar input. Put \(p=1/4,\eta=.198\),
+\(u=\min(p,x),v=\min(p,y)\), \(d(x)=\eta p+(1-\eta)u\), and
+\[
+ w=\tfrac12[u(1-d(x))y+v(1-d(y))x]+uv(d(x)+d(y))/6.
+\]
+
+For \(c=.52125,\lambda=.025,\theta=.186\), the scalar inequality needed is
+\(w\ge 2ct\sqrt{xy}-(c+\lambda(x+y-2))t^2\).
+For \(x,y\le p\) use \(w\ge(1-2p/3)xy\) and complete the square.
+For \(x,y\ge p\) replace \(x+y\) by \(2\sqrt{xy}\) in the lower test.
+The difference is then affine in \(\sqrt{xy}\) and convex quadratic in
+\(t\), so check the two endpoint minima. For \(x\le p\le y\), set
+\(z=\sqrt{xy}\), \(l=1-\eta\), and
+\[
+ B=(1-\eta p)y^2/2+p((1-p)/2+(1+\eta)p/6)y-lz^2(y/2-p/6),
+ \qquad D=y(c-2\lambda+\lambda y)+\lambda z^2 .
+\]
+
+Then \(y^2w=z^2 B\). It suffices to have \(BD\ge c^2y^3\), or both
+\(czy\ge\theta D\) and \(z^2 B-2cz\theta y^2+\theta^2 D y\ge0\),
+by testing the unconstrained or endpoint minimum. The verifier checks
+this disjunction on \(p\le y\le4,0\le z\le1\), omitting rectangles
+with \(z^2\ge p y\) throughout by continuity. It uses 37 leaves of
+depth at most 12. Sum the scalar result against \(O\), using the bounds
+in \eqref{q21} and \(\sum O(x+y)\le4+U\), to obtain \eqref{q22}.
+
+Both finite checks use the Bernstein basis. Exact inversion of its
+degree-four evaluation matrix on \(0,1/4,1/2,3/4,1\) recovers the
+coefficients, since each coordinate degree is at most four. Repeated
+pairwise means subdivide the coefficient arrays at the midpoint. A
+nonnegative array certifies the whole box by nonnegativity of the basis.
+
+\subsubsection*{Two simultaneous row budgets}
+
+In a shortest modulus failure, fix a center \(i\). In the unweighted
+sum below keep only \(j\ne i\) with \(g_{ij}>0\) and \(p_j\le.46\).
+For \(b\ge0\) fixed throughout the row put
+\(\theta_j=p_j/(1-2p_j)\) and \(V_j=U_{ij}-(X_{ij}-11g_{ij}^2)/4\).
+Then
+\begin{equation}\label{q23}
+ \sum_j \frac{[(2bV_j-b^2)/3-2\theta_j]_+}{16-2\theta_j}\le1 .
+\end{equation}
+
+In the Hilbert space of Hermitian matrices, use the vector
+\(B_i=\Pi_i-A_i/4\), of squared norm at most \(4-2+1=3\).
+Its inner product with \(A_j\) is at least \(V_j\). For distinct
+neighbors, minimality and the fixation union bound give
+\[
+ \tr A_j A_k\le X_{jk}<\frac{p_j+p_k}{1-p_j-p_k}
+       \le \theta_j+\theta_k,
+\]
+the last step by convexity. The diagonal is at most sixteen. For
+nonnegative weights \(w_j\) of sum \(M\), Cauchy and a tangent to the
+square therefore give
+\[
+ M\sum w_j(2bV_j-b^2)/3\le\|\sum w_j A_j\|^2
+ \le 2M\sum w_j\theta_j+\sum w_j^2(16-2\theta_j).
+\]
+
+Set the weights to the summands in \eqref{q23} and cancel if nonzero.
+
+For a second budget take \emph{all} positive neighbors. Write \(p=p_i>0\),
+\(f=1-p, a_j=g_{ij},\mu_j=h_{ij}/p, r_j=\delta_{ij}/f\), and
+\[
+ \ell_j=a_j^2(\delta_{ij}-f/2)/h_{ij},\qquad
+ b_j=(h_{ij}/a_j)(1-\ell_j)/\sqrt{pf},\qquad
+ \Lambda=\sum\mu_j(1-\ell_j).
+\]
+
+For every common \(0\le t\le1\) one has
+\begin{equation}\label{q24}
+ \sum_j\mu_j\frac{b_j^2(1-t+ta_j)^2}
+ {(1-t)\{(1-\mu_j)\sqrt{r_j(1-r_j)}+\mu_j/2\}
+            +t\mu_j(3/2-r_j)}\le\Lambda.
+\end{equation}
+
+Indeed on deleting the center, its half-diagonal cofactor matrix \(H\)
+as in Section~\ref{qdel} satisfies \(b=Ha\sqrt{f/p}\) and
+\(a^tHa=\Lambda p/f\) by expanding at the center, since the original cofactor column is
+the cofactor matrix after deletion times \(fa\) off the center,
+extending the column to zero contacts by this formula. Thus
+\(bb^t\preceq\Lambda H\). In its quadratic form on \((\mu_j w_j)_j\),
+use \(2w_jw_k\le w_j^2+w_k^2\) on off-diagonals and
+\(H_{jk}\le\sqrt{r_j(1-r_j)}\) there by the open-path estimate
+on the restriction. For the other form, the phased Gram dominates
+\(aa^t\) after rephasing and its Schur product with \(H\) is dominated
+by the diagonal with entries \(3/2-r_j\), as in \eqref{q12}. Thus
+\((a_j b_j)_j(a_j b_j)_j^t\) is bounded above by \(\Lambda\) times
+that diagonal. Take the convex combination of the two forms on the same
+test vector and use convexity of the square on their left sides.
+Taking \(w_j=b_j(1-t+ta_j)\) divided by the denominator in \eqref{q24} proves
+the claim. There is no spectral-radius condition in either row budget.
+
+\subsection{An entropy bound for cycles}\label{qentropy}
+Define the entropy price by
+\[
+ E=\inf_{0<w<1}\left\{\frac d2(1+\log S)+
+ (1-d)(\tfrac12\log L-\log w)+\frac{dS}L J_3(w)\right\},
+\]
+where \(L=(p-h)(q-h)/x\), \(J_3(w)=-\log(1-w)-w-w^2/2\),
+\(S=(1+z)e^{-\theta}/(2z)\), and
+\(\theta=((1-z)^2+(1-z-2h)_+^2)/(12(1+z)^2)\).
+Use just the first term at \(d=1\). We claim that \(E\) increases weakly with \(L,S\) and that
+\begin{equation}\label{qE}
+ \log Z\le\sum_{i\ne j}h_{ij}E_{ij}.
+\end{equation}
+
+In this formula \(E_{ij}\) denotes the price at an edge, distinct
+from the individual exchanges \(E_k\) in \eqref{basicexchange}.
+
+We apply the random-order entropy method of Radhakrishnan
+\cite{Radhakrishnan} and Anari and Rezaei \cite{AR} to cycle
+indicators. This choice lets us retain the probability of joint
+fixation. For each oriented simple cycle \(c\) of length at least two let
+\(m_c\) be its occurrence probability, and \(f_c\) the joint fixation
+probability of its vertices. The indicator vector determines the
+permutation. Reveal its entries in increasing order of independent
+uniform times. Given time \(t\) at cycle \(c\), it is available only
+if no earlier occupied cycle meets it. The probability of availability
+is at most \(r=1-t(1-f_c-m_c)\). Unless all its vertices are fixed or
+the cycle occurs, some other occupied cycle meets it. Concavity of
+binary entropy and monotonicity in the available mass bound the
+conditional entropy by
+\[
+ rH(m_c/r)=-m_c\log m_c+\int_0^{m_c}(1+\log(r-u))\,du.
+\]
+
+For any directed edge on this cycle increase \(f_c\) to \(z\) in that
+integral. Averaging over time and the integration variable, the log
+argument has mean \((1+z)/2\) and a symmetric deviation of variance
+\(((1-z-m_c)^2+m_c^2)/12\). Pair opposite deviations and use
+\(\log(1-v^2)\le-v^2\). Minimizing the variance over \(0\le m_c\le h\)
+shows that the integral after averaging is at most
+\(m_c F_{ij}\) where
+\(F_{ij}=1+\log((1+z)/2)-\theta\), with \(\theta\) as above.
+Average these bounds over the edges of \(c\).
+
+Let \(u_{ij,k}\) be the probability of the directed arrow on a
+cycle of length \(k\). At a given length choose an occurring cycle
+proportionally to \(m_c\), then its start uniformly. Each successive
+ordered pair has law \(u_{ij,k}/U\), where \(U=k\sum_{|c|=k}m_c\).
+The ordered word has entropy
+\(\log U-U^{-1}\sum_{|c|=k} k m_c\log m_c\).
+Pay exact entropy on the initial pair. Predict each further vertex
+from the current vertex's distribution \(h_{ij}/p_i\) conditioned to
+avoid the immediate predecessor. Reversal symmetry gives the same
+edge law in reverse, so each prediction costs in expectation
+\(U^{-1}\sum u_{ij,k}\log((p_i-h_{ij})/h_{ij})\). This is an upper
+bound by the log loss inequality. Combining with the preceding
+entropy calculation and adding the expected log weight yields
+\[
+ \log Z\le\sum_{i\ne j}h_{ij}\log g_{ij}
+ +\sum_{i\ne j,k\ge2}\frac{u_{ij,k}}{k}
+ \left(F_{ij}-\log u_{ij,k}+(k-2)\log\frac{p_i-h_{ij}}{h_{ij}}\right).
+\]
+
+The final term for length two is zero. Omit zero masses throughout.
+Average orientations and put \(B=\frac12\log((p-h)(q-h)/h^2)\).
+Keep the length-two contribution \(u_{ij,2}=hd\) exactly. For
+\(k\ge3\), subtract \((B-\log w)u\) from the summand and maximize
+in \(u\ge0\). The maximum is \(e^{F_{ij}-1-2B} w^k/k\). Summing
+the series, using \(g^2=hd/z\), gives \eqref{qE} with the stated price.
+For \(d<1\) we have \(p,q>h\) and the minimizing trial solves
+\(w^3/(1-w)=(1-d)L/(dS)\). The derivative in \(\log L\) at that
+trial is at least \((1-d)/6\), by
+\(J_3(w)\le w^3/(3(1-w))\). Also \(S\) increases in \(h\) and
+decreases in \(z\), since
+\(-\partial_z\theta\le2(1-z)/(3(1+z)^3)<1/(z(1+z))\).
+
+\subsection{A Gaussian bound for a sublist}\label{qgauss}
+Use \(B=\sqrt{2/3}\) in scalar estimates and
+\(J(0)=1\). For each packet choose \(u_i>0\) with
+\(.8\le t_i=u_i/s_i\le1.25\). The scalar \(u_i\) is distinct
+from the four roots \(u_{il}\).
+\begin{equation}\label{q26}
+ \begin{aligned}
+ J(x)&=\log(1+x)/x,\\
+ F_t(x)&=\log(1+x)-.577216+.207/(1+.855x)+t(J(x)-1),\\
+ C_i(v)&=4\{F_{t_i}(t_i\max(s_i^{3/2},Bs_i^2)+Bs_i v)-\log s_i\}.
+ \end{aligned}
+\end{equation}
+
+\begin{lemma}[Common Gaussian covariance]
+For every sublist \(H\) and every such choice of the weights,
+\begin{equation}\label{qfield}
+ \log R_H\ge\sum_{i\in H} C_i\left(\sum_{j\in H-i}u_jY_{ij}\right).
+\end{equation}
+\end{lemma}
+
+\subsubsection*{The self exposure}
+
+For the four roots of a single packet put \(w_{rs}=|u_r^*u_s|^2\),
+\(d_r=\sum_{s\ne r} w_{rs}\), \(W=\sum_{r<s} w_{rs}\). The estimate
+needed in addition to the four-column bound is
+\begin{equation}\label{qJ}
+ \left(\prod_r(1+d_r)\right)^{1/4}\ge P^{3/8}.
+\end{equation}
+
+For \(W>0\) take \(z=1-\sum d_r^2/(2W^2)\in[0,1/2]\). Using weights
+\(d_r/(2W)\) and convexity of \(J(x)=\log(1+x)/x\) gives
+\(\sum\log(1+d_r)\ge2W J((1-z)W)\). Let \(S,T\) be the sums of
+products of two distinct incident and opposite edge weights,
+respectively, counting unordered pairs once. Then \(S+2T=zW^2\).
+The triangle terms contribute at most \((2/3)\sqrt{2WS}\) to \(P\).
+Mark one edge in each triangle and apply Cauchy over all marks,
+noting that every edge is marked twice. For opposite pairs of weights
+\((b_j,c_j)\) the four-cycle and double transposition terms together
+are at most \((\sum_j\sqrt{b_jc_j})^2\le3T\). Ordering the larger
+member first in each pair and using Cauchy also bounds this by
+\((W^2-(\sum|b_j-c_j|)^2)/4\le zW^2/2\), because
+\(\sum(b_j-c_j)^2=\sum_r(d_r-W/2)^2\).
+
+Consequently \(P\le1+WU(zW)\), where
+\[
+ U(y)=\max_{0\le t\le y/6}\{1+3t+(2/3)\sqrt{2y-4t}\}.
+\]
+
+Use \(t=\min(T/W,zW/6)\) for this estimate. The maximum is at
+\((y-8/81)/2\) clipped to that interval. The function \(U\) increases. On a cell
+\([l,h]\times[c,d]\) in \((W,z)\), it suffices to check
+\(3U_*J(lU_*)\le4J(h(1-c))\) for an upper \(U_*\ge U(hd)\).
+This is the 565-leaf integer test in \file{verify\_tail.py}. The case
+\(W=0\) is equality. This proves \eqref{qJ}.
+
+\subsubsection*{A common covariance with a retained correction}
+
+To prove \eqref{qfield} we index all individual roots of the
+sublist by \(l\). Write \(F=\sum_l t_l u_lu_l^*\), \(Q=I+F\),
+\(x_l=u_l^*Fu_l\), \(b_l=1+x_l\), with \(.8\le t_l\le1.25\).
+Put \(w_l=Q^{1/2}u_l/\sqrt{b_l}\), \(W=(w_l)_l\), \(C=W^*W\).
+For a standard circular Gaussian \(Z\) set
+\(V=\sum_l\log|w_l^* Z|^2-Z^*F Z\), conjugating the evaluation
+variable if necessary. A Gaussian change of variables gives the
+following formula for the logarithm of the squared norm before normalization
+\[
+ \log\det Q+\sum_l(\log b_l-t_l-\gamma)
+               +\log\mathbb E e^V-\mathbb E V,
+\]
+where \(-\gamma\) is the exponential log moment. We need a quantitative
+lower bound on the final difference.
+
+Use Gaussian increments of scalar variance \(1/200\) until remaining
+variance \(T=1/10\), then a final independent Gaussian increment of
+variance \(T\). At remaining variance \(s\) write \(Z_s\) for the
+partial sum. For \(s=199/200,\ldots,20/200\) put \(s'=s+1/200\),
+\[
+ a_{sj}=\frac{s}{j+1}\big[(1-s)^{2j+1}-(1-s')^{2j+1}\big],\qquad
+ K_s=I+sF+(11s/5)WW^*.
+\]
+
+The conditional mean of a terminal reciprocal conjugate at current
+scalar value \(z\) is \(p_s(z)=(1-e^{-|z|^2/s})/\bar z\), extended by
+zero. This follows by the circular average at each future radius.
+Thus \(G_s=W(p_s(W^*Z_s)-W^* Z_s)\) is a martingale, with differences
+\(B_s=G_s-G_{s'}\) orthogonal to the Gaussian linear coordinates.
+In detail, for two observations of variance \(r=1-s\) and covariance
+\(rc\), completing the square gives
+\[
+ \mathbb E[z\bar z' e^{-v|z|^2-w|z'|^2}]
+ =\frac{rc}{((1+rv)(1+rw)-r^2|c|^2vw)^2}.
+\]
+
+Integrate \(v,w\) from zero to \(1/s\), substituting
+\(rv/(1+rv),rw/(1+rw)\). The result is
+\(\sum_{j\ge0} c|c|^{2j}r^{2j+1}/(j+1)\). Linear regression removes
+the \(j=0\) term, also proving the stated orthogonality. Therefore
+\[
+ s\mathbb E B_s B_s^*=\sum_{j\ge1}a_{sj} W C_j W^*,\qquad
+ C_j=(C_{lr}|C_{lr}|^{2j})_{lr}.
+\]
+
+After observing \(B_s\), set \(h_s=sK_s^{-1}B_s\). Translate every
+later increment of variance \(v\) by \(v h_s/s\), adding the translations
+from all earlier observations on the original path. This triangular
+map preserves volume and translates the final sum by \(\sum_s h_s\).
+Conditional centering and orthogonality give expected log likelihood
+cost \(\sum_s\mathbb E\|h_s\|^2/s\). The half-gradient of the final
+smoothed \(V\) is \(G_T+(WW^*-F)Z_T\). The two real half-Hessian
+eigenvalues for a scalar log smoothed at variance \(T\) are
+\((1-e^{-r})/(rT), ((2r+1)e^{-r}-1)/(rT)\), now \(r=|z|^2/T\),
+by differentiation of the circular mean. Both are at least \(-.22/T\)
+since \(e^r(1-.22r)\le1+2r\). The scalar check is in \file{verify\_field.py}. Apply Jensen
+after translation and the Taylor lower bound. The mean linear gain is
+\(2\sum_s\Re\mathbb E h_s^*B_s\). The combined quadratic and likelihood
+cost is at most \(\sum_s\mathbb E h_s^*K_s h_s/s\). All integrals are
+finite by the last independent smoothing and square integrability of
+the translations. Substitution gives
+\[
+ \log\mathbb E e^V-\mathbb E V\ \ge
+ \sum_s\sum_{j\ge1}a_{sj}\tr(K_s^{-1}W C_j W^*)
+ \ \ge\sum_s\sum_{j=1}^{31}a_{sj}\sum_l(w_l^*K_s^{-1/2}w_l)^2.
+\]
+
+For the second comparison factor \((|C_{lr}|^{2j})\) as a sum of
+real outer products \(zz^t\), possible by the tensor Gram identity.
+The trace becomes a sum of \(\tr K_s^{-1}H^2\) for
+Hermitian \(H=W\operatorname{diag}(z)W^*\). In an eigenbasis of \(K_s\)
+use \((1/k_i+1/k_j)/2\ge1/\sqrt{k_i k_j}\). After summing, retain
+just the diagonal in
+\(\sum_{lr}|C_{lr}|^{2j}|(W^*K_s^{-1/2}W)_{lr}|^2\).
+
+Fix \(l\), put \(e=b_lu_l^*Q^{-1}u_l-1\ge0\),
+\(c=\sum_r |u_l^*u_r|^2/b_r\), and suppress the other subscripts.
+Pair \(w_l\) with \(Q^{-1/2}u_l\) by Cauchy in the inverse square-root
+forms, then bound the square of the \(K_s^{1/2}\) form by the product
+of the identity and \(K_s\) forms. Since
+\(Q^{-1/2}K_s Q^{-1/2}=(1-s)Q^{-1}+sI+(11s/5)\sum_r u_ru_r^*/b_r\),
+the contribution is at least
+\[
+ \sum_s\frac{a_s}{(1+e)(1+(1-s)e+s(x+2.2bc))},\qquad
+ a_s=\sum_{j=1}^{31} a_{sj}.
+\]
+
+Set \(m=.8, v=1+2.2/m\), \(p_s=\lfloor10^7/(1+2sv)\rfloor\),
+\(B=\sum_s a_s p_s^2\). Exact summation in \file{verify\_field.py} gives
+\((\sum a_s p_s)^2\ge .207 B\),
+\(.22B\le\sum s a_s p_s^2\le .855 B/v\). Cauchy therefore gives at
+least
+\[
+ \frac{.207}{(1+e)(1+.78 e+(.855/v)(x+2.2bc))}.
+\]
+
+Take its tangent at \((e,c)=(0,x/(mb))\), valid by log convexity.
+The constant is \(.207/(1+.855x)\). The \(c\)-coefficient
+\(d_l=-.207(.855/v)2.2 b_l/(1+.855x_l)^2\) increases with \(x_l\).
+The sum of these linear errors is nonnegative. Indeed, since \(d_l<0\) and
+\(t_r\ge m\), it is at least
+\(\tfrac12\sum_{lr}|u_l^*u_r|^2(d_l-d_r)(1/b_r-1/b_l)\ge0\).
+
+Finally \(\log\det Q=\sum_l t_l u_l^* J(F)u_l\). The tangent remainder
+for \(J\) at \(x\), evaluated at \(y\), equals
+\((y-x)^2\int_0^1 s^2/((1+sy)(1+sx)^2)\,ds\), at least
+\((y-x)^2/[3(1+y)(1+.75x)^2]\) by Jensen under density \(3s^2\).
+Averaging over the spectral measure gives \(be/[3(1+.75x)^2]\).
+After multiplication by \(t_l\) this pays the remaining tangent error
+because
+\[
+ m(1+x)(1+.855x)^2\ge3(.207)(1.78+.855x)(1+.75x)^2
+\]
+by positive coefficients in \(x-m\). This proves the claimed bound
+\(\sum_l F_{t_l}(x_l)\) for the raw log norm squared, with the function
+of \eqref{q26}. The verifier also checks \(\gamma<.577216\). Its convexity
+in \(\log(1+x)\) uses that \(y/(e^y-1)\) has nonnegative second
+derivative for \(y\ge0\), from \((y-2)e^y+y+2\ge0\) by differentiation.
+
+Now use this estimate at \(m=.8\), applying
+weight \(t_i\) to the four roots at \(i\). The argument at an individual
+root \(w\) is \(w^*(\sum_{j\in H}t_j F_j)w\), where \(F_j\) here
+denotes the \emph{frame} of the roots, and is at least .8. The price in
+\eqref{q26} is convex in \(\log(1+x)\). The log term is affine, the reciprocal
+term has nonnegative second derivative in that variable since
+\(.855(1+x)>.145\), and \(J\) has that property by the preceding derivative
+calculation. Apply Jensen to the four roots and use
+superadditivity of geometric mean. For the self term use \eqref{qJ} and
+the four-column bound for a packet against itself. For each other
+packet use \eqref{q16}.
+
+Moreover \(F_t\) is concave and increasing in \(x\ge.8\) throughout the
+weight interval. With \(w=x/(1+x)\),
+\[
+ (1+x)^2 J''(x)=2(1-w)\sum_{k\ge0}w^k/(k+3)
+\]
+is decreasing, by expanding the product. The scaled second derivative
+\(2(.207)(.855)^2(1+x)^2/(1+.855x)^3\) is also decreasing. At .8 the
+sum of these two bounds with the first multiplied by 1.25 is below .92.
+Thus \(F_t''<0\) and \(F_t'\ge0\) since the latter tends to zero. This
+allows nodewise chords as lower bounds and extension by constants to the
+right. The infimum of the curves over a fixed range of shapes and a fixed
+\(u_i\) is still increasing and concave. In the tail arguments below
+we use \eqref{q26} throughout its full domain.
+
+\file{verify\_field.py} checks the rational constants of the covariance estimate, curvature,
+and the scalar Hessian and Euler estimates used above.
+For the Hessian, the derivative of \(e^x(1-.22x)/(1+2x)\) has the sign
+of \(-61+89x-22x^2\). The positive local maximum is bracketed at 3.17
+and 3.18. For \eqref{qJ}, \file{verify\_tail.py} checks precisely the rectangle
+criterion following that equation on 565 leaves, depth 11. For the
+origin in \eqref{q26} it checks \(C_i(0)\ge-1.6\) in 101 leaves of depth at
+most 9, taking the lower argument for the increasing price, upper
+shape in the log cost and upper weight on the negative term \(J-1\).
+
+\subsection{Fixation costs and optional rewards}\label{qrewards}
+For a set \(J\), let \(r_j\) be the individual fixation probabilities
+and let \(D=35\) bound deletion costs even after any deletions in \(J\).
+For nonnegative \(w_j\), set
+\(Z(w)=\sum_{U\subseteq J}f_U\prod_{j\in U}w_j\).
+Jensen on the product over the fixed sites gives the first comparison
+in
+\[
+ \prod_j(1+w_j)^{r_j}\le Z(w)\le f_J\prod_j(D+w_j).
+\]
+
+The second follows from \(f_U\le D^{|J-U|}f_J\).
+Optimize at \(w_j=(Dr_j-1)/(1-r_j)\), allowing a limit at one. Thus
+\(-\log f_J\le\sum_j[H(r_j)+(1-r_j)\log(D-1)]\). In the prefix
+argument \eqref{q8} retain \(P_i\) and apply this to every prefix of the
+new entries \(g_{ij}\exp(-c(p_j)/2)\). Integrate with exponent \(.7\) instead
+of 1. The two portions of the integral have ratio
+\(1:e^{-1.4}/.4\), and the scale of their sum is
+\(.02^{.2}(cP_i)^{-1/4}\), with the constant \(c\) of \eqref{q8}. This gives
+the power column of \eqref{qH}.
+
+For optional rewards \(v_j\ge0\), the maximum of
+\(\exp(\sum_{j\in U}v_j)f_U\) over subsets is at least
+\(Z(w)/\prod_j(1+w_j e^{-v_j})\), by averaging. With the other
+coordinates fixed, \(Z(w)\) is proportional to \(1+c_jw_j\) with
+\(c_j\ge1/D\), by expansion and the deletion bound. In any chosen
+coordinates start at the preceding optimizing odds, then increase
+them to infinity. The ratio for the numerator is at least that of
+\(D+w_j\) in those coordinates. Using Jensen at the starting point
+therefore gives log price \(v-H(r)-(1-r)\log(D-1)\) on each chosen
+coordinate. On the remaining ones take the supremum of
+\(r\log(1+w)-\log(1+w e^{-v})\), equal to zero if \(re^v\le1\)
+and to \(rv-H(r)-(1-r)\log(1-e^{-v})\) otherwise. Choose the better
+price at each site. This proves
+\[
+ \max_U\left(\sum_{j\in U}v_j+\log f_U\right)
+                    \ge\sum_{j\in J}T_{35}(v_j,r_j)
+\]
+with \(T_{35}\) the maximum of those prices. Both increase weakly
+in \(v\) and in \(r\ge1/35\). This argument applies unchanged in
+the conditional law after fixing a center. There the probabilities
+are \(r_j=z_{ij}/f_i\), and the log price budget increases by
+\(-\log f_i\) when applying \eqref{minimality} to a set containing that center.
+
+\subsection{A Gaussian measure on the span of one packet}\label{qcenter}
+We use the radial replacement of Zhang \cite{Zhang}. A unit
+root's squared modulus \(u\) in the original Gaussian integral may be
+replaced, for a lower bound, by
+\[
+ F_r(u)=\begin{cases}
+   r e^{(1-r)u},&u\le r/(1-r),\\
+   (1-r)e^r u,&u\ge r/(1-r),
+ \end{cases}\qquad 0<r<1.
+\]
+
+Indeed its exponential-law mean is one by integration, its ratio to
+\(u\) is nonincreasing and its log is increasing and convex in \(\log u\).
+The product of the other factors remains log-subharmonic on each complex
+line, including after previous replacements. Conditional on the
+orthogonal coordinates its circular mean is nondecreasing. Integrate
+against the exponential law about the single sign change of \(F_r-u\)
+to obtain the lower bound.
+
+Pad the center span to four coordinates. Replace the Gaussian there
+by \(W=\sqrt{T/3}\,\theta\), where \(T\) is gamma of shape 12 and unit
+scale and \(\theta\) is independent uniform on its unit sphere. This
+has covariance identity and relative entropy per coordinate
+\[
+ d_*=\log 3+\{8(H_{11}-\gamma-1)+\log(6/11!)\}/4,
+\]
+by the two gamma densities, with \(H_j\) the harmonic number here.
+Let \(V_\tau=\sqrt\tau W_1+\sqrt{1-\tau}\,G\) for an independent
+standard complex Gaussian \(G\). We use
+\[
+ \Pr(|V_\tau|^2\le u)\ge(9/11)(1-e^{-u}),\qquad
+ l(\tau)=\mathbb E\log|V_\tau|^2+\gamma\ge\tau^2/15,
+ \quad l(1)=H_{11}-H_3-\log3.
+\]
+
+In fact \(|W_1|^2\) is a gamma mixture of scale \(1/3\), shapes
+\(j+1\) and probabilities \(p_j=\binom{10-j}2/\binom{11}3\),
+\(0\le j\le8\), by weighting a Gaussian by the eighth power of its
+squared radius and expanding. Divide its density and \((9/11)e^{-u}\)
+by \(3e^{-3u}\). The coefficients of \((3u)^j/j!\) are \(p_j\) and
+\(p_0(2/3)^j\). Their difference changes sign once from positive to
+negative since \(p_{j+1}/p_j=(8-j)/(10-j)\) decreases. The density
+difference has at most one positive crossing (divide by the power at
+the sign change), and its integral is positive. This proves the first
+comparison at 1. It persists under Gaussian convolution since the
+Gaussian probability of a translated centered disk decreases with
+translation length, by slicing parallel to the translation.
+
+The phase mean of the log squared modulus of a sum is the log of the
+larger squared modulus. Differentiate this mean, using bounded slopes
+on compact interior intervals and ties of probability zero. With
+\(w=\tau/(1-\tau)\),
+\[
+ l'(\tau)=\{1-(1+w)\sum_{j=0}^8 p_j(1+w/3)^{-j-1}\}/\tau
+ \ge 2\tau/15.
+\]
+
+Clearing denominators gives the nonnegative coefficients checked in
+\file{verify\_tail.py}. Integrate from zero. Continuity at the endpoints
+follows from the phase formula and integrable log moments. The final
+value uses the gamma radius and the first spherical coordinate.
+
+For a neighbor root with variance \(1+x\) and \(\tau\ge x/(1+x)\)
+write \(q=1/(1+x),r=3q/4,h=rq/(1-r)\). Then
+\[
+ \mathbb E\log F_r((1+x)|V_\tau|^2)\ge
+ L(x):=\log(1+x)-.577216+\frac{.325+x^2/15}{(1+x)^2}.
+\]
+
+Indeed in addition to the ordinary log mean, the gain is
+\(\log(1-r)+r\) plus the expectation of the decreasing nonnegative
+function \(\mathbf1_{u<h}(-\log(u/h)-r(1-u/h))\) of \(|V_\tau|^2\).
+It suffices by the cumulative bound to check
+\[
+ \log(1-r)+r+(9/11)h\int_0^1(-\log v-r(1-v))e^{-hv}\,dv\ge .325q^2.
+\]
+
+Use the negative log series through degree 24, losing at most
+\(r^{25}/(25(1-r))\) beyond it, and the degree-15 Taylor lower bound
+for the exponential. The integral against \(v^j\) is
+\(1/(j+1)^2-r/((j+1)(j+2))\). Divide the difference by \(q^2\),
+multiply by \((1-r)^{16}\), substitute \(q=w/(1+w)\), and clear
+\((1+w)^{38}\). \file{verify\_tail.py} checks positivity of all coefficients,
+and checks \(d_*<.057,\ \gamma-l(1)+d_*<.546\) using the bounds
+\(H_n-\log n-1/(2n)<\gamma<H_n-\log n-1/(2n+1)\). The latter follow
+by the trapezoid and midpoint bounds for \(1/x\) on consecutive unit
+intervals, subtracting \(1/(k+1)\) and summing.
+
+Now take \(a=t/s_i\), keep an independent Gaussian on the orthogonal
+complement, and apply \((I+aF_i)^{1/2}\). The changed law has entropy
+cost \(4a-\log\det(I+aF_i)+4d_*\) by covariance and the Gaussian
+density ratio. For a neighbor direction \(u\), \(x=au^*F_i u\) and
+\(\tau=(\|\Pi u\|^2+x)/(1+x)\) for the four-dimensional projection.
+The center has \(\tau=1\) and needs no replacement. Since \(L\) is
+increasing and convex in \(\log x\), with \(0\le xL'(x)\le1\)
+by differentiation, Jensen and \eqref{qD} give each retained neighbor log
+reward \(4[L(Bt s_jY)-\log s_j]_+\). Discard neighbors of nonpositive
+reward before applying the estimate, using supermultiplicativity.
+For the unconditional bound omit the center itself and use \eqref{q20}.
+
+With the center, \eqref{q20} and \eqref{qJ}, or the four-column bound against the
+same packet, give the second alternative in the center estimate \(I\) of Section~\ref{qrows}.
+For the first, Jensen in each root spectral measure bounds the sum of
+the four log variances plus log determinant below by
+\(\sum_{\lambda}(1+\lambda)\log(1+a\lambda)\) on the four frame
+eigenvalues, including zeros. Put \(H(\lambda)=(1+\lambda)\log(1+a\lambda)\).
+If \(H'(1)\ge H(1)\), the tangent there minorizes \(H\) on the positive
+ray. Its second derivative has the sign of \(2-a+a\lambda\), so on
+the initial concave part it suffices to check zero and the inflection.
+Otherwise \(H(\lambda)/\lambda\) is minimized beyond 1 by the sign of
+\(\lambda H'-H\). In both cases the sum is at least \(4\psi(a)\),
+where \(\psi(a)=\inf_{r\ge1}(1+1/r)\log(1+ar)\). Subtracting the
+log normalization and entropy cost proves both center budgets by
+Jensen after change of measure. The argument in Section~\ref{qrewards} converts them to \eqref{qH}.
+
+\subsection{From affine factors to matchings}\label{qmatch}
+Write \(\mathcal M_S(B)\) for the weighted sum of matchings on the
+vertex set \(S\), including the empty matching. We detail the angular
+and restoration steps, since the comparison must work on
+every sublist with a single choice of probabilities.
+
+\subsubsection*{An affine Gaussian factor}
+
+Let \(0\preceq T\preceq pI\), \(p\le1/4\), \(\operatorname{rank}T\le4\),
+\(\eta=.198\), \(f(z)=1-\tr T+z^*Tz\). For any finite
+sum \(H\) of squared moduli of holomorphic polynomials,
+\begin{equation}\label{qK}
+ \mathbb E(Hf)\,\mathbb E[H(T-Tzz^*T/f)]\succeq
+ (\mathbb E H)^2 T((1-\eta p)I-(1-\eta)T).
+\end{equation}
+
+The convention on conjugating evaluation variables is immaterial if
+used consistently on both sides. Work in eigen-coordinates, with
+eigenvalues \(x_j\), first assuming \(\tr T<1\). Let
+\(K_\alpha\) be the expectation of the squared unit monomial of exponent
+\(\alpha\) divided by \(f\). Put
+\[
+ e=\sum_j m_jx_j,\qquad E=\sum_j m_jx_j^2,\qquad L=1+e,
+ \qquad H_2=\sum_jx_j^2,\quad x=x_i.
+\]
+
+For \(n_j=m_j+1+\delta_{ij}\), gamma integration gives
+\[
+ K_{m+\epsilon_i}=\int_0^\infty b(t)\,dt\le
+ \frac{L+x}{(L+x)^2-H_2-E-x^2},\quad
+ b(t)=e^{-(1-\tr T)t}\prod_j(1+tx_j)^{-n_j}.
+\]
+
+Indeed \(B=-b'/b=L+x-tC\), \(C=\sum n_jx_j^2/(1+tx_j)\).
+The ratio \(C/B\) decreases. It is the average of \(x_j\) with weights
+\(n_jx_j/(1+tx_j)\) and additional weight \(1-\tr T\)
+at zero. Increasing \(t\) discounts larger entries more. Use
+\(C/B\le(H_2+E+x^2)/(L+x)\), \(\int Bb=1\) and \(\int tBb=\int b\).
+
+For a unit-monomial expansion \(P=\sum_m P_m z^m/\sqrt{m!}\), phase
+integration gives the estimate
+\[
+ \mathbb E\frac{|P|^2|v^*T^{1/2}z|^2}{f}
+ \le\sum_{m,i}|P_m|^2 |v_i|^2 K_{m+\epsilon_i}
+               \left(x+e+\frac{xe-E}{L+7/5}\right).
+\]
+
+In exponent \(\alpha=m+\epsilon_i\), the contributions are
+\(\bar v_i\sqrt{x_i\alpha_i}P_m\). Diagonal squares give
+\(x_i(m_i+1)\). For \(j\ne i,m_j>0\), allocate to \(|v_i P_m|^2\)
+the coefficient \(x_j m_j(L+7/5+x_i-x_j)/(L+7/5)\). Interchanging
+\(i,j\) and replacing \(m\) by \(m+\epsilon_i-\epsilon_j\) gives
+the reciprocal fraction. The two allocations cover twice the mixed
+modulus by AM--GM. Summing proves the estimate.
+
+The needed scalar inequality is
+\[
+ L\left[1-\left(x+e+\frac{xe-E}{L+7/5}\right)
+ \frac{L+x}{(L+x)^2-H_2-E-x^2}\right]\ge1-\eta p-(1-\eta)x.
+\]
+
+Use \(m_*=E/e\) if \(e>0\), otherwise \(x\), considering only
+positive \(x\). There is a positive eigenvalue at most \(m_*\), so
+\(H_2\le3p^2+\min(x,m_*)^2\). The denominator stays positive
+using \(H_2\le p,E\le pe\), and the multiplier is nonnegative.
+Clear denominators. The difference is concave in \(m_*\) on
+\([0,x]\) and affine on \([x,p]\). For its three endpoints set
+\(p=u/4,x=pv,e=w/(1-w),y=1-w,D=\eta p+(1-\eta)x\). The tests are
+\[
+ (w+yD)(1+2yx-y^2H_2-wym_*)(1+7y/5)
+ -\{(w+yx)(1+7y/5)+(x-m_*)wy\}(1+yx)\ge0.
+\]
+
+These polynomials on the unit cube have coordinate degrees at most
+four. The Bernstein subdivision in Section~\ref{qproj} certifies all three on eleven leaves.
+
+Now take \(v=T^{1/2}\xi\) in the phase calculation and sum over
+polynomials in \(H\). With \(d_m\) the resulting sum of \(|P_m|^2\),
+the second factor in \eqref{qK} tested at \(\xi\) is at least
+\(\sum_i |v_i|^2(1-\eta p-(1-\eta)x_i)\sum_m d_m/L_m\).
+Since \(\mathbb E Hf=\sum_m d_m L_m\), Cauchy gives \eqref{qK}. Dilation
+from below and dominated convergence prove the boundary case. The
+matrix in the second expectation lies between zero and \(T\).
+
+\subsubsection*{Inserting and restoring the packets}
+
+For vertex \(i\) use \(T_i=\min(I/4,A_i)\),
+\(D_i=\eta I/4+(1-\eta)T_i\). Begin with all symbols equal to one
+and first vary the affine symbols
+\(f_i=1-t\tr T_i+t z^*T_i z\) simultaneously from
+\(t=0\) to 1. Then in a fixed order interpolate one symbol at a time
+from its affine value to \(|q_i|^2\), keeping the others fixed. All
+symbols are squared lengths of holomorphic vectors of homogeneous
+components, after conjugating the coordinates consistently. Put
+\(V_S=\mathbb E\prod_{i\in S} f_i\). Inserting any one factor can
+only increase the integral by nonnegativity of exchanges.
+
+Here and in Section~\ref{qstar} the exchange formula extends to homogeneous
+linear combinations. For clarity the squared norm of \(qP\) is
+\(\sum_{k\ge0}\|\sum_{|\alpha|=k}\partial^\alpha q\otimes
+\overline{\partial^\alpha P}/\alpha!\|^2\) by the Gaussian pairing
+identity for \(q\overline P\). Group pairings by the number internal
+to that expression, with the same number in its conjugate. Order
+one is the trace product of derivative matrices. Equivalently, if
+\(q(z+y)=\sum_r u_r(z)v_r(y)\) at a specified bidegree with orthonormal
+\(v_r\), the exchange contracting the slots of \(u_r\) against \(P\)
+is \(\sum_r\|D_{u_r}P\|^2\), with adjoints taken in Fischer norm.
+This follows by expanding in unit monomials in \(y\) and applying
+the same pairing identity. All these identities extend componentwise.
+
+Consequently the derivative in one factor has no order-zero cost,
+order-one velocity \(T_i\) in the first stage and \(A_i-T_i\) during
+restoration, and nonnegative higher orders. To lower bound the
+directional derivative norm of the tensor product of the other
+holomorphic vectors, project onto the space perpendicular to the
+vector at \(j\) and parallel to every other factor. These spaces are
+orthogonal for distinct \(j\). At an affine site with matrix \(T\),
+the integral of the projected squared norm in direction \(\xi\) is
+exactly the quadratic form of the second factor in \eqref{qK}, with
+\(H=\prod_{l\ne i,j}f_l\) on the current sublist. Indeed the squared
+derivative norm at that site is \(\xi^*T\xi\), and removal of the
+parallel component subtracts \(|\xi^*Tz|^2/f\). The first factor in
+\eqref{qK} is \(V_{S-i}\le V_S\). Thus the derivative of \(V_S^2\) from
+site \(i\) tested at affine \(j\) gives at least
+\[
+ 2\tr(T_i\,t T_j(I-tD_j)) V_{S-ij}^2
+\]
+in the first stage. During restoration use \(A_i-T_i\) in place of
+\(T_i\), with \(t=1\) at still affine sites. Keep zero at restored ones.
+
+Accumulate these nonnegative coefficients as edge weights. The
+derivative of a matching sum in an edge weight is the matching sum on
+deleting the two endpoints. Induction on the sublist size followed by
+integration from the common value one bounds the matching sum by
+\(V_S^2\) throughout both stages. Before the factor two, the first
+stage contributes \(\tr T_i T_j(I-(D_i+D_j)/3)\), and
+the second contributes \(\tr(A_i-T_i)T_j(I-D_j)\) if
+\(i\) precedes \(j\). In a uniform ordering the relative orders on
+disjoint edges are independent. Averaging the matching sum gives
+\[
+ R_S^2\ge\mathcal M_S(2W),\qquad
+ W_{ij}=\tfrac12\tr\{T_i(I-D_i)A_j+T_j(I-D_j)A_i\}
+        +\tfrac16\tr T_i T_j(D_i+D_j).
+\]
+
+This is the weight used in \eqref{q22} of Section~\ref{qproj}.
+
+\subsection{The logarithm of the matching sum}\label{qlog}
+For nonnegative matching weights \(B_e\), vertex sums \(b_i\) and
+\(z_e=b_i+b_j-B_e\) on \(e=ij\), we need
+\begin{equation}\label{qL}
+ \log\mathcal M(B)\ge\sum_e B_e J(z_e)
+                  \quad\text{when }\max_{ij}(b_i+b_j)<12.
+\end{equation}
+
+Here and below \(e\) ranges over \emph{unordered} edges. We include the
+bounded-activity argument. Minimize the difference on the box
+from zero to the stated weights. Discard zero coordinates at the
+minimum. In the inner product with weights \(B_e\) set
+\( (Ay)_e=\sum_{l\cap e\ne\varnothing}B_l y_l\),
+\(L=\operatorname{diag}(z)-A, K=I+A\). Then \(L\) is a nonnegative
+Laplacian and \(\ell=\|L\|<12\), since \(A+\operatorname{diag} B\)
+is the weighted unsigned incidence Gram operator. Let \(p_e\) be the
+probability both endpoints are unmatched under the weighted matching
+law, equal to \(\partial_{B_e}\log\mathcal M\). All the remaining
+partial derivatives of the difference are nonpositive. With
+\(s(x)=1/(1+x),g(x)=-J'(x)\) this and the union bound give
+\[
+ p\le J(z)-A g(z)=s(z)+L g(z),\qquad Kp\ge\mathbf1.
+\]
+
+As a function of \(s\), the derivative of \(g\) lies in \([0,2/3]\).
+It is \(2\int_0^1 u^2/(1+x(1-u))\,du\) after substituting
+\(u=t(1+x)/(1+tx)\) in the second derivative integral of \(J\).
+Thus \(X=L^{1/2}s(z),Y=L^{1/2}g(z)\) satisfy
+\(\|Y-X/3\|\le\|X\|/3\) by the pair-difference Laplacian form.
+Test the two inequalities against \(Ks(z)=\mathbf1-Ls(z)\) and
+\(s(z)\) respectively. This gives
+\[
+ 0\le-\|X\|^2-\langle X,LY\rangle
+ \le-\|X\|^2+(\|LX\|\|X\|-\langle X,LX\rangle)/3
+ \le-(1-\ell/12)\|X\|^2,
+\]
+using \(\|LX\|^2\le\ell\langle X,LX\rangle\) and completing a square.
+Hence \(X=0\), and all union bounds are tight. No two neighbors of
+one edge in the conflict graph can be disjoint, since such a pair
+would occur together with positive probability. Each connected
+component of the conflict graph is therefore a clique, for which \eqref{qL}
+is equality by direct expansion. The minimum cannot be negative.
+
+For each edge with \(h_e>0\) choose independently a ratio \(r_e\) in
+\([0,\min(2.35,W_*/h_e)]\), with \(W_*\) from \eqref{q22}, and use
+\(B_e=2h_e r_e\). This satisfies the hypothesis of \eqref{qL} since
+\(b_i+b_j\le 9.4\). Replace \(J_2(x)=J(2x)\) by a supporting line
+\(c_e-t_e x\) with \(t_e\ge0\). In the resulting vertex cost use the
+law \(h_{ij}/p_i\), taking \(r=0\) on omitted edges. With
+\(X=r,Y=tr,\lambda=\lambda(p_i)=(1+3.5p_i)^{-3/2}\),
+\[
+ (\mathbb E X)(\mathbb E Y)\le
+ \mathbb E[XY+(Y-\lambda X)^2/(4\lambda)].
+\]
+
+Indeed the difference times \(4\lambda\) is
+\(\operatorname{Var}(Y+\lambda X)+(\mathbb E(Y-\lambda X))^2\).
+Consequently for every sublist \(S\),
+\[
+ \log R_S\ge\sum_{i\ne j\in S}h_{ij}M^0_{ij},\quad
+ M^0_{ij}=\sup_{r,c,t}\tfrac12 r\left(c-r\left[
+ \sum_{P=p,q}\frac{P(\lambda(P)+t)^2}{4\lambda(P)}-th\right]\right),
+\]
+counting both endpoints even when equal. Denote the square bracket
+by \(D(t)\), the penalty of the tangent. The deletion ratio \(D\)
+has no argument. Here \(W_*\) is the maximum of the right side of
+\eqref{q22} for \(0\le t\le.186\). The zero ratio makes this
+nonnegative. This step uses a separate supporting line for each edge,
+but it averages the incident costs \emph{before} concluding the bound.
+
+\subsubsection*{Whole pairs}
+
+For nonnegative vertex prices \(\beta_i\) put
+\[
+ a=\min\{1/p,1/q,\tfrac12((p+h)^{-1}+(q+h)^{-1})\},\qquad
+ w=\min(M^0_{ij},\max(\beta_i,\beta_j)),\quad
+ L_{ij}=\tfrac12\log(1+X_{ij}).
+\]
+
+One may replace \(M^0\) in the last bound by
+\begin{equation}\label{qM}
+ w-(w-\beta_i)_+-(w-\beta_j)_+
+      +a[L_{ij}+hw-p\beta_i-q\beta_j]_+.
+\end{equation}
+
+To see this take matching marginals \(\mu_{ij}=ha\) on the positive final
+brackets and zero otherwise. The vertex sums are at most one. Inside
+any odd set of size \(l\ge3\) the sum is at most
+\(\tfrac12 l(l-1)/l\) by concavity of \(r/(1+r)\) on the \(l-1\)
+entries \(r=h/p\) of each internal row. Hence the marginals are
+attained by a random matching.
+
+For completeness, double the graph and add edges between copies with
+weights equal to the vertex deficits. Every degree is one, and every
+odd cut has weight at least one. For sets \(A,B\) in the two copies,
+the original cut weights sum to at least the cut of their symmetric
+difference \(S\). Adding the deficits gives \(|S|-2\mu(E(S))\).
+Such weights are mixtures of perfect matchings. Induct on the even
+number of vertices at extreme points of the degree and odd-cut
+polytope. If a tight odd cut has both sides of size at least three,
+contract each side in turn, retaining labels on parallel edges. Both
+smaller graphs inherit the conditions. Couple their decompositions
+on the single crossing edge, whose distribution is the cut weights.
+Otherwise the positive incidence columns must be independent. A
+nonzero kernel perturbation in both directions would preserve all
+strict inequalities for small magnitude. A leaf then gives an isolated
+edge of weight one. Any component of minimum degree two has no more
+edges than vertices, hence is a cycle. An even cycle admits alternating
+perturbations. An odd component violates its own cut condition. This
+proves the assertion upon restriction to one copy.
+
+Write \(c_i=\sum_j \mu_{ij}\) on the sublist. Pay \(2L_{ij}\) for each
+chosen pair and use the residual estimate with \(w\) on unmatched
+vertices, by supermultiplicativity. Both ends are unmatched with
+probability at least \(1-c_i-c_j+\mu_{ij}\). At each vertex
+\[
+ c_i\sum_j h_{ij}w_{ij}\le c_i p_i\beta_i+
+                                  \sum_j h_{ij}(w_{ij}-\beta_i)_+.
+\]
+
+Using both orientations gives precisely \eqref{qM}. Its first three terms
+equal \(\min(M^0_{ij},\beta_i,\beta_j)\), and the whole price is
+nonnegative and nondecreasing in \(M^0_{ij}\). Average \eqref{qM} over one random price
+vector shared by all vertices. Let \(U_0\) be uniform on
+\([0,1]\), independent of the selection of sublists. At movement \(P\)
+take
+\[
+ \beta(P)=\begin{cases}
+ 0,&U_0\le .97\min(1,((P-.21)/.16)_+),\\
+ \log(1+4.7P)/(4P),&\text{otherwise}.
+ \end{cases}
+\]
+
+Denote the expression in \eqref{qM} by \(M^\beta_{ij}\) and its expectation
+by \(M_{ij}\). We have proved, for every sublist \(S\),
+\begin{equation}\label{qF}
+ \log R_S\ge\sum_{i\ne j\in S} h_{ij} M_{ij}.
+\end{equation}
+
+All probabilities in the prices are still those of the full list.
+Since \(U\le4\) in \eqref{q22}, one may always use
+\(W_*\ge2.085(g^2-(g-.186)_+^2)\).
+
+\subsection{Combining the bounds at one threshold}\label{qrows}
+Let \(A(P)\) be a nondecreasing function of movement with
+\(0\le A(P)\le\min(1,1.8P)\). The choice used below is specified in
+Section~\ref{qdata}. For any row price \(D_i(j)\) with \(\sum_j h_{ij}D_i(j)\le0\), the
+following inequality suffices
+\begin{equation}\label{q27}
+ \begin{aligned}
+ 0\le\ & (1-A(p))M-E+ D_i(j)+D_j(i)\\
+ &+\frac{A(p)-A(q)}{2p}C_i(0)
+ +A(q)\left(\frac{C_i(u_jYp/h)}{2p}+\frac{C_j(u_iYq/h)}{2q}\right).
+ \end{aligned}
+\end{equation}
+
+If it holds everywhere, sum over both orientations with weights \(h\).
+To justify the lower bound on \(\log R\), put vertices selected by one
+common uniform threshold on \(A\) in \(H\), applying \eqref{qfield} there and
+the matching bound on its complement. At a selected vertex use Jensen
+with full weights \(h_{ij}/p_i\), using argument zero when the neighbor
+is omitted. Joint inclusion has probability \(A(q)\), omission of both
+has probability \(1-A(p)\). The expected lower bound for \(\log R\) is therefore the sum of
+\(h_{ij}\) times the right side of \eqref{q27} with the entropy and row
+terms omitted. In particular it retains the term \(C_i(0)\) on
+edges crossing the random cut.
+
+\subsubsection*{The row prices}
+
+We take \(D_i(j)\) to be a nonnegative linear combination of the prices
+below. The coefficients depend only on the center. Each price satisfies
+\eqref{qH}, so this is also true of their combination. Write \(P=p_i,Q=p_j\),
+\(c(Q)=H(Q)+Q\log34\), with binary entropy \(H\).
+
+\begin{itemize}\setlength\itemsep{3pt}
+\item The power price is
+\[
+ D_* = \frac{P s_i}{h}\frac{\min(g e^{-c(Q)/2},.02)^{.7}}{8.5(.02)^{.2}}-1.
+\]
+
+  The joint fixation bound in Section~\ref{qrewards} and \eqref{q11} bound every sublist price by \(\exp\sum c(Q)\).
+  In \eqref{q8} retain the factor \(P_i=s_i^4\) and order the rescaled contacts
+  before taking prefixes. The integral for exponent .7 gives
+  \((1+e^{-1.4}/.4)c^{-1/4}<8.5\), with \(c\) from \eqref{q8}.
+\item For \(t\in\{5,7,10,16,28,50,100\}\) write
+\[
+ L(x)=\log(1+x)-.577216+\frac{.325+x^2/15}{(1+x)^2},
+   \qquad v=v_{ij}(t)=4[L(Bt s_j Y)-\log s_j]_+ .
+\]
+
+  For the optional reward, set
+\[
+ T_{35}(v,r)=\max\left\{v-H(r)-(1-r)\log34,\
+                  \sup_{w\ge0}(r\log(1+w)-\log(1+w e^{-v}))\right\}.
+\]
+
+  The supremum is zero for \(r e^v\le1\). Otherwise it equals
+  \(rv-H(r)-(1-r)\log(1-e^{-v})\). The logarithms at endpoint
+  probabilities use their continuous limits. See Section~\ref{qrewards} and Section~\ref{qcenter}, for the conditional and unconditional bounds. Write
+  \(\psi(a)=\inf_{r\ge1}(1+1/r)\log(1+ar)\).
+  At \(a=t/s_i\) put
+\[
+ \begin{gathered}
+ m=\min(4,1+27(s_i^4-1)/31),\quad b=\log(1+ma)/m,\\
+ I=\max\{\psi(a),b+\log(1+a\max(s_i^{3/2},Bs_i^2))\}.
+ \end{gathered}
+\]
+
+  The two prices are
+\[
+ \frac{P}{h}\frac{T_{35}(v,z/(1-P))}{4(a+.546+\log s_i-I)-\log(1-P)}-1,
+  \quad \frac{P}{h}\frac{T_{35}(v,1-Q)}{4(a+.057-b)}-1 .
+\]
+
+  For the first price use the compressed Gaussian law with \eqref{q20} and the self estimate in \eqref{q26}
+  as an alternative center bound. For the second price use the same compressed
+  Gaussian law without the center packet. Its relative entropy is
+  at most \(4(a+.057-b)\) by \eqref{q20} and the displayed formula for
+  \(d_*<.057\) in Section~\ref{qcenter}. The neighbor rewards are unchanged.
+  Apply minimality and the optional reward estimate after fixing the center for the first,
+  without fixing it for the second.
+  Both divisors are positive. Applying the same center estimate with
+  no neighbors gives \(0=\log R_i\ge4(I-a-.546-\log s_i)\), and
+  \(-\log(1-P)>0\). For the second divisor use \(b\le a\).
+\item Use the orthogonal projections in Section~\ref{qpaths}. With \(B'=d(1-P-z)/z\) and
+  \(a'=\min(B',1-d)\) the price is
+  \((h/P)(1/d+(1-d+a')^2/a')-2-B'+d\), using zero for a vanishing
+  numerator and denominator.
+\item Multiply any summand in \eqref{q9}, \eqref{q10} or \eqref{q23} by \(P/h\) and subtract
+  one. Omitted indices contribute minus one. Each choice of parameters
+  is common to the row. For \eqref{q24} use its fraction minus \(1-\ell_j\).
+\end{itemize}
+
+For each of the latter incident sums, if \(\sum_j c_j\le1\) then
+\(\sum_{j:h>0}h(Pc_j/h-1)\le0\). The right side of \eqref{q24}
+is already a weighted mean, so subtracting \(1-\ell_j\) has the same
+effect. This proves \eqref{qH} for the stated choices.
+
+\subsection{The three singular regions}\label{qtail}
+Suppose the row coefficients sum to at most one and the power coefficient
+is at least \(.01\). Fix \(.9999\cdot10^{-4}\le p_0\le10^{-4}\).
+For movements \(P\le p_0\) choose \(A(P)=P/10\)
+and only a power coefficient in \([.02999,.03]\). Then \emph{\eqref{q27} holds strictly} if
+\begin{equation}\label{q28}
+ p\le p_0,\qquad\text{or}\qquad
+       x\le 2^{-60},\qquad\text{or}\qquad d\le2^{-120}.
+\end{equation}
+
+First suppose \(p\le p_0\). Then \(z\ge.9998\) and \(g<.02\) by
+the two-site cap. At the matching tangent \((c,t)=(1,1)\) and ratio
+\(2.085d\), the penalty satisfies \(D(1)\le4p\), using \(.99\le\lambda(P)\le1\).
+This trial price is no more than \(1.0425\), below both positive
+values of \(\beta\) by \(\log(1+y)\ge y/(1+y)\). Thus \eqref{qM} retains it and
+\((1-A(p))M\ge1.04d\).
+
+Write \(s=\log r=\log(x/(pq)),\ t=\log(p/q)\ge0\). The positive part before the
+two power deductions is at least
+\[
+ \frac{.02999\cdot.98}{3.9}(p+q)d^{-.3}x^{-.65}z^{.3}
+      \ge .23 e^{.15t-.65s},
+\]
+since \(c(P)\le.002\), \(p+q\ge2\sqrt{pq}\), and \(p^{-.3}\ge15.8\).
+The field costs at worst .16 by the origin bound. Retain also the gain
+at the lighter vertex. Since \(Y\ge\sqrt g\),
+\[
+ Bs_j u_i Yq/h\ge60 e^{-.75s-.25t} .
+\]
+
+Indeed \(q/x^{3/4}=p^{-1/2}e^{-.75s-.25t}\) and \(z\ge.9998\).
+Using \(\log s_j+.577216+t_j\le2.7\), the lighter contribution improves
+the origin bound by at least \(.2[1.78-.75s-.25t]_+\). Consequently
+the left-side resources before subtracting entropy are at least
+\begin{equation}\label{q29}
+ 1.04d-.22+.23e^{.15t-.65s}+.2[1.78-.75s-.25t]_+ .
+\end{equation}
+
+In \(E\) take \(L\le e^{-s}, S\le1.001\). For any trial \(w\),
+\(E-1.04d\) is bounded by the maximum of
+\begin{equation}\label{q30}
+ -s/2-\log w,\qquad 1.001 e^s J_3(w)-.539 .
+\end{equation}
+
+If \(s\le-.7\) take \(w=.9\). The second expression is negative.
+The nonconstant part of \eqref{q29} after subtracting \(1.04d\) is minimized
+in \(t\) at zero, since the exponential term starts above one third.
+For the first comparison use
+\(\min_s(.23 e^{-.65s}+.35s)=(.35/.65)(1-\log(.35/.1495))\).
+If \(s\ge2.8\) take \(L=1/16\) as an upper bound and \(w=.33\).
+Both expressions in \eqref{q30} at \(s=\log16\) are below \(-.22\).
+
+In between put \(v=1.78-.75s-.25t\), \(y=.69-1.1s\). The last two
+terms in \eqref{q29} are at least \(e^{y-.6v}/3+.2[v]_+\). Minimize over
+all real \(v\) to obtain \((1+y)/3\) for \(y\ge0\), \(e^y/3\) otherwise.
+The comparison with \eqref{q30} is certified on 23 intervals of depth at
+most five. The untrusted trial is rationalized before use. The lower
+bound takes the right endpoint in \(s\). The two competing terms take
+the left and right endpoints respectively.
+
+Now suppose \(p\ge p_0\). By \eqref{q11}, \(z\ge1/1225\), so \(S\le613\).
+Use \(w=\min(1,((1-d)L/(Sd))^{1/3})/2\). Since
+\(J_3(w)\le w^3/(3(1-w))\), the final term costs at most
+\((1-d)/12\). For \(d<1\) the other logarithm satisfies
+\[
+ \tfrac12\log L-\log w\le \tfrac12\log_+(1/x)+\log 2
+                 +\tfrac13(\log 613+\log(1/(1-d))).
+\]
+
+Indeed the coefficient of \(\log L\) after substitution is either
+\(1/2\) or \(1/6\), and \(L\le1/x\). With \(\log 613<6.5\) this gives
+\(E\le 3.75d+3(1-d)+1/6+\tfrac12\log_+(1/x)\le4+\tfrac12\log_+(1/x)\),
+since \(u\log(1/u)\le1/\exp(1)<1/2\). At \(d=1\) use the first term
+of \(E\) alone. Each row loss is bounded by 35 because
+\((1-P)/z\le35\) and the other charges have nonnegative numerators.
+The two field losses total less than 3. If \(x\le2^{-60}\) or
+\(d\le2^{-120}\), then \(g<.02\) by substitution. The heavy power
+term alone before the deduction is at least
+\[
+ \frac{.9999\cdot10^{-6}}{4\cdot4\cdot9}\,d^{-.3}x^{-.65},
+\]
+using \(c(Q)\le\log35\). With \(u=\log(1/x)\ge0\) the exponent
+\(.3\log(1/d)+.65u\) is at least \(36\log2+.05u\) in either case.
+Thus this last display exceeds \(80(1+.05u)\), sufficient for \eqref{q27}.
+This completes the tail exclusions. \file{verify\_tail.py} uses the log
+enclosures of \file{verify\_upper.py} and degree-23 Taylor bounds for the
+exponential at arguments between zero and four.
+
+\subsection{Necessary conditions on the compact domain}\label{qcompact}
+Let \(s\) be the fraction of the directed edge mass on odd cycles, and
+write \(m=p+q-1+z\). By the matching vectors in Section~\ref{qpaths},
+\[
+ s_-=[1-d-\sqrt{d(m/h-2+d)}]_+\le s\le
+ s_+=\min\{1-d,\sqrt{(f-z)(v-z)/x}\}.
+\]
+
+At either endpoint of movement \(P\), put \(B'=d(1-P-z)/z\) and let
+\(\eta\) denote the probability of an odd cycle of length at least
+three there, divided by \(P\). Then
+\begin{equation}\label{q31}
+ 2hs/P\le\eta\le V(s):=1-(h/P)((1-s)^2/d+s^2/B').
+\end{equation}
+
+The lower bound uses the two disjoint orientations. For the upper bound,
+the Cauchy inequalities there give probabilities at
+least \(h(1-s)^2/d\) for both vertices even, and \(hs^2/B'\) for this
+vertex even and the other fixed. These events are disjoint. At zero
+denominator require zero numerator and use zero for that term.
+In particular a valid edge satisfies
+\[
+ (h/P)\min_{[s_-,s_+]}(2s+(1-s)^2/d+s^2/B')\le1.
+\]
+
+The minimizer is \((1-d)(1-z/(1-P))\) clipped to the interval.
+\subsubsection*{The compact domain}
+
+Outside \eqref{q28} one has \(p\ge p_0,q\ge x\ge2^{-60}\) and
+\(d\ge2^{-120}\). Put \(k=x/(qz)\) and \(y=(z-fv)/(qz)\). Then
+\[
+ z=\frac{fv}{1-yq},\quad h=kdq,\quad g=d\sqrt{kq/z},\quad m/q=p+yz.
+\]
+
+We use the following necessary conditions.
+\begin{equation}\label{q35}
+ \begin{gathered}
+ 1/35\le z/f,z/v\le1,\quad x\le\min(pf,qv),\quad
+ (1-2(1-d)^2)k\le y\le\min(1,k),\\
+ d(2-d)k\le m/q\le1,\qquad eg^2z\le1-z,\qquad
+ (1-d)\sqrt{x}\le(35/2)\sqrt{(f-z)(v-z)}.
+ \end{gathered}
+\end{equation}
+
+The first line uses \eqref{q11}, the orthogonal matching vectors and the two-color switching in Section~\ref{qpaths}.
+For clarity, the last switching is the non-spectral bound on the
+fixation covariance. Its absolute value is at most the product of the
+opposite open minors. Apply it again after zeroing the two arrows,
+when the permanent is multiplied by \(1-(2-d)h\) and the open minor
+in the original normalization loses \(gz\). The union of the arrow
+events and minimality prove the first two bounds of the second line.
+For the last bound, in the proof of \eqref{q25} increase the diagonal of \(Q\) to at
+least one half. This gives a positive semidefinite matrix whose entries
+are at most \(35/2\) times those of \(Q\), by \eqref{q11}. Cauchy applied to
+the two nonnegative contact columns proves the claim. In particular
+\(2^{-60}\le k\le35\), \(-35\le y\le1\), \(g\ge2^{-150}\),
+\(15\le e\le2^{320}\), using \(1/z\le1225\).
+
+Let \(L_i\) be an upper bound on the norm of the root frame from
+\eqref{q19}, \(a_i\) a lower bound for \(\alpha\) in Section~\ref{qproj}, and
+\(l_i\) a lower bound on its smallest frame eigenvalue on the root
+span. For each end \(i\), with \(j\) the other end, require
+\begin{equation}\label{q36}
+ (e-11)g^2\ge a_i l_i U,\quad Bs_i s_j Y\le L_i,
+ \quad \frac{s_j}{2.214}e^{-w(e-11)g^2/(4a_iL_i)}+
+ \frac{Bs_i s_jY}{L_i}(1-e^{-w})\le1\quad(w\ge0).
+\end{equation}
+
+Omit the last test when \(a_i=0\). Indeed \(E_1\le (e-11)g^2\)
+by \eqref{q15} and \(A_i\succeq a_i F_i\). The trace of the frame product
+is at least \(4Bs_i s_jY\) by \eqref{q16} and at most \(4L_i\). In the
+occupation argument of Section~\ref{qproj}, use \(a_i\) and the scalar chord
+on \([0,L_i]\), and choose time \(w/(a_i L_i)\). This gives \eqref{q36}.
+
+\subsection{Finite data and interval bounds}\label{qdata}
+The input table \file{mixed\_price.dat} contains only integers. The first 35
+records give a motion, its selection probability and 16 row multipliers.
+The last 20 are the shape weights. In each case divide by \(10^8\) and
+round down to a multiple of \(2^{-40}\), subject to two conventions.
+
+\begin{itemize}\setlength\itemsep{3pt}
+\item The first pair is \((5\cdot2^{-63},2^{-64})\), installed explicitly
+  by \file{Data::load} (the two sub-tick fields are zero in the tick stream).
+  For the next two pairs round the probability down first and use ten
+  times that probability as motion. The third motion is \(p_0\) of \eqref{q28}.
+  Before the first knot use the same power coefficient and gate \(P/10\).
+\item The final motion is \(34/35\) rounded \emph{up}. Use affine interpolation
+  on motion intervals. In particular selection is nondecreasing. All
+  the hypotheses on multipliers in \eqref{q28} are checked at the knots,
+  including the lower bound on the power multiplier.
+\end{itemize}
+
+The shapes \(s=P_i^{1/4}\) occupy twenty consecutive intervals of equal
+length .0607 starting at 1. Either adjacent label works at a boundary.
+Fix one for the entire argument. Use the prescribed \(u\) for the chosen interval.
+The columns have the following meanings.
+
+\begin{center}\small\begin{tabular}{@{}ll@{}}\toprule
+Column & Price \\
+\midrule
+0 & Power of the rescaled contact \\
+1--5 & Conditional center price at 5, 7, 10, 16, 28 \\
+6 & Unconditional price at 28 \\
+7,8 & Conditional, unconditional at 50 \\
+9 & Conditional at 100 \\
+10 & Parity bound from Section~\ref{qpaths} \\
+11 & Incident sum \eqref{q9}, with the choices below \\
+12--14 & Projection bound \eqref{q23}, at the three binary64 anchors 1.6, 2.5, 3.6 \\
+15 & Cofactor bound \eqref{q24} at 1 \\
+\bottomrule\end{tabular}\end{center}
+
+In column 11 take \(o=P/(1-P)\), \(b=\min(1,\sqrt{o/15})\),
+\(s=1.3\min(3,o)\), \(l=.2\min(1,o)\), with the notation of \eqref{q9}.
+An omitted summand in columns 11--14 contributes the price \(-1\).
+These are row choices, never made separately at different neighbors.
+
+\file{verify\_prices.py} uses integer arithmetic with internal tick \(10^{-10}\)
+and the log enclosure of \file{verify\_upper.py}. For the two alternative
+center costs, maximize each upper bound separately, then take the
+smaller maximum. For the one involving \(\psi\), the maximum is at an
+endpoint because \(a-\psi(a)-\log a\) is convex as the supremum of convex
+functions of \(a=t/s\). The other maximum uses 256 subintervals in
+shape. Bound \(b=\log(1+ma)/m\) below using the upper \(m\) and lower
+\(a\). Use the lower \(s\) in \(t\max(\sqrt{s},Bs)\) and the upper one
+in the log cost. The unconditional cost uses the same determinant bound.
+
+For \(H(r)=(1+r)\log(1+ar)\), \(H''\ge0\) on \([1,\infty)\), so the
+derivative numerator \(rH'-H=ar(1+r)/(1+ar)-\log(1+ar)\) is increasing.
+The computed numerator in ticks differs from the true one by at most
+three ticks upward and one downward, including flooring the log argument.
+Bisect on \([1,32]\) using certified signs, checking the upper endpoint.
+For a bracket \([l,r]\) of the minimizer use
+\((1+1/r)\log(1+al)\). When the sign is uncertain at \(r\), use
+\(H(r)/r\) less six ticks. The tangent at \(r\) implies a loss of at
+most \(|rH'-H|\) anywhere on \([1,\infty)\) after division by the
+argument. Monotonicity in \(a\) permits its downward rounding.
+
+The field argument stored for a bin is \(v/u\) in the notation of
+\eqref{q26}. At abscissa \(w\), use the lower endpoint of each of the 256
+shape subintervals in \(u(\max(\sqrt{s},Bs)+Bsw)\) and the upper
+endpoint in the log cost. Use the upper \(u/s\) on the negative
+term \(J-1\). These directions follow from \eqref{q26}. Take the minimum
+over the subintervals, then round down in binary ticks. The abscissae
+are multiples of .05 through 3 rounded down, followed by multiplication
+by 1.019 and rounding down after each step until at least 400. Each
+actual curve is increasing and concave. Hence chords between the
+lowered values and constant continuation to the right are lower bounds.
+The program checks that the stored values increase weakly and the
+origins are nonpositive. The table need not itself be concave.
+
+The other shape entries are the outward endpoints and bounds from
+\eqref{q19}, \eqref{q36}. Use integer bisection on the increasing polynomial in \eqref{q19},
+with cap 3 on the deviation, and integer square roots rounded up in
+the two subtractions for the occupation and smallest eigenvalue bounds.
+All outputs are binary rationals, transported as integers of magnitude
+less than \(2^{53}\). No decimal-to-binary conversion of table entries
+is needed by the C++ program.
+
+\subsubsection*{Domain and contractions}
+
+\file{compact.cpp} enumerates the 592 pairs of motion intervals with upper
+index at least two (zero-based) and lower index no larger, initially
+keeping all 400 ordered shape pairs. Equal movement is included. Each
+root in coordinates \((p,q,k,d,y,e,U)\) uses the entire two motion
+intervals, \([2^{-60},35],[2^{-120},1],[-35,1],[15,2^{320}],[0,4]\).
+Here \(e=X/g^2\) denotes the exchange ratio itself. Fixation gives an upper bound for
+it. In \file{compact.hpp}, \file{contract} tightens the enclosing
+rectangle three times. It uses the following bounds.
+
+\begin{itemize}\setlength\itemsep{3pt}
+\item Impose \(p\ge q\), the bounds on \(y\) in \eqref{q35}, and enclose
+  \(z/f=v/(1-yq)\), \(z/v=f/(1-yq)\), then \(z\) by both products.
+  The former fraction decreases in \(q\) and increases in \(y\).
+  The maximum for \(m/q=p+yz\) uses upper \(p,y\). In \(q\) take the
+  lower endpoint for positive \(y\), the upper otherwise. Cap by one.
+\item Tighten \(k\) by \(k\le v/z\), \(d(2-d)k\le m/q\), \(kqz\le pf\),
+  \(ed^2kq\le1-z\), \(d^2 kq\le z\), and \(kqz\ge2^{-60}\).
+  The maximum of \(pf\) is at the projection of one half. Also \(kd\le1\).
+  To invert \(d(2-d)\le a\le1\) use \(a/(1+\sqrt{1-a})\). Tighten
+  \(y\) below by \((d(2-d)k-p)/z\) and \(d\) below by \eqref{q35}, using
+  \(B=(f-z)(v-z)/x=(1-y)(p-yq)/(k(1-yq))\).
+\item With \(g=d\sqrt{kq/z}\) and \(h=kdq\), use \eqref{q21} in both directions,
+  the pair cap and \eqref{q25}. Enclose the odd share of \eqref{q31} between
+  \([1-d-\sqrt{m/(qk)-d(2-d)}]_+\) and \(\min(1-d,\sqrt B)\).
+  At motion \(P\) with \(r=z/(1-P)\), \eqref{q31} implies
+\[
+ (kq/P)\{1-2(1-d)s+s^2/(1-r)\}\le1.
+\]
+
+  Increase \(1-r\) if necessary to at least \(2^{-60}\). Use its upper
+  bound and upper \(1-d\). Take a tangent to this quadratic at the
+  clipped minimizer and minimize the line on the share interval.
+\item With the two shapes fixed, \file{Panel::impossible} checks \eqref{q36} using
+  \(E_1\le\min((e-11)g^2,1/z-1)\). A proposed \(w\in[0,500]\) need
+  not be optimal. Only the outward evaluation at that value is used.
+\end{itemize}
+
+Each contraction is an intersection with a necessary interval. Failed
+intersections discard the rectangle. A failed shape test discards only
+that shape pair.
+
+\subsubsection*{Ordinary intervals}
+
+For entropy use an upper \(L=(p-h)(1-kd)/(kz)\) (raising it to at
+least \(10^{-16}\)) and upper \(S\), evaluating at lower \(z\) and
+upper \(h\) as in Section~\ref{qentropy}. For each trial \(w\) the resulting expression is
+affine in \(d\). Take its worse endpoint. The minimization defining
+\(E\) is used \emph{before} substitution of the trial because monotonicity
+in \(L\) need not hold pointwise. At small trials bound the tail of
+\(J_3\) from order six by \(w^6/(6(1-w))\).
+
+For matching write \(C=.47125(3+U/4)+.025(4+U)\). The available
+ratio from \eqref{q22} is the maximum of \((4.17tg-Ct^2)/h\) over
+\(0\le t\le.186\), capped at 2.35. For a lower bound take the upper
+\(C,z,kq\) and lower \(d\). Indeed before the cap, put \(t=ag\),
+obtaining \((4.17a-Ca^2)d/z\). Equivalently at fixed \(t\) the
+expression is \(4.17t/\sqrt{kqz}-Ct^2/(dkq)\). The optimum increases
+in \(d\), decreases in \(z,C\), and decreases in \(kq\) since the
+allowable interval of \(a\) shrinks. Try a feasible \(a\) at those
+endpoints. For \(M^0\) use 25 supporting lines to \(J_2\), rounding
+intercepts down and positive slope magnitudes up. Bound each
+\(P\lambda(P)\) at the point nearest \(4/7\) and each \(P/\lambda(P)\)
+at upper motion. The \(2^{-50}\) allowance at the rounded stationary
+point suffices since the absolute derivative of \(P\lambda(P)\) is
+at most one. Try any feasible ratio including zero for each line.
+
+In \eqref{qM}, if both vertex parameters are on, only the lighter one is
+on, or neither is on, respectively, use
+\[
+ \begin{aligned}
+ B_2&=\min(M,\beta(p))+a[L_{ij}+h\min(M,\beta(q))-p\beta(p)-q\beta(q)]_+,\\
+ B_1&=a[L_{ij}+h\min(M,\beta(q))-q\beta(q)]_+,\qquad B_0=a L_{ij}.
+ \end{aligned}
+\]
+
+In this display only, \(M=M^0\) is the unrefined price. Use lower \(a,L_{ij},h,M\)
+and upper motions to decrease \(\beta\) and increase \(P\beta\).
+Combine the three lower bounds as \(B_2+T(p)(B_1-B_2)+T(q)(B_0-B_1)\),
+where \(T(P)=.97[(P-.21)/.16]_{[0,1]}\). The true mixture weights
+are nonnegative. Enclose the resulting two signed terms separately.
+
+Use the two field arguments
+\[
+ K\frac{u_j}{u_i}\max(p/q^{3/4},p^{1/4}),\qquad
+   K\frac{u_i}{u_j} q^{1/4},\qquad
+   K=\frac{Y/\sqrt g}{d^{1/2}z^{1/4} k^{3/4}}.
+\]
+
+The first maximum equals its first entry. The field contribution
+is one half of
+\(A(p)C_i(0)/p+A(q)(C_i(\cdot)-C_i(0))/p+A(q)C_j(\cdot)/q\),
+with the normalized polygon arguments just given. The ratios \(A(P)/P\)
+have their extrema at the interval endpoints, and the difference
+of polygon values is nonnegative. This regrouping is an identity
+\emph{after} substituting the polygons in the original nonnegative mixture.
+
+For each row, use the lower price for each column, then the two
+knot vectors and the enclosing interpolation fraction. In columns
+1--9 use lower \(Y\), upper neighbor shape, lower fixation fraction
+and upper cost, by the monotonicities of the radial and optional rewards. The second
+branch of \(T_{35}\) is increasing on \([1/35,1]\). If a computed
+lower endpoint is smaller use \(v-\log35\) instead. For column 0 use
+the smaller of the capped and uncapped lower bounds, rewriting
+\(g^{.7}/h=d^{-.3}(kq)^{-.65}z^{-.35}\) and canceling the power of
+\(q\) at the lighter end. Bound \(c(Q)\) at upper \(Q\), capped at
+its maximum at \(34/35\).
+
+For column 10 write \(r=z/(1-P), n=1-d\). The price is
+\[
+ (kq/P)(1+d\min_{0\le b\le d(1-r)/r}(n+b)^2/b)-2+d(2-1/r).
+\]
+
+Use lower \(n\) and increase the cap. The optimizer is the smaller
+of \(n\) and the cap. A zero \(n\) gives zero for the minimum.
+For column 11 use zero reward unless the lower \(r\) is above one
+half. Decrease \(15(2bg-b^2)\) at the two endpoint choices of \(b\)
+and lower \(g\). In the debit \(D=t_j+l\) of \eqref{q9} use
+\[
+ \overline D(X)=\tfrac12\{(1/w-1-X)/s_{\min}+s_{\max}/H\}+l_{\max},
+ \qquad w=(1-P_{\max})(2r_{\min}-1).
+\]
+
+The numerator of the first fraction is nonnegative at the true
+\(X\) by the pair cap. Increase the final addition in the denominator
+to \((1-r_{\min})/(4l_{\min}(2r_{\min}-1))\). Write the resulting
+ratio as \([L-\overline D(X)]_+/(X-\overline D(X)+a)\), taking zero
+when the numerator vanishes. This decreases the actual reward since
+the denominator exceeds the numerator whenever the numerator is
+positive. Use \(L\le X_{\min}\). If both endpoint numerators are
+positive the ratio is fractional linear with positive denominator
+throughout. Otherwise use zero. For \eqref{q23} raise \(\theta\) and lower
+the level. The ratio decreases in \(\theta\) since the tangent to the
+square divided by three is at most \(16/3\). For \eqref{q24} at 1 use
+\[
+ \frac{h(1-\ell)^2}{(1-P)(1.5-r)}-1+\ell,\qquad
+                  \ell=d(1-1/(2r)).
+\]
+
+Bound \(1-\ell\ge0\) and \(\ell\) separately.
+
+\subsection{Affine lower bounds on a box}\label{qaffine}
+
+If the ordinary bound fails, \file{planes.hpp} can instead use seven
+parameters of absolute value at most one for the standardized intervals
+of \(p,q,\log k,\log d,y,\log e,U\). The same parameters are used
+throughout one box. A \file{Plane} represents a particular real affine
+function with the recorded constant and coefficients up to a uniform
+absolute error. It may be a minorant, a majorant or an exact expression.
+It is \emph{not} by itself a two-sided bound on the nonlinear target. Here
+are the enclosure rules. The distinction matters for signed prices.
+
+\begin{itemize}\setlength\itemsep{3pt}
+\item For two affine expressions with stored centers \(a,b\) and radii
+  \(r,s\) (including all errors), enclose the product by
+  \(aB+bA-ab\pm rs\). This is \file{product} and \file{major}. Use monotonicity
+  when the inputs themselves are one-sided estimates. In particular
+  if a nonnegative true amount is multiplied by a nonnegative reward,
+  it suffices to have a \emph{nonnegative} minorant of the amount and
+  any minorant of the reward, even one that can be negative. If a
+  known exact nonnegative coefficient is used it need not be rounded
+  down first. The affine arithmetic encloses that exact coefficient.
+  For a possibly signed second factor and a two-sided first enclosure
+  \file{signed\_product} uses the proper endpoint or the midpoint minus
+  half the maximum width times the second absolute maximum.
+\item \file{hinge} minorizes the positive part by any slope in \([0,1]\)
+  through the origin. Its chord majorizes it. This gives a minorant
+  of a minimum by \(A-[A-B]_+\) with the chord used on the right.
+  Lower exponential tangents are chosen nonnegative on the whole
+  affine range. For upper exponentials and lower logs use chords on
+  enclosing scalar ranges. Use tangents for upper logs and lower
+  \(\log(1+\exp x)\). Exact signed combinations follow ordinary
+  interval rules. For example \(\log z=\log f+\log v-\log(1-yq)\).
+  The log of \(Y/\sqrt g\) admits the two concave branches
+  \(\frac14\log((c-\exp t)/b)\), \(t=\log e\), and zero. Chord each
+  on its positive part. If clipped short of the zero, lower the
+  right value to zero. Its decreasing linear continuation is then
+  nonpositive, hence valid. Any one of the three minorants suffices.
+\item \file{linear\_field} lower bounds the polygon as a function of its log
+  argument. For a chosen slope \(a>0\), on every intersected segment
+  compute a lower bound for \(C(w)-a\log w\), a convex function there.
+  Use the tangent at a positive trial and the worse endpoint of that
+  line. This also applies to the segment starting at zero by a limit.
+  Include constant continuation and take the minimum intercept. The
+  trial slope is nonnegative, so a lower log argument suffices.
+  For the first polygon difference use a nonnegative lower
+  \(A(q)/p\). For the second, whose value may have either sign, use
+  \file{signed\_product} with both bounds for \(A(q)/q\). In forming these
+  ratios use the affine gate divided by its own motion as a constant
+  plus a multiple of the reciprocal, or use interval endpoints.
+\item For the entropy, upper-bound \(\log L\) by
+  \(\log p-\log k-\log z+\log(1-h/p)+\log(1-kd)\). In the last
+  two terms use the decreasing concave function \(\log(1-\exp t)\)
+  and tangents at strictly negative trials. At a vanishing factor
+  only \(d=1\) is possible and any positive substitute for \(L\)
+  works. Use the correction at upper \(z,h\) to lower-bound \(\theta\).
+  As before increase \(L,S\) prior to trying \(w\). Bound the signed
+  term \(d((1+\log S)/2-\frac12\log L+\log w)\) with both bounds
+  on \(d\), and the last positive term using an upper exponential.
+\item For the matching ratio choose \(t=ag\) with \(a\ge0\) small enough
+  over the entire box, or choose fixed \(0\le t\le.186\). Use the two
+  ordinary interval formulas. Choose a single supporting line of \(J_2\). In the
+  penalty, \(P\lambda(P)\) is concave up to \(8/7\) and
+  \(P/\lambda(P)\) is convex. Use a tangent and a chord, respectively.
+  A lower affine bound on the minimum of the available ratio and a
+  nonnegative trial, capped at 2.35, may itself serve as the chosen
+  ratio if nonnegative throughout. Otherwise use zero. Its square is
+  multiplied by the upper penalty (nonnegative at feasible points
+  since \(p+q\ge2h\)). Keep a minorant of the positive part. In the ordinary interval
+  three terms use a tangent to the convex \(\beta\) and to the concave
+  \(P\beta(P)\). For tiny motions one may use
+  \(\beta(P)\ge1.175(1-2.35P)\) by integration. Each positive part is
+  minorized after multiplying by a nonnegative minorant of \(a\), using
+  the preceding sign rule. Enclose \(T(P)\) on both sides by the
+  positive-part rules. Combine the three \emph{lower} prices using the
+  true nonnegative mixture weights before bounding the two signed
+  products of differences.
+\item In the conditional and unconditional prices the untruncated log
+  radial reward is increasing and convex in \(\log Y\), hence
+  admits a lower tangent. \file{optional\_gain} uses a tangent in the fixation
+  probability to \(v-H(r)-(1-r)\log34\) at a point above \(1/35\),
+  or uses any nonnegative odds \(w\) in
+  \(r\log(1+w)-\log(1+w e^{-v})\), with the latter log bounded by its
+  chord in \(v\). Both remain valid at lowered inputs, including a
+  negative untruncated log reward. Include a nonnegative lower bound on
+  the price coefficient times the motion-to-arrow ratio divided by the
+  budget. If needed use a constant lower bound on the exponential
+  times the exact coefficient. The joint positive part is a reward.
+  The power column uses the log of the minimum before exponentiation.
+\item For the parity minimum, any \(t\ge2\) gives
+  \((n+b)^2/b\ge2tn-(t^2-2t)b\). Substitute the upper cap on \(b\)
+  and a lower \(n\). The result may be negative but the actual term is
+  nonnegative. For \eqref{q9} use an affine version of \(\overline D(X)\), with
+  a lower \(X\), and an upper bound on \(X-\overline D(X)+a\) in the
+  denominator. If the upper denominator is nonpositive omit the gain.
+  For \eqref{q23} retain the pressure coordinate linearly. For \eqref{q24} use a
+  tangent with nonnegative slope to the square at a nonnegative trial.
+\item Each row subtracts the full sum of its multipliers. Deferred positive
+  parts can be added with any coefficients between zero and one,
+  chosen after the other terms are evaluated. Finally one may subtract
+  any nonnegative multiple of an upper affine bound on any of
+\[
+ p-q,\quad 1-z-ed^2kq,\quad k-y,\quad y-k+2k(1-d)^2,
+  \quad U-4g^2,\quad(e-7)(3+U/4)-32.
+\]
+
+  These quantities are nonnegative on the feasible set. The choices
+  in \file{improve} need not solve a linear program. An affine evaluation
+  outside the supported ranges may be omitted and the box split.
+\end{itemize}
+
+\subsection{Rounding and completeness of the cover}\label{qtree}
+
+\file{outward.hpp} uses binary64, gradual underflow and round-to-nearest,
+with contraction, reassociation and fast math disabled. It assumes
+the elementary operations and square root have their IEEE rounding.
+The oriented maps add or subtract \(2^{-50}|x|+2^{-900}\) from the
+rounded result. This covers one elementary operation and the rounding
+of the enlargement even at zero. Numeric guesses (choice of tangent,
+positive-part slope, subdivision point, or entropy trial) do not need
+accurate transcendental functions. Feasibility is checked on the actual
+binary trial and prices use the following separate enclosures.
+
+\begin{itemize}\setlength\itemsep{3pt}
+\item For logs reduce to \(1\le m<2\) by the exponent bits, and use
+  \(a=1+\lfloor128(m-1)\rfloor/128\). The table for \(\log a\) uses
+  twice the odd atanh series through degree 31. The series for \(\log(m/a)\) uses
+  degree 7 at \((m-a)/(m+a)\le1/256\). The tails are bounded by
+  \(9/(4\cdot33\cdot3^{33})\) and \(3/(9\cdot256^9)\), respectively.
+  All terms are nonnegative. With unit roundoff \(u=2^{-53}\), the
+  relative roundoff for the first series is below \(200u\). The
+  normalized difference is exact, the quotient costs at most two
+  elementary relative errors, each squared power costs at most five
+  per step, and there are at most 15 multiply-add steps and one
+  rounded reciprocal per term. The shorter series obeys the same
+  bound. For the constant approximating \(\log2\), \file{verify\_prices.py}
+  compares against \(2\sum_{j=1,3,\ldots,59}3^{-j}/j\) and adds
+  \(3/3^{61}\) for the remaining series, since the ratio is at most
+  \(1/9\). The resulting error is below \(2^{-54}\). Restoring the exponent (at most 900 in modulus)
+  costs less than \(8u(1+|\log x|)\). Thus \(2^{-44}(1+|\mathrm{result}|)\)
+  suffices, including final rounding and the tails.
+\item For exponentials, \(|x|\le600\), reduce by an integral multiple
+  of that same \(\log2\) to a checked absolute argument at most .35.
+  The reduction error is below \(2^{-42}\), by the constant error and
+  one product and subtraction. The degree-14 Taylor sum has error
+  at most \(2(.35)^{15}/15!\) before rounding. Evaluating by nested
+  multiplication and addition costs at most \(50u e^{.35}\) absolute
+  (at most 42 elementary roundings on any term, bounded by the sum of
+  absolute terms). Scaling by a power of two is exact. The multiplicative
+  allowance \(2^{-40}\) covers all these errors.
+\item \file{Bound} carries a midpoint and absolute error. Products of
+  \(a\pm r,b\pm s\) propagate \((|a|+r)s+|b|r\).
+  The log error uses \(r/(a-r)\), the square
+  root \(r/\sqrt a\), and the exponential \(2r\) in relative units
+  for \(r<1/4\), in addition to the function evaluation errors. These
+  formulae use at most ten rounded operations on nonnegative error
+  terms. The log and root arguments used here are normal.
+  For these operations \file{rounded} adds \(2^{-47}\) times the sum
+  of the absolute midpoint and propagated error, plus \(2^{-900}\).
+  A quotient needs a larger absolute allowance because the divisor
+  can amplify an error in the numerator. For instance, if
+  \(a=2^{-1040}, r=0, b=2^{-498}, s=2^{-538}\), the product
+  \(|a/b|s=2^{-1080}\) rounds to zero, yet the upper endpoint
+  exceeds \(a/b\) by \(2^{-582}/(1-2^{-40})\).
+\item For division write \(D=|b|-s\), \(L=2^{-500}\), and use
+  \(\mathrm{fl}\) for rounding to nearest. The guard tests \(D>L\).
+  If \(\widehat D=\mathrm{fl}(D)=L\) and \(L\le |b|\le2L\), compare
+  the exact difference \(|b|-L\) with \(s\) by Sterbenz's lemma.
+  For \(|b|>2L\) the equality \(\widehat D=L\) implies \(D=L\), since then
+  \(s\ge |b|/2\) and the original subtraction is exact.
+  The code rejects nonfinite quotient midpoints or radii. For a
+  returned ball, put
+  \[
+    q=\mathrm{fl}(a/b),\qquad
+    W=\frac{r+|q|s}{D},\qquad
+    w=\mathrm{fl}\left(
+       \frac{\mathrm{fl}(r+\mathrm{fl}(|q|s))}{\widehat D}\right).
+  \]
+  For \(|x-a|\le r,\ |y-b|\le s\), subtracting \(qy\) from \(x\)
+  gives
+  \[
+    |x/y-q|\le W+\frac{|b|}{D}|a/b-q|.
+  \]
+  Put \(u=2^{-53}\), \(\epsilon=2^{-1074}\). Every finite rounding has error at
+  most \(u\) times the exact magnitude plus \(\epsilon\), even for
+  subnormal results. Thus \(|a/b-q|\le2u|q|+2\epsilon\).
+  Since \(s\) and \(|b|>s\) are binary64, \(D\) is at least the gap from
+  \(|b|\) to its predecessor, so \(|b|/D\le2^{53}\).
+  Also \(|q||b|/D=|q|+|q|s/D\le |q|+W\).
+
+  For the three roundings in \(w\), use
+  \(L\le\widehat D\le(1+u)D\). The first two absolute errors can
+  each grow by at most \(1/L\). Consequently
+  \[
+    w\ge\frac{(1-u)^3}{1+u}W-2\epsilon/L-\epsilon
+       \ge (1-4u)W-3\cdot2^{-574}.
+  \]
+  Thus \(W\le(1+5u)w+4\cdot2^{-574}\), while the midpoint error
+  after amplification is at most \(2u(|q|+W)+2^{54}\epsilon\).
+  Together these give \(|x/y-q|\le w+8u(|q|+w)+2^{-570}\).
+  The computed radius is \(w+64u(|q|+w)+2^{-550}\), rounded at
+  each operation as written. Applying the same lower estimate
+  to its four roundings gives at least
+  \[
+    (1-u)^2 w+64u(1-u)^4(|q|+w)+(1-u)2^{-550}-4\epsilon
+    \ \ge\ w+60u(|q|+w)+2^{-551}.
+  \]
+  This proves enclosure without a normality assumption on the
+  numerator or the quotient. Scalar divisions of balls and the
+  reciprocals used for affine division use this same rule.
+\item The affine radius is the sum of absolute slopes and the uniform
+  error, enlarged by a relative \(2^{-47}\) and \(2^{-900}\). For a
+  sum, difference or scalar multiple add \(2^{-45}\) times the sum of
+  the new absolute midpoint, absolute slopes and propagated error,
+  plus \(2^{-900}\). Each stored coefficient has one new elementary
+  rounding. The sum of eight absolute values has at most seven more,
+  so these allowances suffice. A multiplier carrying its own error
+  contributes that error times the maximum absolute affine value.
+  Initial affine coordinates enclose both the centered midpoint and
+  half-width roundings. All uses of non-dyadic decimal constants in
+  the directed estimates either enclose the decimal or specify the
+  binary number itself as a free trial.
+\end{itemize}
+
+In particular the matching cost forms \(3+U/4\) in interval
+arithmetic before multiplication by \(.47125\). In the optional
+reward tangent the numerator \(34m\) is enclosed before division
+by \(1-m\). Both intermediate roundings thus enter the interval radii.
+
+Each accepted ordinary or affine price is for the entire current
+rectangle and shape pair. When not all labels have been discharged,
+both children receive every unresolved pair. The splitting point must
+be strictly internal and is \emph{identical} in the two closed children.
+Tree exhaustion or a depth limit is an error, not acceptance. Every
+completed binary tree verifies \(\#\mathrm{nodes}=2\#\mathrm{leaves}-1\).
+For each successful tree let \(H,P,L\) be the counts of geometrically
+excluded, ordinarily certified and affinely certified labels. The
+traversal starts with the 400 distinct ordered labels. If \(r_v\) labels
+are still pending at an internal node \(v\), the same list is passed
+unchanged to each of its children. Thus
+\[
+ H+P+L=400+\sum_{v\ {\rm internal}} r_v .
+\]
+
+The C++ code accumulates the rightmost sum independently of the three
+discharge counters. The Python driver checks its equality to
+\(H+P+L-400\), its bounds between the number of internal nodes and
+400 times that number, the split counts and the exact triangular set
+of motion cells. Coverage of the individual labels follows from the
+traversal itself. Pending arrays are stored separately at each depth,
+and each worker uses its own storage.
+
+Over the \(592\) motion pairs the full traversal visits
+\(138\,227\,104\) nodes, including \(69\,113\,848\) terminal boxes.
+The greatest depth is \(51\). No label remains unresolved. The finite result used here is precisely \eqref{q27}
+under the necessary conditions on the complement of \eqref{q28}.
+
+\subsubsection*{Conclusion for degree four}
+
+Let \(T_{ij}\) be the sum of the three lower terms in \eqref{q27}, namely
+the matching term and the two terms involving \(C\). The threshold
+argument gives \(\sum h_{ij}T_{ij}\le\log R\). The analytic bounds
+in \eqref{q28} and the finite cover together give
+\[
+ \begin{aligned}
+ \log Z&\le\sum_{i\ne j}h_{ij} E_{ij}\\
+ &\le\sum_{i\ne j}h_{ij} T_{ij}
+       +2\sum_i\sum_{j\ne i} h_{ij}D_i(j)
+ \le\log R .
+ \end{aligned}
+\]
+
+Here inversion symmetry explains the factor two, and \eqref{qH} fixes the
+direction of the last inequality. This contradicts the choice of
+the list and proves Theorem~\ref{main} for \(a=4\).\hfill\(\square\)

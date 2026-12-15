@@ -1,0 +1,13 @@
+Split cubic blocks, exact finite certificate
+Rational constants and polynomial checks
+Radial support at exponent 3/2 passed. Stationary point in (3.99,4).
+Receiver passed. Dimension 12 degree 61 on 15 intervals and a ray.
+Matching weight passed. Certified rectangles 49 15 20
+Both tails passed. No bound on the number of packets or ambient dimension.
+Finite edge enclosures
+Fixed-point edge comparison. Scale 4503599627370496 required gap 4398046511104/4503599627370496
+LL nodes 145720 empty 4491 certified 68380 depth 26 minimum certified gap 4398384398244/4503599627370496
+LH nodes 94398 empty 3489 certified 43721 depth 28 minimum certified gap 4398984241851/4503599627370496
+HH nodes 5112 empty 135 certified 2432 depth 19 minimum certified gap 4428384422290/4503599627370496
+All three edge comparisons passed for 1/64 <= t <= 65536.
+PASS. All finite calculations for the cubic comparison succeeded.

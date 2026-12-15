@@ -1,0 +1,38 @@
+Checking verify_upper.py
+PASS upper transport, threshold 12/25, leaves 414 depth 20
+Checking verify_cut.py
+PASS cut threshold 33 /100, slack 15 /1000, leaves 1448 depth 27
+PASS cut threshold 40 /100, slack 150 /1000, leaves 676 depth 23
+PASS cut threshold 48 /100, slack 255 /1000, leaves 1362 depth 29
+Checking verify_deletion.py
+PASS hereditary cap < 35 and heavy-edge exclusion
+Checking verify_projection.py
+PASS spectral matching charge, leaves and depth: (37, 12)
+PASS frame inequalities, leaves and depth: (5, 3)
+PASS quartic angular price, leaves and depth: (11, 9)
+Checking verify_field.py
+PASS retained Gaussian field, 180 times, 31 orders, uniform curvature
+Checking verify_tail.py
+PASS self-exposure, leaves and depth: (565, 11)
+PASS field origin, leaves and depth: (101, 9)
+PASS small movements, leaves and depth: (23, 5)
+PASS extreme open-minor and transposition ratios
+PASS compressed radial law and center costs
+Checking verify_compact.py
+PASS binary64 division: subnormal numerator, gap and overflow guards
+PASS integer tables: 35 knots, 20 shape bins, 321 polygon nodes
+42 of 592 motion pairs, 66094740 nodes
+92 of 592 motion pairs, 75996946 nodes
+142 of 592 motion pairs, 88828742 nodes
+192 of 592 motion pairs, 92256040 nodes
+242 of 592 motion pairs, 104678284 nodes
+292 of 592 motion pairs, 117526332 nodes
+342 of 592 motion pairs, 119557896 nodes
+392 of 592 motion pairs, 124571982 nodes
+442 of 592 motion pairs, 127976128 nodes
+492 of 592 motion pairs, 132113560 nodes
+542 of 592 motion pairs, 135563888 nodes
+592 of 592 motion pairs, 138227104 nodes
+138227104 nodes 69113848 leaves, depth 51, 0 incomplete of 592 pairs in 692.481 seconds
+PASS compact comparison: 138227104 nodes, 69113848 leaves, depth 51
+PASS quartic modulus comparison: analytic certificate inputs and complete compact cover

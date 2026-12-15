@@ -1,0 +1,149 @@
+PASS variance minorant and auxiliary Laguerre identities
+PASS four-root identity, strong-axis frame and derivative transfer
+PASS normalized split-divisor cubic, scaled entries and large-degree square
+PASS independent-axes secant identities and series signs
+PASS five-node rule, squared monic remainder, moments and radial transfer
+PASS path, angular and pressure constants and 447 profile side conditions
+PASS 56 log supports matched, including continuation slopes
+Checking cert/numeric.cpp
+PASS binary64 boundary samples, 2188 log and sqrt, 1747 exp
+Checking path_price.cpp
+PASS path fraction >= 600000/1000000, price <= 1390000/1000000, 240 cells (106 excluded)
+PASS path fraction >= 650000/1000000, price <= 1365000/1000000, 641 cells (309 excluded)
+PASS path fraction >= 700000/1000000, price <= 1350000/1000000, 592 cells (280 excluded)
+PASS path fraction >= 770000/1000000, price <= 1330000/1000000, 462 cells (232 excluded)
+Checking bridge/passive.cpp
+passive bins 0 0  4 leaves cumulative  depth 3  lower slack 0.009678049
+passive bins 0 1  446 leaves cumulative  depth 27  lower slack 0.00284222
+passive bins 1 1  131849 leaves cumulative  depth 37  lower slack 1.029232e-07
+PASS passive/passive cuts 15787 18149 18932 19087 17752 42139
+Checking bridge/active.cpp
+id 1 work 1135 pairs 447 nodes 1135 leaves 791 exclusions 19 priced 772 depth 4 slack 0.00011015604 tests 3920 failed 0 cuts 0 5 0 1 312 0 26
+id 11 work 2821 pairs 4917 nodes 24435 leaves 14676 exclusions 1742 priced 12934 depth 26 slack 1.2719201e-05 tests 118853 failed 0 cuts 23 172 10 27 7572 4 1951
+id 21 work 1599 pairs 9387 nodes 45297 leaves 27342 exclusions 5536 priced 21806 depth 26 slack 1.2719201e-05 tests 218515 failed 0 cuts 24 296 72 27 13594 4 3938
+id 31 work 2447 pairs 13689 nodes 62731 leaves 38210 exclusions 6726 priced 31484 depth 26 slack 1.2719201e-05 tests 295357 failed 0 cuts 47 367 72 62 18806 4 5163
+id 41 work 1807 pairs 17919 nodes 86927 leaves 52423 exclusions 9990 priced 42433 depth 26 slack 1.0991411e-06 tests 416911 failed 0 cuts 79 550 109 73 26830 4 6859
+id 51 work 1769 pairs 22077 nodes 102303 leaves 62190 exclusions 11839 priced 50351 depth 26 slack 1.0991411e-06 tests 482096 failed 0 cuts 89 617 125 84 31423 4 7771
+id 61 work 2633 pairs 26067 nodes 127759 leaves 76913 exclusions 13980 priced 62933 depth 26 slack 1.0991411e-06 tests 612438 failed 0 cuts 160 876 129 131 40540 4 9006
+id 71 work 1575 pairs 30057 nodes 144213 leaves 87135 exclusions 16956 priced 70179 depth 26 slack 1.0991411e-06 tests 685186 failed 0 cuts 179 961 158 131 45816 4 9829
+id 81 work 2792 pairs 33817 nodes 166529 leaves 100173 exclusions 18264 priced 81909 depth 26 slack 1.0991411e-06 tests 794997 failed 0 cuts 238 1182 158 161 54112 6 10499
+id 91 work 1450 pairs 37577 nodes 186259 leaves 111918 exclusions 21394 priced 90524 depth 26 slack 4.1554421e-07 tests 890601 failed 0 cuts 265 1315 189 166 61183 7 11216
+id 101 work 2601 pairs 41176 nodes 206320 leaves 123748 exclusions 22683 priced 101065 depth 26 slack 4.1554421e-07 tests 987096 failed 0 cuts 308 1540 190 190 68703 19 11622
+id 111 work 1429 pairs 44706 nodes 229566 leaves 137136 exclusions 25528 priced 111608 depth 26 slack 4.1554421e-07 tests 1106849 failed 0 cuts 378 1726 210 210 77491 29 12386
+id 121 work 2402 pairs 48144 nodes 246234 leaves 147189 exclusions 27206 priced 119983 depth 26 slack 2.1114607e-08 tests 1183323 failed 0 cuts 410 1850 226 214 83719 35 12591
+id 131 work 1998 pairs 51444 nodes 271928 leaves 161686 exclusions 29325 priced 132361 depth 26 slack 2.1114607e-08 tests 1319561 failed 0 cuts 503 2154 233 248 93796 60 13248
+id 141 work 1940 pairs 54700 nodes 286552 leaves 170626 exclusions 31540 priced 139086 depth 26 slack 2.1114607e-08 tests 1384747 failed 0 cuts 514 2245 279 255 99148 63 13422
+id 151 work 2622 pairs 57780 nodes 312320 leaves 185050 exclusions 33192 priced 151858 depth 26 slack 2.1114607e-08 tests 1522618 failed 0 cuts 640 2576 279 293 109378 98 14006
+id 161 work 1512 pairs 60860 nodes 327538 leaves 194199 exclusions 35905 priced 158294 depth 26 slack 2.1114607e-08 tests 1593268 failed 0 cuts 665 2682 331 294 115040 100 14227
+id 171 work 2644 pairs 63720 nodes 350696 leaves 207208 exclusions 37116 priced 170092 depth 26 slack 2.1114607e-08 tests 1715213 failed 0 cuts 789 2998 331 330 124329 145 14566
+id 181 work 1370 pairs 66580 nodes 367856 leaves 217218 exclusions 39837 priced 177381 depth 26 slack 2.1114607e-08 tests 1800170 failed 0 cuts 836 3171 371 344 130862 145 14909
+id 191 work 2640 pairs 69264 nodes 388220 leaves 228742 exclusions 41108 priced 187634 depth 26 slack 2.1114607e-08 tests 1905788 failed 0 cuts 949 3407 378 364 139018 197 15165
+id 201 work 1160 pairs 71904 nodes 407712 leaves 239808 exclusions 43689 priced 196119 depth 26 slack 2.1114607e-08 tests 2006911 failed 0 cuts 1030 3661 414 386 146609 204 15600
+id 211 work 2549 pairs 74397 nodes 426321 leaves 250359 exclusions 45035 priced 205324 depth 26 slack 2.1114607e-08 tests 2099158 failed 0 cuts 1158 3883 418 393 154062 255 15793
+id 221 work 1203 pairs 76827 nodes 446661 leaves 261744 exclusions 47440 priced 214304 depth 26 slack 2.1114607e-08 tests 2202973 failed 0 cuts 1251 4153 428 398 162142 280 16265
+id 231 work 2404 pairs 79131 nodes 463125 leaves 271128 exclusions 48871 priced 222257 depth 26 slack 2.1114607e-08 tests 2280908 failed 0 cuts 1336 4322 441 403 168733 321 16441
+id 241 work 1146 pairs 81351 nodes 483873 leaves 282612 exclusions 51001 priced 231611 depth 26 slack 2.1114607e-08 tests 2387503 failed 0 cuts 1458 4624 444 407 177006 385 16937
+id 251 work 2177 pairs 83466 nodes 498312 leaves 290889 exclusions 52566 priced 238323 depth 26 slack 2.1114607e-08 tests 2452994 failed 0 cuts 1520 4740 452 408 182781 418 17104
+id 261 work 1225 pairs 85476 nodes 519680 leaves 302578 exclusions 54391 priced 248187 depth 26 slack 2.1114607e-08 tests 2562761 failed 0 cuts 1691 5087 453 414 191240 524 17693
+id 271 work 2052 pairs 87402 nodes 532168 leaves 309785 exclusions 56056 priced 253729 depth 26 slack 2.1114607e-08 tests 2618030 failed 0 cuts 1748 5178 459 417 196180 541 17860
+id 281 work 1416 pairs 89202 nodes 554068 leaves 321635 exclusions 57597 priced 264038 depth 26 slack 2.1114607e-08 tests 2733169 failed 0 cuts 1955 5583 460 426 204655 739 18615
+id 291 work 1687 pairs 90939 nodes 564839 leaves 327889 exclusions 59356 priced 268533 depth 26 slack 2.1114607e-08 tests 2779625 failed 0 cuts 1989 5652 470 427 208902 739 18771
+id 301 work 1565 pairs 92529 nodes 586397 leaves 339463 exclusions 60636 priced 278827 depth 26 slack 2.1114607e-08 tests 2894573 failed 0 cuts 2236 6101 470 435 217028 1034 19630
+id 311 work 1585 pairs 94059 nodes 596649 leaves 345354 exclusions 62285 priced 283069 depth 26 slack 2.1114607e-08 tests 2940859 failed 0 cuts 2261 6171 480 436 221139 1036 19772
+id 321 work 1453 pairs 95449 nodes 617627 leaves 356538 exclusions 63457 priced 293081 depth 26 slack 2.1114607e-08 tests 3054517 failed 0 cuts 2548 6659 480 438 228826 1458 20680
+id 331 work 1425 pairs 96779 nodes 626937 leaves 361858 exclusions 65007 priced 296851 depth 26 slack 2.1114607e-08 tests 3097099 failed 0 cuts 2580 6725 488 438 232566 1461 20821
+id 341 work 1333 pairs 97969 nodes 647083 leaves 372526 exclusions 66091 priced 306435 depth 26 slack 2.1114607e-08 tests 3208538 failed 0 cuts 2845 7210 488 444 239838 2028 21704
+id 351 work 1309 pairs 99099 nodes 655307 leaves 377203 exclusions 67485 priced 309718 depth 26 slack 2.1114607e-08 tests 3246830 failed 0 cuts 2873 7258 501 444 243141 2034 21853
+id 361 work 1219 pairs 100089 nodes 674357 leaves 387223 exclusions 68477 priced 318746 depth 26 slack 2.1114607e-08 tests 3354139 failed 0 cuts 3192 7715 501 452 249790 2788 22696
+id 371 work 1109 pairs 101019 nodes 681373 leaves 391196 exclusions 69687 priced 321509 depth 26 slack 2.1114607e-08 tests 3387357 failed 0 cuts 3209 7757 513 452 252609 2799 22838
+id 381 work 1055 pairs 101809 nodes 698349 leaves 400079 exclusions 70537 priced 329542 depth 26 slack 2.1114607e-08 tests 3485147 failed 0 cuts 3494 8128 513 462 258308 3731 23634
+id 391 work 903 pairs 102539 nodes 704137 leaves 403338 exclusions 71531 priced 331807 depth 26 slack 2.1114607e-08 tests 3513066 failed 0 cuts 3516 8170 523 462 260601 3754 23773
+id 401 work 965 pairs 103129 nodes 718319 leaves 410724 exclusions 72219 priced 338505 depth 26 slack 2.1114607e-08 tests 3595776 failed 0 cuts 3742 8499 523 470 265145 4737 24479
+id 411 work 649 pairs 103659 nodes 722735 leaves 413197 exclusions 72979 priced 340218 depth 26 slack 2.1114607e-08 tests 3617472 failed 0 cuts 3756 8534 533 470 266883 4762 24600
+id 421 work 753 pairs 104049 nodes 734143 leaves 419096 exclusions 73484 priced 345612 depth 26 slack 2.1114607e-08 tests 3684610 failed 0 cuts 3988 8870 533 475 270154 5734 25293
+id 431 work 337 pairs 104379 nodes 737017 leaves 420698 exclusions 73994 priced 346704 depth 26 slack 2.1114607e-08 tests 3698964 failed 0 cuts 3993 8894 537 475 271275 5753 25392
+id 441 work 459 pairs 104569 nodes 744341 leaves 424455 exclusions 74256 priced 350199 depth 26 slack 2.1114607e-08 tests 3742445 failed 0 cuts 4093 9311 538 479 273131 6472 25862
+PASS active/active pairs 104683 nodes 745349 leaves 425016 exclusions 74452 priced 350564 depth 26 slack 2.1114607e-08 tests 3747523 failed 0 cuts 4095 9321 544 479 273518 6472 25904
+Checking bridge/mixed.cpp
+id 30 leaves 54220 depth 30
+id 60 leaves 133195 depth 30
+id 90 leaves 181057 depth 30
+id 120 leaves 219562 depth 30
+id 150 leaves 278067 depth 30
+id 180 leaves 328970 depth 31
+id 210 leaves 439275 depth 41
+id 240 leaves 537629 depth 41
+id 270 leaves 622120 depth 41
+id 300 leaves 767357 depth 41
+id 330 leaves 845627 depth 41
+id 360 leaves 982571 depth 41
+id 390 leaves 1049411 depth 41
+id 420 leaves 1164715 depth 41
+PASS mixed 1243720 leaves 2485652 nodes depth 41 slack 7.33043112e-10 failures 0 cuts 145736 547316 164630 107160 231217 45873 0
+Checking bridge/small.cpp
+PASS small affine 48 profiles 73431 leaves 754632 tests depth 27 slack 4.9892058e-08
+Checking bridge/site.cpp
+Checking all accepted positive-rule tangents with directed intervals
+pass id 25 mode 0 leaves 2116 total 2116 depth 18 calls 4629 605 211 0 trial-rejections 0 978 3329 0
+pass id 25 mode 1 leaves 902 total 3018 depth 18 calls 6582 985 373 0 trial-rejections 0 1128 4922 0
+pass id 50 mode 0 leaves 465 total 227125 depth 25 calls 436913 2147 746 0 trial-rejections 59791 185173 213239 0
+pass id 50 mode 1 leaves 282 total 227407 depth 25 calls 437635 2196 765 0 trial-rejections 59791 185237 213747 0
+pass id 75 mode 0 leaves 181 total 323669 depth 25 calls 594552 6175 1024 3 trial-rejections 85109 287647 278776 0
+pass id 75 mode 1 leaves 159 total 323828 depth 25 calls 594932 6199 1024 3 trial-rejections 85109 287720 279021 0
+pass id 100 mode 0 leaves 97 total 384014 depth 25 calls 677847 15919 1288 4 trial-rejections 104674 354907 311776 0
+pass id 100 mode 1 leaves 84 total 384098 depth 25 calls 678023 15951 1288 4 trial-rejections 104674 354934 311900 0
+pass id 125 mode 0 leaves 61 total 432999 depth 25 calls 728812 36010 1686 6 trial-rejections 111402 419066 334247 4
+pass id 125 mode 1 leaves 44 total 433043 depth 25 calls 728889 36026 1687 6 trial-rejections 111402 419075 334297 4
+pass id 150 mode 0 leaves 87 total 464671 depth 25 calls 748907 58754 2472 8 trial-rejections 119470 460217 346195 11
+pass id 150 mode 1 leaves 26 total 464697 depth 25 calls 748941 58771 2473 8 trial-rejections 119470 460218 346221 11
+pass id 175 mode 0 leaves 57 total 490754 depth 25 calls 758141 83322 3613 11 trial-rejections 126018 495292 355049 20
+pass id 175 mode 1 leaves 15 total 490769 depth 25 calls 758153 83337 3614 11 trial-rejections 126018 495293 355062 20
+pass id 200 mode 0 leaves 108 total 510317 depth 25 calls 762162 103970 5275 15 trial-rejections 129206 522021 361793 48
+pass id 200 mode 1 leaves 15 total 510332 depth 25 calls 762163 103998 5276 15 trial-rejections 129206 522021 361806 50
+pass id 225 mode 0 leaves 7796 total 545032 depth 25 calls 764095 141326 9533 27 trial-rejections 133682 572394 370600 86
+pass id 225 mode 1 leaves 942 total 545974 depth 25 calls 764095 141961 10249 28 trial-rejections 134768 572766 371010 86
+pass id 250 mode 0 leaves 43 total 558036 depth 25 calls 765322 154266 12521 34 trial-rejections 136619 589805 374747 97
+pass id 275 mode 0 leaves 39 total 566919 depth 25 calls 766064 162383 15512 37 trial-rejections 138063 601689 377701 113
+pass id 300 mode 0 leaves 35 total 573614 depth 25 calls 766666 168071 18337 43 trial-rejections 139649 609932 380110 130
+pass id 325 mode 0 leaves 97 total 579581 depth 25 calls 767066 172850 21596 63 trial-rejections 140622 617146 382566 165
+pass id 350 mode 0 leaves 84 total 588261 depth 25 calls 767429 177734 28103 131 trial-rejections 141511 628380 385684 189
+pass id 375 mode 0 leaves 36 total 593642 depth 25 calls 767654 180357 32695 273 trial-rejections 141762 635167 387865 209
+pass id 400 mode 0 leaves 30 total 597546 depth 25 calls 767788 182489 35983 429 trial-rejections 142026 639456 389653 227
+pass id 425 mode 0 leaves 149 total 601218 depth 25 calls 767860 184503 39131 612 trial-rejections 142397 643173 391364 261
+Gaussian leaf classification: 737 geometric exclusions, 605645 positive quadrature tests
+PASS Gaussian 624 profiles 606382 leaves 1212140 tests depth 25 slack 3.133048e-09 modes 439900 135167 30319 259
+Checking checks/sibling_exchange/exchange.cpp
+PASS excluded 269 certified 53530 maxdepth 24
+split 1 0
+split 2 0
+split 3 0
+split 4 0
+split 5 0
+split 6 43097
+split 7 10430
+Checking cert/promote.cpp
+PASS  promoted paths .084, 404 excluded, 4550 direct, 93790 dual, least additional slack / 1e10 2344
+Checking cert/entropy
+PASS  splitting derivative exceeds .5915
+PASS  merging coefficient exceeds .61
+Checking cert/traffic
+Promoted paths: 4500 row intervals, minimum derivative margin 1244746667776 / 1000000000000000
+Path charges: 2000 intervals, least margin for compressed rows / Q 244079306403
+Cut reduction: 349 boxes
+Checking cert/medium
+Weak-axis support check: 145 tangents, 732 boxes, least surplus x 10^15 14713678024
+Tiny coefficient: 3 intervals
+High weak-axis coefficient: 11 support slopes
+Weak-axis support check: 113 tangents, 525 boxes, least surplus x 10^15 5732445966
+Tiny coefficient: 2 intervals
+Checking cert/mapcheck
+Map entropy audit: 138 arrays, 13566 maps with available set, 19866 posterior weights, 1918 arrows, 138 cofactor tests, 66 mixed laws
+Checking cert/residual
+Residual cofactor audit: 133 arrays, 1129 low pairs, 28298 principal minors, 44 mixed arrays
+Checking checks/new_a2/verify_information
+PASS 77 posterior channels, 134 laws, including 66 arbitrary inversion-invariant inputs, 130 with returns and 95 with longer cycles
+Checking checks/new_a2/verify_transport
+PASS 44 log supports, 85 exposure intervals, 612 root intervals, 18 global hinge supports
+PASS 110 tangents, 17815 mixed boxes, smallest surplus times 10^15 63696158
+PASS 3 tiny-coefficient intervals
+PASS all local finite checks 

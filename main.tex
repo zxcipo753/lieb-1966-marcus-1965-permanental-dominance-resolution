@@ -1,0 +1,332 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[width=162mm,height=244mm,headheight=15pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array,graphicx,microtype}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{23,60,89}
+\usepackage[colorlinks=true,allcolors=ink,bookmarksnumbered=true,
+ pdfauthor={Qian Peng and Peiwei Wu},
+ pdftitle={Block-Permanent Dominance in All Orders and Resolution of Lieb's Permanental Dominance Conjecture}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\theoremstyle{definition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{plain}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\per}{per}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\GM}{GM}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\texttt{#1}}}
+\newcommand{\zdoi}[1]{\doi{10.5281/zenodo.#1}}
+\newcommand{\absref}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\file}[1]{\texttt{\small #1}}
+\numberwithin{equation}{section}
+\setcounter{tocdepth}{2}
+\setcounter{secnumdepth}{2}
+\allowdisplaybreaks[2]
+\emergencystretch=1.8em
+\hyphenation{Antigravity}
+\raggedbottom
+\clubpenalty=7500
+\widowpenalty=7500
+\title{Block-Permanent Dominance in All Orders and\\[2pt] Resolution of Lieb's Permanental Dominance Conjecture}
+\author{Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.} \and Peiwei Wu}
+\date{December 16, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $A=(A_{ij})_{i,j=1}^b$ be a complex Hermitian positive semidefinite
+matrix partitioned into square blocks of common order $a\ge1$. We prove
+that for $a\in\{2,3,4\}$ and every $b\ge1$, the permanent of $A$
+dominates the permanent of the entrywise absolute values of the block
+permanents, with no restriction on the Gram dimension or the internal
+correlations within blocks; for $a=2$ we also characterize equality.
+Combined with the order-$a\ge5$ modulus theorem of Peng and Wu, this
+resolves the inequality part of Marcus's 1965 block-permanent conjecture
+for all block orders $a\ge1$ and all block counts $b\ge1$, and yields the
+strong entrywise-modulus dominance for every $a\ge2$ (at $a=1$ only the
+signed identity holds). Together with the subgroup reduction of Wu and
+Peng and its stated external inputs,
+it completes the resolution of Lieb's 1966 permanental dominance
+conjecture for all finite permutation subgroups $K\le S_n$ and all
+irreducible characters $\chi$. The proofs compare the entropy of a
+single random permutation law with Gaussian norm gains for products of
+split homogeneous forms, combining hereditary deletion bounds in order
+four, a simultaneous matching and common-field comparison in order two,
+and the cubic comparison in order three, each reduced to certified
+finite-dimensional inequalities.
+\end{abstract}
+
+\section{Main results}\label{intro}
+Let $A$ be the Gram matrix of $ab$ vectors in $\mathbb C^d$, partitioned
+into $b$ packets of $a$ vectors each, with cross Gram blocks $A_{ij}\in
+\mathbb C^{a\times a}$. The permanent
+$\per A=\sum_{\sigma\in S_{ab}}\prod_{k=1}^{ab}A_{k,\sigma(k)}$
+contains the subgroup sum $\per[\per A_{ij}]_{i,j=1}^b$ over
+permutations preserving the block partition. Marcus and Minc
+\cite[Conjecture~9]{MM} asked whether $\per A\ge\per[\per A_{ij}]$
+holds for every complex Hermitian positive semidefinite matrix $A$.
+Together with the $a\ge5$ modulus theorem of \cite{Packets}, our main
+theorem resolves the inequality part of this conjecture for all block
+orders $a\ge1$ and all block counts $b\ge1$, and proves the stronger
+entrywise-modulus inequality for every $a\ge2$.
+
+\begin{theorem}[All-order block-permanent dominance]\label{main}
+Let $b\ge1$ and $d\ge1$, and let $A=(A_{ij})_{i,j=1}^b\succeq0$ be a
+complex Hermitian positive semidefinite Gram matrix of $ab$ vectors in
+$\mathbb C^d$ with square blocks $A_{ij}\in\mathbb C^{a\times a}$.
+\begin{enumerate}
+\item[(i)] For every block order $a\ge2$,
+\begin{equation}\label{mainineq}
+ \per A\ \ge\ \per\bigl[\,|\per A_{ij}|\,\bigr]_{i,j=1}^b
+ \ \ge\ \per\bigl[\per A_{ij}\bigr]_{i,j=1}^b\ \ge\ 0 .
+\end{equation}
+For $a=1$, the signed comparison $\per A = \per[\per A_{ij}]\ge0$ holds
+as an identity (whereas $\per A\ge\per|A|$ fails in general, e.g., for
+$A=4I_3-\mathbf{1}\mathbf{1}^*$ where $\per A=34<38=\per|A|$).
+\item[(ii)] For $a=2$ with all diagonal entries of $A$ positive, equality
+in the first inequality of \eqref{mainineq}, or between $\per A$ and
+$\per[\per A_{ij}]$, holds if and only if $A_{ij}=0$ for all $i\ne j$.
+\end{enumerate}
+\end{theorem}
+
+As in \cite{Lieb,Wan}, for any subgroup $K\le S_n$ and any irreducible
+character $\chi$ of $K$, Lieb's permanental dominance conjecture asserts
+that
+\begin{equation}\label{lieb}
+ \frac1{\chi(1)}\sum_{\sigma\in K}\chi(\sigma)
+                 \prod_{k=1}^n A_{k,\sigma(k)}\le\per A
+ \qquad(A\succeq0).
+\end{equation}
+The trivial character of the wreath product $S_a\wr S_b$ yields
+precisely the signed block inequality in \eqref{mainineq}, and for any subgroup $T\le S_b$ with full base $K=S_a^b\rtimes T$, any
+character inflated from $T$ to $K$ is bounded by the modulus permanent
+in \eqref{mainineq} via the triangle inequality and
+$|\chi(\sigma)|\le\chi(1)$ (the full base $S_a^b$ is essential so that
+all internal block bijections are summed). Combining Theorem~\ref{main} for
+$a\in\{2,3,4\}$ with the general subgroup reduction of Wu and Peng
+\cite{Master} eliminates all remaining cases of \eqref{lieb}.
+
+\begin{theorem}[All-subgroup permanental dominance]\label{thm:lieb-full}
+Under the subgroup reduction \cite[Theorem~1.1, \S1.2, and Appendix~A]{Master}
+and its stated external inputs \cite{Solv,Prim,Tops,Natural,Packets,Kun}
+(including the finite-group classification, \texttt{PrimGrp}
+completeness/identification bounds, and the ordinary-immanant reductions
+and rational archives cited in \cite[Remark~1.3]{Natural}), Lieb's permanental
+dominance inequality \eqref{lieb} holds for every integer $n\ge1$,
+every subgroup $K\le S_n$, every irreducible character $\chi$ of $K$,
+and every complex Hermitian positive semidefinite matrix
+$A\in\mathbb C^{n\times n}$.
+\end{theorem}
+\begin{proof}[Proof of Theorems~\ref{main} and \ref{thm:lieb-full} from Sections~\ref{quartic}--\ref{cubicsec}]
+For Theorem~\ref{main}(i), the case $a=1$ is an identity for the signed
+comparison; for $a\ge2$, the cases $a=5$ and $a\ge6$ for all $b\ge1$ are
+established in \cite[Theorems~8.1 and 12.1]{Packets}, and the remaining
+orders $a=4$, $a=2$, and $a=3$ are
+proved in Sections~\ref{quartic}, \ref{quadratic}, and \ref{cubicsec}
+respectively (with the $a=2$ equality characterization in
+Section~\ref{quadratic}). For Theorem~\ref{thm:lieb-full},
+\cite[Theorem~1.1]{Master} reduces \eqref{lieb} for all $n\ge1$,
+$K\le S_n$, and $\chi\in\operatorname{Irr}(K)$ to the signed block
+inequality $\per[\per A_{ij}]_{i,j=1}^b\le\per A$ for $a\in\{2,3,4\}$
+and $b\ge8$; applying Theorem~\ref{main} for $a=2,3,4$ completes the
+proof.
+\end{proof}
+
+\subsection{Background and prior results}
+The tensor inner product for permanents and the permanental Hadamard
+inequality originate with Marcus and Newman \cite{MN} and Marcus
+\cite{M63,M64}. Lieb \cite[Corollaries~1 and 2]{Lieb} proved the
+two-block inequality and the product inequality across a cut; see
+Wanless \cite{Wan} for a comprehensive survey. Pate \cite{Pate}
+established real cases for fixed block counts and sufficiently large
+block size, and Tubbenhauer \cite[Theorem~1A.1]{Tub} proved the signed
+inequality for $b\le4$, for $b=5$ when $a\ge3$, and for $a\ge2\log_2 b$.
+Recent works have settled ordinary immanants for $K=S_n$
+\cite{Natural,Sra,Kun}, Chollet's conjecture \cite{Zhang}, the case
+$b=6,a=2$ \cite{PetSix}, and diagonal self-blocks $A_{ii}$ for $a\ge3$
+\cite{PetDiagonal}. Our companion paper \cite{Packets} proved the
+unrestricted modulus inequality for all $a\ge5$ and all $b\ge1$, and
+through $b\le7$ for $a\ge3$ (and signed for $a=2,b\le7$), while
+\cite{Solv,Prim,Tops,Natural,Master} closed solvable groups, non-giant
+primitive groups, non-giant primitive quotients, $S_n$ and $A_n$, and
+reduced arbitrary subgroups to $a\in\{2,3,4\}$. The proofs in
+Sections~\ref{quartic}--\ref{cubicsec} remove every restriction on block
+count, Gram dimension, rank, and internal block correlations in the
+remaining three orders.
+
+\subsection{Organization of the paper}
+Section~\ref{framework} sets up the Bargmann--Fock normalization, the
+single permutation law, and the shortest-counterexample reduction.
+Section~\ref{quartic} resolves block order $a=4$ using hereditary
+deletion bounds and a single random threshold separating high and
+mixed regimes. Section~\ref{quadratic} resolves block order $a=2$ (and
+its equality cases) via simultaneous whole-packet matching under one
+common Gaussian covariance field (note that Section~\ref{quadratic}
+resets local shorthand: $z_{ij}$ denotes transposition mass, $m_i$ row
+movement, $w_{ij}$ contact modulus, and $h$ residual or compressed
+traffic). Section~\ref{cubicsec} resolves block
+order $a=3$. Section~\ref{checks} records the exact scope of the
+finite outward-rounded certificates.
+
+\begingroup
+\fontsize{9}{10.1}\selectfont
+\tableofcontents
+\endgroup
+\newpage
+\input{sec_framework.tex}
+\input{sec_a4_quartic.tex}
+\input{sec_a2_quadratic.tex}
+\input{sec_a3_cubic.tex}
+
+\section{Scope of the finite verification}\label{checks}
+The numerical certificates check fixed-dimensional inequalities whose
+box counts are independent of the block count $b$ and Gram dimension $d$.
+All interval enclosures use explicit integer, rational, or directed
+IEEE binary64 arithmetic.
+
+\paragraph{Quartics ($a=4$).}
+Sections~\ref{qdata}--\ref{qtree} reduce the compact regime of
+\eqref{q27} to $592$ motion pairs ($400$ initial shape labels each),
+traversed in $138\,227\,104$ nodes ($69\,113\,848$ terminal boxes,
+maximum depth $51$, zero incomplete pairs), together with standalone
+algebraic checks for deletion, frame, matching, projection, Gaussian
+correction, and the three limiting regions.
+
+\paragraph{Quadratics ($a=2$).}
+Sections~\ref{agauss} and \ref{aedges} reduce the row and edge
+inequalities to five outward-rounded subdivisions (all verified with
+directed binary64 recomputation): $73\,431$ small Gaussian rows
+($0<m\le.001$), $606\,382$ upper Gaussian rows ($.001\le m\le.080$,
+comprising $737$ exclusions and $605\,645$ five-point Gauss--Legendre
+positive quadrature enclosures), $425\,016$ active--active edge boxes,
+$1\,243\,720$ mixed edge boxes, and $131\,849$ passive edge boxes,
+with zero unresolved leaves.
+
+\paragraph{Cubics ($a=3$).}
+The exact rational and polynomial checks in \file{verify/a3/check\_constants.py}
+certify the radial support at exponent $3/2$ with stationary point in
+$(3.99,4)$, the degree-$61$ polynomial for the dimension-$12$ receiver
+on $15$ intervals and a ray, and the matching weight on three rectangle
+covers with $49$, $15$ and $20$ leaves, respectively. The first cover
+uses rational bounds and the other two use Bernstein coefficients.
+The same program checks the constants in the analytic estimates for
+$t\le1/64$ and $t\ge2^{16}$.
+
+For $1/64\le t\le65\,536$, \file{verify/a3/check\_edges.py} uses integer
+fixed-point enclosures at scale $S=2^{52}=4\,503\,599\,627\,370\,496$
+with required gap $2^{-10}=4\,398\,046\,511\,104/2^{52}$. It uses
+no floating-point operations or library transcendental functions.
+The LL traversal visits $145\,720$ nodes ($4\,491$ empty, $68\,380$
+certified, maximum depth $26$), LH visits $94\,398$ nodes ($3\,489$
+empty, $43\,721$ certified, maximum depth $28$), and HH visits $5\,112$
+nodes ($135$ empty, $2\,432$ certified, maximum depth $19$). The three
+traversals total $245\,230$ nodes with zero unresolved leaves
+(Table~\ref{c:boxes}).
+
+\paragraph{Dependence on the computation.}
+The programs certify the indicated finite-dimensional inequalities
+under the stated arithmetic model. The analytic reductions from
+Bargmann--Fock Gaussian norms and permutation laws, the limiting
+arguments, and the subgroup assembly in Theorem~\ref{thm:lieb-full}
+are mathematical proofs.
+
+\section*{Author contributions and use of AI}
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{99}
+\small\raggedright
+\bibitem{AR} N.~Anari and A.~Rezaei, A tight analysis of Bethe
+approximation for permanent, in \emph{60th IEEE Annual Symposium on
+Foundations of Computer Science (FOCS)}, 2019, 1434--1445.
+
+\bibitem{CLL} E.~A.~Carlen, E.~H.~Lieb and M.~Loss, An inequality of
+Hadamard type for permanents, \emph{Methods Appl. Anal.} \textbf{13}
+(2006), no.~1, 1--18.
+
+\bibitem{Kun} D.~Kunisky, Lieb's permanental dominance conjecture for
+immanants, preprint (2026).
+\href{https://hexagonmath.org/2612.02081}{Hexagon 2612.02081}.
+
+\bibitem{Lieb} E.~H.~Lieb, Proofs of some conjectures on permanents,
+\emph{J. Math. Mech.} \textbf{16} (1966), no.~2, 127--134.
+
+\bibitem{M63} M.~Marcus, The permanent analogue of the Hadamard
+determinant theorem, \emph{Bull. Amer. Math. Soc.} \textbf{69}
+(1963), no.~4, 494--496.
+
+\bibitem{M64} M.~Marcus, The Hadamard theorem for permanents,
+\emph{Proc. Amer. Math. Soc.} \textbf{15} (1964), no.~6, 967--973.
+
+\bibitem{MM} M.~Marcus and H.~Minc, Permanents,
+\emph{Amer. Math. Monthly} \textbf{72} (1965), no.~6, 577--591.
+
+\bibitem{MN} M.~Marcus and M.~Newman, Inequalities for the permanent
+function, \emph{Ann. of Math.} (2) \textbf{75} (1962), no.~1, 47--62.
+
+\bibitem{Neuberger} J.~W.~Neuberger, Norm of symmetric product compared
+with norm of tensor product, \emph{Linear Multilinear Algebra}
+\textbf{2} (1974), 115--121.
+
+\bibitem{Pate} T.~H.~Pate, Inequalities relating groups of diagonal
+products in a Gram matrix, \emph{Linear Multilinear Algebra}
+\textbf{11} (1982), no.~1, 1--17.
+
+\bibitem{Pate08} T.~H.~Pate, An inequality involving permanents of
+certain direct products, \emph{Linear Algebra Appl.} \textbf{57}
+(1984), 81--92. For the split-form identity used here, see the
+derivation of \eqref{exchange} in Section~\ref{framework}.
+
+\bibitem{Solv} Q.~Peng and P.~Wu, Lieb's permanental dominance
+conjecture for all solvable subgroups of symmetric groups, preprint
+(2026). \zdoi{25150400}.
+
+\bibitem{Packets} Q.~Peng and P.~Wu, Packet inequalities and subgroup
+reductions for Lieb's permanental dominance conjecture, preprint
+(2026). \zdoi{25216992}.
+
+\bibitem{Natural} Q.~Peng and P.~Wu, Permanental dominance for all
+irreducible characters of the symmetric and alternating groups,
+preprint (2026). \zdoi{25150859}.
+
+\bibitem{PetSix} S.~Petkov, Complete unconditional resolution of Marcus's
+block-permanent conjecture at order six via a three-channel multi-bend
+walled-Brauer decomposition and exact rational \(LDL^T\) certificates,
+preprint (2026). \href{https://hexagonmath.org/2612.01617}{Hexagon 2612.01617}.
+
+\bibitem{PetDiagonal} S.~Petkov, Strong modulus Marcus block-permanent
+inequality for all block counts with diagonal blocks of size at least
+three, and an all-rank generalization of Chollet's conjecture, preprint
+(2026). \href{https://hexagonmath.org/2612.01991}{Hexagon 2612.01991}.
+
+\bibitem{Radhakrishnan} J.~Radhakrishnan, An entropy proof of
+Br\'egman's theorem, \emph{J. Combin. Theory Ser.~A} \textbf{77}
+(1997), no.~1, 161--164.
+
+\bibitem{Sra} S.~Sra, Lieb's permanental dominance conjecture for ordinary
+immanants, preprint (2026). \absref{2612.21528}.
+
+\bibitem{Tub} D.~Tubbenhauer, Positivity in symmetric webs and block
+permanents, preprint (2026). \absref{2611.22058}.
+
+\bibitem{Wan} I.~M.~Wanless, Lieb's permanental dominance conjecture,
+in \emph{The Physics and Mathematics of Elliott Lieb}, vol.~2,
+EMS Press, Berlin, 2022, 501--516. \doi{10.4171/90-2/48}.
+
+\bibitem{Prim} P.~Wu and Q.~Peng, All-character permanental dominance
+for every non-giant primitive permutation group, preprint (2026).
+\zdoi{25154940}.
+
+\bibitem{Master} P.~Wu and Q.~Peng, Reducing Lieb's permanental dominance
+conjecture to signed block permanents of orders two, three and four,
+preprint (2026). \zdoi{25216165}.
+
+\bibitem{Tops} P.~Wu and Q.~Peng, Unconditional permanental dominance
+for imprimitive groups with non-giant primitive tops, preprint (2026).
+\zdoi{25216263}.
+
+\bibitem{Zhang} T.~Zhang, A solution to Chollet's permanent conjecture,
+preprint (2026). \absref{2612.07595}.
+\end{thebibliography}
+\end{document}
